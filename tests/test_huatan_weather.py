@@ -262,13 +262,21 @@ class TestHuatanWeather(unittest.TestCase):
                     "2026-12-06T20:00": {"temp": 23.5 + idx * 0.1, "rain_prob": 5, "apparent": 24.0, "dew_point": 18.0, "wind_dir": 60.0},
                 },
             }
+        sources["met_no"] = {
+            "id": "met_no",
+            "name": "挪威氣象局 (yr.no)",
+            "fresh": True,
+            "updated_at": "12/06",
+            "days": {d: {"low": 20.0, "high": 30.0, "rain_prob": None, "precip_mm": 0.0, "cond": "多雲"} for d in days},
+            "hourly_slots": {},
+        }
         latest = hw.synthesize_report_data(
             now_dt=self.now,
             sources=sources,
             stale_notes=[],
             aq_om={"current": {"us_aqi": 72, "pm2_5": 19.5}, "today_peak_aqi": 78},
             aq_moenv=None,
-            obs_cwa=None,
+            obs_cwa={"station_id": "C0G910", "station_name": "花壇", "temp": 29.0, "rh": None},
             alerts_cwa=[{"title": "陸上強風特報", "end_time": "2026-12-06T23:00:00+08:00"}],
             history_records=[],
         )
@@ -289,6 +297,7 @@ class TestHuatanWeather(unittest.TestCase):
             self.assertIn('data-fs="19px" class="on"', html_txt)
             self.assertIn("wx-partly", html_txt)
             self.assertNotIn("{{", html_txt)
+            self.assertNotIn("None%", html_txt)
 
     def test_cond_avoids_drizzle_when_rain_prob_is_tiny(self):
         days = [(self.today + dt.timedelta(days=i)).isoformat() for i in range(7)]
