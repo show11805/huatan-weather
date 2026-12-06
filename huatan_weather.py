@@ -810,12 +810,17 @@ def parse_cwa_alerts(payload: dict[str, Any]) -> list[dict[str, str]]:
 # 5. 環境部（MOENV）AQX_P_432 空品實測解析
 # ---------------------------------------------------------------------------
 
-def parse_moenv_aqi(payload: dict[str, Any]) -> dict[str, Any] | None:
+def parse_moenv_aqi(payload: dict[str, Any] | list[dict[str, Any]]) -> dict[str, Any] | None:
     """從環境部 AQX_P_432 篩選彰化縣實測測站（優先彰化、員林）。"""
-    records = payload.get("records") or []
+    if isinstance(payload, list):
+        records = payload
+    elif isinstance(payload, dict):
+        records = payload.get("records") or []
+    else:
+        return None
     changhua_sites: dict[str, dict[str, Any]] = {}
     for item in records:
-        if item.get("county") != HUATAN_COUNTY:
+        if not isinstance(item, dict) or item.get("county") != HUATAN_COUNTY:
             continue
         site = item.get("sitename") or ""
         changhua_sites[site] = {
