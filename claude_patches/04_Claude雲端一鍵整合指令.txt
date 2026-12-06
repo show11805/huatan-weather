@@ -1,0 +1,27 @@
+請幫我把「花壇鄉天氣日報」升級為 **路線 A（GitHub Actions 純 JSON API 管線＋Claude 發布推播）**，請執行以下設定並回報完成結果（全程使用繁體中文，不要存進 Google Drive）：
+
+### 任務一：整合 GitHub 倉庫 `show11805/huatan-weather`
+- 如果我已在這則對話附上專案壓縮檔或資料夾檔案，請透過 GitHub 連接器（如 `add_repo` 或推檔工具）協助將這些檔案推送至我的私有倉庫 `show11805/huatan-weather`（保留 `.github/workflows/huatan_weather.yml`、`tests/`、`data/`、`out/` 目錄結構）。
+- 如果我已先透過網頁上傳到 `show11805/huatan-weather`，請直接檢視並掛載確認該倉庫的 `data/latest.json` 與 `out/report.html` 可正常讀取。
+
+### 任務二：更新本 Project 專案檔案（`huatan-weather/`）
+請將 Project 內對應檔案更新為路線 A 新版：
+1. `huatan-weather/RUNBOOK.md` ← 改用 `claude_patches/01_RUNBOOK_路線A新版.md` 的內容（徹底停用 `web_fetch` 爬一般天氣網站，改讀 `show11805/huatan-weather` 倉庫快照並強制遵守 `quality_gate.freeze_overwrite` 與 `report_date` 檢查；更新 `8cc79307-459f-4bbf-820f-5083b55e5b33` 時嚴禁傳 `shared_live`）。
+2. `huatan-weather/template.html` ← 更新為新版 `template.html`。
+3. `huatan-weather/build.py` ← 更新為新版 `build.py`。
+4. `huatan-weather/data_example.json` ← 以新版 `data/latest.json`（schema_version `"2.0"`）作為最新範例。
+
+### 任務三：更新兩條雲端排程（Scheduled Triggers）
+請幫我修改以下兩條現有排程，並維持固定輸出網址 `https://claude.ai/artifact/JPGzRGGXD5LypzUA55ZoKg` 不變：
+1. **平日排程（ID: `trig_013ZPk9CCoAhR59XSzQckTsC`）**：
+   - 名稱維持：`花壇鄉天氣日報（平日 07:10）`
+   - Cron 確認設定為：`CRON_TZ=Asia/Taipei 10 7 * * 1-5`
+   - 提示詞改用 `claude_patches/02_平日0710排程提示詞.txt` 內容。
+2. **週末排程（ID: `trig_013zR8D88p43xPTTZrhCwUM4`）**：
+   - 建議正名為：`花壇鄉天氣日報（週末 08:45）`（原本誤命名為「休市日 08:45」）
+   - Cron 確認設定為：`CRON_TZ=Asia/Taipei 45 8 * * 0,6`
+   - 提示詞改用 `claude_patches/03_週末0845排程提示詞.txt` 內容。
+
+### 任務四：更新記憶與驗收
+- 同步更新記憶檔 `/projects/01a18609-b934-7036-a237-17cbd9e706c7/areas/huatan-weather-daily.md`，記錄改用 `show11805/huatan-weather` 路線 A 管線、停止 `web_fetch` 爬蟲、新增 Quality Gate 凍結保護與台灣區分語詞修正。
+- 最後請列點回報哪些項目已完成、哪些 GitHub Secrets（如 `CWA_API_KEY`、`MOENV_API_KEY`、`NTFY_TOPIC`）還需要我手動補充。

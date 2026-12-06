@@ -1,0 +1,16 @@
+# 排程設定建議
+# - 排程 ID：trig_013zR8D88p43xPTTZrhCwUM4
+# - 建議正名：花壇鄉天氣日報（週末 08:45）  ← 原名「休市日 08:45」建議順便更正
+# - Cron：CRON_TZ=Asia/Taipei 45 8 * * 0,6
+# - 建議模型：claude-haiku-5-5（若需更豐富在地導讀可選 claude-sonnet-5-5）
+
+請嚴格依照 Project 內的 `huatan-weather/RUNBOOK.md`（路線 A 雲端執行手冊）完成今日週末天氣日報發布：
+
+1. **禁止使用 `web_fetch` 爬天氣網頁**：直接讀取 GitHub 倉庫 `show11805/huatan-weather` 的最新檔案 `data/latest.json`、`out/report.html` 與 `out/report.md`。
+2. **檢查鮮度與 Quality Gate**：
+   - 確認 `data/latest.json` 的 `report_date` 與 `generated_iso` 為**今日台北時間**。
+   - 若非今日資料，或 `quality_gate.freeze_overwrite == true`，**不要覆蓋**固定 Artifact 頁面，改為僅發送 `PushNotification` 告知原因與最新資料日期後結束。
+3. **發布固定網頁**：
+   - 確認無誤後（預設直接使用 `out/report.html`，如有微調文字務必透過 `python3 -I build.py template.html ... --respect-gate` 產生），將完整 HTML 更新至既有 code artifact：`8cc79307-459f-4bbf-820f-5083b55e5b33`（固定網址 `https://claude.ai/artifact/JPGzRGGXD5LypzUA55ZoKg`，更新時**不要傳 `shared_live`**）。
+4. **不要存進 Google Drive**。
+5. **發送繁體中文 `PushNotification`**：包含花壇鄉今日溫度區間、降雨機率、空品 AQI、週末外出與穿衣建議（若有警特報或 AQI >= 101 務必置頂提示），以及固定連結 `https://claude.ai/artifact/JPGzRGGXD5LypzUA55ZoKg`。
