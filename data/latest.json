@@ -1,0 +1,441 @@
+{
+  "schema_version": "2.0",
+  "report_date": "2026-12-06（星期日）",
+  "coverage": "2026-12-06 至 2026-12-12",
+  "generated": "2026-12-06 18:09",
+  "generated_iso": "2026-12-06T18:09:47.893727+08:00",
+  "artifact_url": "https://claude.ai/artifact/JPGzRGGXD5LypzUA55ZoKg",
+  "data_cutoff": "管線自動抓取於 12/06 18:09 TST（有效來源 3 個）",
+  "title_date": "2026 年 12 月 6 日（星期日）",
+  "updated": "18:09",
+  "quality_gate": {
+    "passed": true,
+    "freeze_overwrite": false,
+    "fresh_source_count": 3,
+    "fresh_sources": [
+      "歐洲 ECMWF",
+      "美國 NOAA GFS",
+      "日本氣象廳 JMA"
+    ],
+    "reasons": [],
+    "outlier_warnings": []
+  },
+  "alerts": [],
+  "advisories": {
+    "temp_swing": 11,
+    "wind_dir_zh": "南風",
+    "foehn_note": "",
+    "dew_desc": "20.6°C（舒適微潤）",
+    "capsules": [
+      {
+        "kind": "dress",
+        "level": "warn",
+        "title": "日夜溫差 11°C（大）",
+        "desc": "清晨偏涼、白天偏熱，務必採洋蔥式穿法，早出晚歸帶薄外套。"
+      },
+      {
+        "kind": "aqi",
+        "level": "info",
+        "title": "空品普通 AQI 72",
+        "desc": "PM2.5 約 22.1，一般人可正常戶外活動。"
+      },
+      {
+        "kind": "outdoor",
+        "level": "info",
+        "title": "外出／防風防曬",
+        "desc": "偶有短暫雨可能（46%）"
+      }
+    ]
+  },
+  "air_quality": {
+    "summary": "大氣模式估算 AQI 72（PM2.5 22.1 μg/m³，今日尖峰 73）",
+    "aqi": 72,
+    "pm2_5": 22.1,
+    "moenv": null,
+    "open_meteo": {
+      "source": "Open-Meteo 衛星大氣模式 (CAMS)",
+      "current": {
+        "time": "2026-12-06T18:00",
+        "pm2_5": 22.1,
+        "pm10": 27.4,
+        "ozone_ugm3": 36.0,
+        "us_aqi": 72
+      },
+      "today_peak_aqi": 73,
+      "today_peak_pm2_5": 32.7,
+      "today_peak_ozone": 60.0
+    }
+  },
+  "observations": null,
+  "verification": {
+    "yesterday_vs_obs": null,
+    "mae_14d": {}
+  },
+  "sources_meta": {
+    "ecmwf_ifs": {
+      "name": "歐洲 ECMWF",
+      "fresh": true,
+      "updated_at": "2026-12-06 (即時數值模式)",
+      "reason": null,
+      "today": {
+        "low": 19.9,
+        "high": 30.8,
+        "rain_prob": 33,
+        "precip_mm": 0.8,
+        "cond": "毛雨",
+        "app_low": 21.5,
+        "app_high": 33.4,
+        "gust_max_kmh": 30.2,
+        "uv_max": null
+      }
+    },
+    "gfs_seamless": {
+      "name": "美國 NOAA GFS",
+      "fresh": true,
+      "updated_at": "2026-12-06 (即時數值模式)",
+      "reason": null,
+      "today": {
+        "low": 22.0,
+        "high": 31.0,
+        "rain_prob": 58,
+        "precip_mm": 0.0,
+        "cond": "多雲",
+        "app_low": 24.0,
+        "app_high": 33.1,
+        "gust_max_kmh": 24.5,
+        "uv_max": 5.2
+      }
+    },
+    "jma_seamless": {
+      "name": "日本氣象廳 JMA",
+      "fresh": true,
+      "updated_at": "2026-12-06 (即時數值模式)",
+      "reason": null,
+      "today": {
+        "low": 19.9,
+        "high": 29.9,
+        "rain_prob": null,
+        "precip_mm": 0.0,
+        "cond": "多雲",
+        "app_low": 22.4,
+        "app_high": 34.2,
+        "gust_max_kmh": null,
+        "uv_max": null
+      }
+    }
+  },
+  "overview_html": "<p class=\"headline\">今天（12/06）多雲，氣溫 20–31°C、降雨機率 46%；<span class=\"k\">日夜溫差 11°C</span>。</p>\n<p>明日（12/07）多雲，約 22–31°C、降雨機率 6%。<span class=\"k\">本週須留意 12/06 有顯著降雨可能</span>；12/06（週日）清晨低溫約 20°C，12/08（週二）白天高溫可達 31°C。空氣品質方面，大氣模式估算 AQI 72（PM2.5 22.1 μg/m³，今日尖峰 73）。</p>",
+  "method_html": "<p>本報透過雲端 API 管線自動彙整 3 個新鮮來源（歐洲 ECMWF、美國 NOAA GFS、日本氣象廳 JMA），採中位數統合並執行離群值偵測與鮮度驗證。今日各家最高溫區間為 29.9–31.0°C。</p>",
+  "src_note": "挪威氣象局讀取失敗：URLError；未設定 CWA_API_KEY（公開網頁備援受限：URLError）",
+  "today": {
+    "heading": "今日（12/06 星期日）",
+    "cond": "多雲",
+    "lows": [
+      19.9,
+      22.0,
+      19.9
+    ],
+    "highs": [
+      30.8,
+      31.0,
+      29.9
+    ],
+    "rains": [
+      33,
+      58
+    ],
+    "precip_mm": 0.0,
+    "gust_max_kmh": 30.2,
+    "uv_max": 5.2,
+    "periods": [
+      {
+        "label": "早上",
+        "time": "08:00",
+        "temps": [
+          24.6,
+          24.5,
+          23.1
+        ],
+        "rains": [
+          0,
+          58
+        ],
+        "apparent_med": 27.0,
+        "dew_point_med": 18.2,
+        "gust_max_kmh": 11.9,
+        "wind_dir_deg": 101.0
+      },
+      {
+        "label": "中午",
+        "time": "12:00",
+        "temps": [
+          30.2,
+          30.9,
+          28.8
+        ],
+        "rains": [
+          30,
+          0
+        ],
+        "apparent_med": 32.3,
+        "dew_point_med": 20.6,
+        "gust_max_kmh": 30.2,
+        "wind_dir_deg": 199.0
+      },
+      {
+        "label": "晚上",
+        "time": "20:00",
+        "temps": [
+          26.1,
+          27.2,
+          25.0
+        ],
+        "rains": [
+          0,
+          0
+        ],
+        "apparent_med": 30.2,
+        "dew_point_med": 22.1,
+        "gust_max_kmh": 20.2,
+        "wind_dir_deg": 198.0
+      }
+    ]
+  },
+  "tomorrow": {
+    "heading": "明日（12/07 星期一）",
+    "cond": "多雲",
+    "lows": [
+      21.1,
+      23.6,
+      22.1
+    ],
+    "highs": [
+      32.6,
+      30.7,
+      28.5
+    ],
+    "rains": [
+      6,
+      6
+    ],
+    "precip_mm": 0.1,
+    "gust_max_kmh": 31.0,
+    "uv_max": 5.2,
+    "periods": [
+      {
+        "label": "早上",
+        "time": "08:00",
+        "temps": [
+          23.5,
+          24.9,
+          23.9
+        ],
+        "rains": [
+          0,
+          0
+        ],
+        "apparent_med": 27.6,
+        "dew_point_med": 19.1,
+        "gust_max_kmh": 9.4,
+        "wind_dir_deg": 63.0
+      },
+      {
+        "label": "中午",
+        "time": "12:00",
+        "temps": [
+          32.0,
+          30.0,
+          28.5
+        ],
+        "rains": [
+          1,
+          0
+        ],
+        "apparent_med": 33.5,
+        "dew_point_med": 19.7,
+        "gust_max_kmh": 23.4,
+        "wind_dir_deg": 282.0
+      },
+      {
+        "label": "晚上",
+        "time": "21:00",
+        "temps": [
+          25.9,
+          26.5,
+          24.2
+        ],
+        "rains": [
+          3,
+          2
+        ],
+        "apparent_med": 29.4,
+        "dew_point_med": 23.4,
+        "gust_max_kmh": 25.2,
+        "wind_dir_deg": 214.0
+      }
+    ]
+  },
+  "week": [
+    {
+      "date": "12/06",
+      "iso_date": "2026-12-06",
+      "wk": "日",
+      "lows": [
+        19.9,
+        22.0,
+        19.9
+      ],
+      "highs": [
+        30.8,
+        31.0,
+        29.9
+      ],
+      "rains": [
+        33,
+        58
+      ],
+      "precip_mm": 0.0,
+      "gust_max_kmh": 30.2,
+      "uv_max": 5.2,
+      "cond": "多雲"
+    },
+    {
+      "date": "12/07",
+      "iso_date": "2026-12-07",
+      "wk": "一",
+      "lows": [
+        21.1,
+        23.6,
+        22.1
+      ],
+      "highs": [
+        32.6,
+        30.7,
+        28.5
+      ],
+      "rains": [
+        6,
+        6
+      ],
+      "precip_mm": 0.1,
+      "gust_max_kmh": 31.0,
+      "uv_max": 5.2,
+      "cond": "多雲"
+    },
+    {
+      "date": "12/08",
+      "iso_date": "2026-12-08",
+      "wk": "二",
+      "lows": [
+        23.0,
+        23.7,
+        22.3
+      ],
+      "highs": [
+        31.2,
+        30.9,
+        27.9
+      ],
+      "rains": [
+        8,
+        6
+      ],
+      "precip_mm": 0.0,
+      "gust_max_kmh": 34.6,
+      "uv_max": 5.5,
+      "cond": "多雲"
+    },
+    {
+      "date": "12/09",
+      "iso_date": "2026-12-09",
+      "wk": "三",
+      "lows": [
+        21.2,
+        22.3,
+        20.6
+      ],
+      "highs": [
+        29.8,
+        28.9,
+        27.8
+      ],
+      "rains": [
+        10,
+        23
+      ],
+      "precip_mm": 0.0,
+      "gust_max_kmh": 33.5,
+      "uv_max": 5.5,
+      "cond": "多雲"
+    },
+    {
+      "date": "12/10",
+      "iso_date": "2026-12-10",
+      "wk": "四",
+      "lows": [
+        19.9,
+        21.4,
+        20.3
+      ],
+      "highs": [
+        28.8,
+        26.9,
+        23.1
+      ],
+      "rains": [
+        22,
+        20
+      ],
+      "precip_mm": 0.3,
+      "gust_max_kmh": 35.6,
+      "uv_max": 4.3,
+      "cond": "零星毛雨"
+    },
+    {
+      "date": "12/11",
+      "iso_date": "2026-12-11",
+      "wk": "五",
+      "lows": [
+        19.1,
+        20.7,
+        20.1
+      ],
+      "highs": [
+        28.2,
+        26.1,
+        24.7
+      ],
+      "rains": [
+        22,
+        25
+      ],
+      "precip_mm": 0.0,
+      "gust_max_kmh": 35.3,
+      "uv_max": 3.9,
+      "cond": "多雲"
+    },
+    {
+      "date": "12/12",
+      "iso_date": "2026-12-12",
+      "wk": "六",
+      "lows": [
+        20.3,
+        20.3,
+        20.5
+      ],
+      "highs": [
+        29.1,
+        26.0,
+        26.3
+      ],
+      "rains": [
+        24,
+        6
+      ],
+      "precip_mm": 0.0,
+      "gust_max_kmh": 33.1,
+      "uv_max": 4.3,
+      "cond": "多雲"
+    }
+  ]
+}
