@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花壇鄉天氣日報</title>
+<style>
+:root{
+  --bg:#0f1419; --card:#18202a; --card2:#1f2935; --line:#2a3644; --track:#253140;
+  --text:#e8edf3; --muted:#9fb0c3; --accent:#5fb3ff;
+  --warn:#ffcc66; --ok:#57d18b; --danger:#ff6b7a; --cool:#75c4ff;
+  --rain:#4fa8ff; --rainhi:#2f7bff;
+  --fs:19px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg) !important;color:var(--text) !important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.6;padding:0 16px 40px;max-width:760px;margin:0 auto}
+header{padding:20px 0 12px;border-bottom:1px solid var(--line)}
+h1{font-size:1.45em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.86em}
+.fs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.85em;cursor:pointer}
+.fs button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+
+.alert-banner{background:rgba(255,107,122,.14);border:1px solid var(--danger);color:#ffd5da;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:.9em}
+.gate-banner{background:rgba(255,204,102,.12);border:1px solid var(--warn);color:#ffe7b3;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:.88em}
+
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.cap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 11px;min-width:0}
+.cap.ok{border-left-color:var(--ok)}
+.cap.info{border-left-color:var(--accent)}
+.cap.warn{border-left-color:var(--warn)}
+.cap.cool{border-left-color:var(--cool)}
+.cap.danger{border-left-color:var(--danger)}
+.cap-t{font-weight:700;font-size:.88em;margin-bottom:2px}
+.cap-d{font-size:.76em;color:var(--muted);line-height:1.45}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+h2{font-size:1.08em;margin:0 0 10px;color:var(--accent)}
+p{margin:.4em 0}
+.note{font-size:.84em;color:var(--muted)}
+a{color:var(--accent)}
+.headline{font-size:1.08em;font-weight:700;line-height:1.5}
+.k{color:var(--warn);font-weight:700}
+
+.rp{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:86px;height:22px;border-radius:999px;background:var(--track);overflow:hidden;font-size:.76em;flex:none}
+.rp i{position:absolute;left:0;top:0;bottom:0;background:var(--rain);opacity:.85}
+.rp.hi i{background:var(--rainhi);opacity:1}
+.rp b{position:relative;padding:0 8px;white-space:nowrap}
+.rp.na{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
+.dleft{display:flex;align-items:center;gap:10px}
+.range{font-size:1.45em;font-weight:800;white-space:nowrap}
+.lo{color:#8cc7ff}
+.hi{color:#ffb38a}
+.sep{color:var(--muted);margin:0 2px}
+.meta{display:flex;flex-direction:column;gap:4px}
+.cond{font-weight:700;font-size:1em}
+
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;min-width:0}
+.sl{font-weight:700;font-size:.92em}
+.sl span{display:block;font-weight:400;font-size:.74em;color:var(--muted)}
+.big{font-size:1.95em;font-weight:800;line-height:1.15;margin:4px 0 6px}
+.big.na{font-size:.95em;color:var(--muted);margin:14px 0 10px;font-weight:600}
+.slot .rp{width:100%;min-width:0}
+.sub2{font-size:.7em;color:var(--muted);margin-top:6px}
+.micro{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.78em;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+
+.wrow{display:grid;grid-template-columns:52px 34px 1fr 96px;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.wrow.head{border-top:none;padding:0 0 4px}
+.wd b{display:block;font-size:.92em}
+.wd span{font-size:.74em;color:var(--muted)}
+.wm{padding:16px 26px 0}
+.trk{position:relative;height:8px;background:var(--track);border-radius:999px}
+.bar{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#5fb3ff,#ff9e6d)}
+.lab{position:absolute;top:-17px;font-size:.74em;font-weight:700;white-space:nowrap}
+.lab.lo{transform:translateX(-100%);padding-right:3px;color:#8cc7ff}
+.lab.hi{padding-left:3px;color:#ffb38a}
+.wn{font-size:.73em;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.flag{display:inline-block;padding:0 6px;border:1px solid var(--warn);color:var(--warn);border-radius:999px;font-size:.88em}
+.wrow .rp{min-width:0;width:100%}
+
+/* 天氣動畫 SVG */
+.wx{width:42px;height:42px;flex:none}
+.wx.sm{width:32px;height:32px}
+.wx .sun circle{fill:#ffd166}
+.wx .sun rect{fill:#ffd166}
+.wx .rays{animation:spin 16s linear infinite}
+.wx .cloud{fill:#dce7f2}
+.wx .cloud.back{fill:#9fb0c3}
+.wx .cloud.dark{fill:#8da2b8}
+.wx .cloud.front{animation:drift 4.5s ease-in-out infinite}
+.wx .drop{stroke:#4fa8ff;stroke-width:2.5;stroke-linecap:round;animation:fall 1.4s linear infinite}
+.wx .drop.d1{animation-delay:.45s}
+.wx .drop.d2{animation-delay:.9s}
+.wx .bolt{fill:#ffd166;animation:flash 1.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(2.5px)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+@keyframes flash{0%,45%,55%,100%{opacity:1}50%{opacity:.25}}
+
+.src-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.78em}
+.src-table th,.src-table td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.src-table th{color:var(--muted);font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-size:.88em}
+ul.src{padding-left:18px;margin:8px 0;font-size:.82em}
+ul.src li{margin:4px 0;word-break:break-all}
+footer{margin-top:20px;color:var(--muted);font-size:.8em}
+
+@media (max-width:520px){
+  .caps{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  body{padding:0 12px 32px}
+  .wrow{grid-template-columns:44px 28px 1fr 82px;gap:6px}
+  .wm{padding:16px 22px 0}
+  .big{font-size:1.65em}
+  .wx.sm{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>花壇鄉天氣日報</h1>
+  <div class="sub">2026 年 12 月 6 日（星期日）｜更新 18:09（台北時間）</div>
+  <div class="sub">大氣模式估算 AQI 72（PM2.5 22.1 μg/m³，今日尖峰 73）</div>
+  <div class="fs" aria-label="字級大小">
+    <button type="button" data-fs="15px">小</button>
+    <button type="button" data-fs="17px">中</button>
+    <button type="button" data-fs="19px" class="on">大</button>
+    <button type="button" data-fs="22px">特大</button>
+  </div>
+</header>
+
+
+
+<div class="caps"><div class="cap warn"><div class="cap-t">日夜溫差 11°C（大）</div><div class="cap-d">清晨偏涼、白天偏熱，務必採洋蔥式穿法，早出晚歸帶薄外套。</div></div><div class="cap info"><div class="cap-t">空品普通 AQI 72</div><div class="cap-d">PM2.5 約 22.1，一般人可正常戶外活動。</div></div><div class="cap info"><div class="cap-t">外出／防風防曬</div><div class="cap-d">偶有短暫雨可能（46%）</div></div></div>
+
+<section>
+  <h2>一週天氣概況</h2>
+  <p class="headline">今天（12/06）多雲，氣溫 20–31°C、降雨機率 46%；<span class="k">日夜溫差 11°C</span>。</p>
+<p>明日（12/07）多雲，約 22–31°C、降雨機率 6%。<span class="k">本週須留意 12/06 有顯著降雨可能</span>；12/06（週日）清晨低溫約 20°C，12/08（週二）白天高溫可達 31°C。空氣品質方面，大氣模式估算 AQI 72（PM2.5 22.1 μg/m³，今日尖峰 73）。</p>
+</section>
+
+<section>
+  <h2>今日（12/06 星期日）</h2>
+  <div class="dtop"><div class="dleft"><svg class="wx wx-cloud" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg><div class="range"><span class="lo">20°</span><span class="sep">～</span><span class="hi">31°</span></div></div><div class="meta"><div class="cond">多雲</div><span class="rp"><i style="width:46%"></i><b>降雨 33–58%</b></span></div></div><div class="slots"><div class="slot"><div class="sl">早上<span>08:00</span></div><div class="big">25°</div><span class="rp"><i style="width:29%"></i><b>降雨 0–58%</b></span><div class="sub2">範圍 23–25° · 體感 27°</div></div><div class="slot"><div class="sl">中午<span>12:00</span></div><div class="big">30°</div><span class="rp"><i style="width:15%"></i><b>降雨 0–30%</b></span><div class="sub2">範圍 29–31° · 體感 32° · 陣風 30k</div></div><div class="slot"><div class="sl">晚上<span>20:00</span></div><div class="big">26°</div><span class="rp"><i style="width:0%"></i><b>降雨 0%</b></span><div class="sub2">範圍 25–27° · 體感 30°</div></div></div><div class="micro"><span>露點：20.6°C（舒適微潤）</span><span>風向：南風</span><span>最大陣風：30 km/h</span><span>紫外線指數：5</span></div>
+</section>
+
+<section>
+  <h2>明日（12/07 星期一）</h2>
+  <div class="dtop"><div class="dleft"><svg class="wx wx-cloud" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg><div class="range"><span class="lo">22°</span><span class="sep">～</span><span class="hi">31°</span></div></div><div class="meta"><div class="cond">多雲</div><span class="rp"><i style="width:6%"></i><b>降雨 6%</b></span></div></div><div class="slots"><div class="slot"><div class="sl">早上<span>08:00</span></div><div class="big">24°</div><span class="rp"><i style="width:0%"></i><b>降雨 0%</b></span><div class="sub2">範圍 24–25° · 體感 28°</div></div><div class="slot"><div class="sl">中午<span>12:00</span></div><div class="big">30°</div><span class="rp"><i style="width:1%"></i><b>降雨 1%</b></span><div class="sub2">範圍 29–32° · 體感 34°</div></div><div class="slot"><div class="sl">晚上<span>21:00</span></div><div class="big">26°</div><span class="rp"><i style="width:3%"></i><b>降雨 3%</b></span><div class="sub2">範圍 24–27° · 體感 29°</div></div></div><div class="micro"><span>最大陣風：31 km/h</span><span>紫外線指數：5</span><span>預估雨量：0.1 mm</span></div>
+</section>
+
+<section>
+  <h2>一週綜合預報</h2>
+  <div class="wrow head"><div class="wd"><b>週日</b><span>12/06</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:12.5%;width:68.8%"><span class="lab lo" style="left:0">20°</span><span class="lab hi" style="right:0;transform:translateX(100%)">31°</span></div></div><div class="wn"><span>多雲</span></div></div><div><span class="rp"><i style="width:46%"></i><b>降雨 33–58%</b></span></div></div><div class="wrow"><div class="wd"><b>週一</b><span>12/07</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:25.0%;width:56.2%"><span class="lab lo" style="left:0">22°</span><span class="lab hi" style="right:0;transform:translateX(100%)">31°</span></div></div><div class="wn"><span>多雲</span><span class="flag">各家分歧</span></div></div><div><span class="rp"><i style="width:6%"></i><b>降雨 6%</b></span></div></div><div class="wrow"><div class="wd"><b>週二</b><span>12/08</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:31.2%;width:50.0%"><span class="lab lo" style="left:0">23°</span><span class="lab hi" style="right:0;transform:translateX(100%)">31°</span></div></div><div class="wn"><span>多雲</span></div></div><div><span class="rp"><i style="width:7%"></i><b>降雨 7%</b></span></div></div><div class="wrow"><div class="wd"><b>週三</b><span>12/09</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:18.8%;width:50.0%"><span class="lab lo" style="left:0">21°</span><span class="lab hi" style="right:0;transform:translateX(100%)">29°</span></div></div><div class="wn"><span>多雲</span></div></div><div><span class="rp"><i style="width:17%"></i><b>降雨 17%</b></span></div></div><div class="wrow"><div class="wd"><b>週四</b><span>12/10</span></div><div><svg class="wx wx-rain sm" viewBox="0 0 64 68" aria-hidden="true"><path class="cloud dark" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/><line class="drop d0" x1="24" y1="52" x2="21" y2="60"/><line class="drop d1" x1="33" y1="52" x2="30" y2="60"/><line class="drop d2" x1="42" y1="52" x2="39" y2="60"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:12.5%;width:43.8%"><span class="lab lo" style="left:0">20°</span><span class="lab hi" style="right:0;transform:translateX(100%)">27°</span></div></div><div class="wn"><span>零星毛雨</span><span class="flag">各家分歧</span></div></div><div><span class="rp"><i style="width:21%"></i><b>降雨 21%</b></span></div></div><div class="wrow"><div class="wd"><b>週五</b><span>12/11</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:12.5%;width:37.5%"><span class="lab lo" style="left:0">20°</span><span class="lab hi" style="right:0;transform:translateX(100%)">26°</span></div></div><div class="wn"><span>多雲</span></div></div><div><span class="rp"><i style="width:24%"></i><b>降雨 24%</b></span></div></div><div class="wrow"><div class="wd"><b>週六</b><span>12/12</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:12.5%;width:37.5%"><span class="lab lo" style="left:0">20°</span><span class="lab hi" style="right:0;transform:translateX(100%)">26°</span></div></div><div class="wn"><span>多雲</span></div></div><div><span class="rp"><i style="width:15%"></i><b>降雨 15%</b></span></div></div>
+</section>
+
+<section>
+  <h2>統整方式與資料驗證</h2>
+  <p>本報透過雲端 API 管線自動彙整 3 個新鮮來源（歐洲 ECMWF、美國 NOAA GFS、日本氣象廳 JMA），採中位數統合並執行離群值偵測與鮮度驗證。今日各家最高溫區間為 29.9–31.0°C。</p>
+  <p class="note">挪威氣象局讀取失敗：URLError；未設定 CWA_API_KEY（公開網頁備援受限：URLError）</p>
+  <details>
+    <summary>各來源原始數值、空氣品質與校驗明細</summary>
+    <p class="note">尚無昨日實測對照紀錄（設定 CWA_API_KEY 後將每日自動對比花壇站 C0G910 誤差）。</p>
+    <table class="src-table"><thead><tr><th>來源</th><th>狀態</th><th>今日預報</th><th>資料時間</th></tr></thead><tbody><tr><td>歐洲 ECMWF</td><td>新鮮採用</td><td>19.9～30.8°C / 33%</td><td>2026-12-06 (即時數值模式)</td></tr><tr><td>美國 NOAA GFS</td><td>新鮮採用</td><td>22.0～31.0°C / 58%</td><td>2026-12-06 (即時數值模式)</td></tr><tr><td>日本氣象廳 JMA</td><td>新鮮採用</td><td>19.9～29.9°C / None%</td><td>2026-12-06 (即時數值模式)</td></tr></tbody></table>
+  </details>
+</section>
+
+<footer>
+  資料截止：管線自動抓取於 12/06 18:09 TST（有效來源 3 個）｜<a href="https://claude.ai/artifact/JPGzRGGXD5LypzUA55ZoKg">固定頁面連結</a>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.fs button');
+  function apply(sz){
+    document.documentElement.style.setProperty('--fs', sz);
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-fs') === sz); });
+    try{ localStorage.setItem('huatan_fs', sz); }catch(e){}
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-fs')); });
+  });
+  try{
+    var saved = localStorage.getItem('huatan_fs');
+    if(saved) apply(saved);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
