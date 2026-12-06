@@ -229,7 +229,9 @@ def render_capsules(adv: dict[str, Any]) -> str:
 def render_obs_line(obs: dict[str, Any] | None, aq: dict[str, Any] | None) -> str:
     parts: list[str] = []
     if obs and obs.get("temp") is not None:
-        parts.append(f"{obs.get('station_name', '花壇')}實測 {obs['temp']:.1f}°C（濕度 {obs.get('rh', '—')}%）")
+        rh = obs.get("rh")
+        rh_txt = f"（濕度 {rh:.0f}%）" if isinstance(rh, (int, float)) else ""
+        parts.append(f"{obs.get('station_name', '花壇')}實測 {obs['temp']:.1f}°C{rh_txt}")
     if aq and aq.get("summary") and aq["summary"] != "未提供":
         parts.append(aq["summary"])
     return esc(" ｜ ".join(parts)) if parts else "來源：多國數值模式與氣象公開介面整合"
@@ -255,7 +257,12 @@ def render_verification_and_sources(data: dict[str, Any]) -> tuple[str, str]:
     for k, info in s_meta.items():
         status = "新鮮採用" if info.get("fresh") else f"未採用（{info.get('reason') or '過期'}）"
         td = info.get("today") or {}
-        t_txt = f"{td['low']}～{td['high']}°C / {td.get('rain_prob', '—')}%" if td else "—"
+        if td and td.get("low") is not None and td.get("high") is not None:
+            rp = td.get("rain_prob")
+            rp_txt = f" / {rp}%" if rp is not None else " / —"
+            t_txt = f"{td['low']}～{td['high']}°C{rp_txt}"
+        else:
+            t_txt = "—"
         rows.append(
             f"<tr><td>{esc(info.get('name', k))}</td><td>{esc(status)}</td>"
             f"<td>{esc(t_txt)}</td><td>{esc(info.get('updated_at', '—'))}</td></tr>"
