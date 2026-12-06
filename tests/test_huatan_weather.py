@@ -311,6 +311,22 @@ class TestHuatanWeather(unittest.TestCase):
         latest = hw.synthesize_report_data(self.now, sources, [], None, None, None, [], [])
         self.assertEqual(latest["today"]["cond"], "晴時多雲")
 
+    def test_moenv_aqi_supports_list_and_dict_payloads(self):
+        sample_rows = [
+            {"sitename": "汐止", "county": "新北市", "aqi": "40", "pm2.5": "10", "status": "良好"},
+            {"sitename": "員林", "county": "彰化縣", "aqi": "81", "pm2.5": "25.4", "status": "普通", "pollutant": "細懸浮微粒"},
+            {"sitename": "彰化", "county": "彰化縣", "aqi": "68", "pm2.5": "19.2", "status": "普通", "pollutant": "細懸浮微粒", "publishtime": "2026/12/06 18:00:00"},
+        ]
+        res_list = hw.parse_moenv_aqi(sample_rows)
+        self.assertIsNotNone(res_list)
+        self.assertEqual(res_list["primary"]["sitename"], "彰化")
+        self.assertEqual(res_list["primary"]["aqi"], 68.0)
+        self.assertEqual(res_list["primary"]["pm2_5"], 19.2)
+
+        res_dict = hw.parse_moenv_aqi({"records": sample_rows})
+        self.assertIsNotNone(res_dict)
+        self.assertEqual(res_dict["primary"]["sitename"], "彰化")
+
 
 if __name__ == "__main__":
     unittest.main()
