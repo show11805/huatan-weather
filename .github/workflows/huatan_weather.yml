@@ -53,12 +53,15 @@ jobs:
           fi
 
       - name: Optional event-driven alert via ntfy.sh
-        if: ${{ secrets.NTFY_TOPIC != '' }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           python3 - << 'EOF'
           import json, os, urllib.request
+          topic = os.environ.get("NTFY_TOPIC", "").strip()
+          if not topic:
+              print("未設定 NTFY_TOPIC，略過即時告警。")
+              raise SystemExit(0)
           with open("data/latest.json", "r", encoding="utf-8") as f:
               d = json.load(f)
           alerts = d.get("alerts") or []
@@ -74,7 +77,7 @@ jobs:
           if msgs:
               body = "【花壇鄉氣象即時提醒】\n" + "\n".join(msgs) + "\n詳見：" + d.get("artifact_url", "")
               req = urllib.request.Request(
-                  f"https://ntfy.sh/{os.environ['NTFY_TOPIC']}",
+                  f"https://ntfy.sh/{topic}",
                   data=body.encode("utf-8"),
                   headers={"Title": "Huatan Weather Alert", "Priority": "high"},
                   method="POST",
