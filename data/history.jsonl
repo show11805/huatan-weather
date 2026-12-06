@@ -1,1 +1,1 @@
-{"date": "2026-12-06", "generated_iso": "2026-12-06T18:09:47.893727+08:00", "fresh_sources": ["歐洲 ECMWF", "美國 NOAA GFS", "日本氣象廳 JMA"], "pred_today": {"low_med": 19.9, "high_med": 30.8}, "aqi": 72, "obs_snapshot": null, "verified_errors": {}}
+{"date": "2026-12-06", "generated_iso": "2026-12-06T18:24:55.725621+08:00", "fresh_sources": ["歐洲 ECMWF", "美國 NOAA GFS", "日本氣象廳 JMA", "挪威氣象局 (yr.no)", "中央氣象署 (公開網頁)"], "pred_today": {"low_med": 22.0, "high_med": 29.9}, "aqi": 72, "obs_snapshot": null, "verified_errors": {}}
