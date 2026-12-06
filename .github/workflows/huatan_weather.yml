@@ -1,0 +1,100 @@
+name: Huatan Weather Daily Snapshot
+
+on:
+  schedule:
+    # 台北時間 週一～五 06:55 (UTC 週日～四 22:55) — 供 07:10 Claude 平日排程使用
+    - cron: "55 22 * * 0-4"
+    # 台北時間 週六～日 08:30 (UTC 週六、日 00:30) — 供 08:45 Claude 週末排程使用
+    - cron: "30 0 * * 0,6"
+  workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: "略過單元測試（預設不略過）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-build-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        if: ${{ github.event.inputs.skip_tests != 'true' }}
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Fetch multi-model weather & air quality
+        env:
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
+          MOENV_API_KEY: ${{ secrets.MOENV_API_KEY }}
+        run: |
+          python3 huatan_weather.py --out data/latest.json --history data/history.jsonl
+
+      - name: Build fixed-layout HTML & Markdown with Quality Gate
+        run: |
+          set +e
+          python3 -I build.py template.html data/latest.json out/report.html out/report.md --respect-gate
+          RC=$?
+          set -e
+          if [ "$RC" -eq 3 ]; then
+            echo "Quality Gate 觸發凍結保護：保留既有的 out/report.html 與 out/report.md。"
+          elif [ "$RC" -ne 0 ]; then
+            exit "$RC"
+          fi
+
+      - name: Optional event-driven alert via ntfy.sh
+        if: ${{ secrets.NTFY_TOPIC != '' }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, urllib.request
+          with open("data/latest.json", "r", encoding="utf-8") as f:
+              d = json.load(f)
+          alerts = d.get("alerts") or []
+          aqi = (d.get("air_quality") or {}).get("aqi")
+          qg = d.get("quality_gate") or {}
+          msgs = []
+          if alerts:
+              msgs.append("警特報：" + "、".join(a["title"] for a in alerts))
+          if aqi is not None and aqi >= 101:
+              msgs.append(f"空品橘紅警示 AQI {aqi}")
+          if qg.get("freeze_overwrite"):
+              msgs.append("資料管線觸發凍結保護：" + "；".join(qg.get("reasons") or []))
+          if msgs:
+              body = "【花壇鄉氣象即時提醒】\n" + "\n".join(msgs) + "\n詳見：" + d.get("artifact_url", "")
+              req = urllib.request.Request(
+                  f"https://ntfy.sh/{os.environ['NTFY_TOPIC']}",
+                  data=body.encode("utf-8"),
+                  headers={"Title": "Huatan Weather Alert", "Priority": "high"},
+                  method="POST",
+              )
+              urllib.request.urlopen(req, timeout=10)
+              print("已送出 ntfy 告警:", msgs)
+          else:
+              print("無突發警特報或空品異常，略過即時告警。")
+          EOF
+
+      - name: Commit and push updated data & outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/history.jsonl out/report.html out/report.md
+          if git diff --cached --quiet; then
+            echo "無內容變更，略過 commit。"
+          else
+            STAMP=$(TZ='Asia/Taipei' date +'%Y-%m-%d %H:%M TPE')
+            git commit -m "chore(weather): update Huatan daily snapshot ($STAMP)"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
