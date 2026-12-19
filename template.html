@@ -2,8 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="花壇天氣">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
 <title>花壇鄉天氣日報</title>
 <style>
 :root{
@@ -15,13 +23,28 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background-color:#0f1419 !important;background:var(--bg) !important;color:var(--text) !important}
-body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.6;padding:0 16px 40px;max-width:760px;margin:0 auto}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.6;
+  padding:calc(env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  max-width:760px;margin:0 auto;
+  -webkit-tap-highlight-color:transparent;
+}
 header{padding:20px 0 12px;border-bottom:1px solid var(--line)}
+.htop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 h1{font-size:1.45em;margin:0 0 4px}
 .sub{color:var(--muted);font-size:.86em}
-.fs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;align-items:center}
-.fs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.85em;cursor:pointer}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fs button,.act-btn{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.82em;cursor:pointer;line-height:1.2}
 .fs button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.act-group{display:flex;gap:6px;align-items:center}
+.act-btn:active{transform:scale(.97);background:var(--card2)}
+.act-btn.primary{border-color:var(--accent);color:var(--accent)}
+
+.pwa-tip{display:none;background:rgba(95,179,255,.12);border:1px solid rgba(95,179,255,.45);color:#d7ecff;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.82em;line-height:1.5}
+.pwa-tip.show{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pwa-tip button{background:none;border:none;color:var(--muted);font-size:1.1em;cursor:pointer;padding:0 4px;line-height:1}
 
 .alert-banner{background:rgba(255,107,122,.14);border:1px solid var(--danger);color:#ffd5da;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:.9em}
 .gate-banner{background:rgba(255,204,102,.12);border:1px solid var(--warn);color:#ffe7b3;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:.88em}
@@ -115,7 +138,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.8em}
   .caps{grid-template-columns:1fr}
 }
 @media (max-width:420px){
-  body{padding:0 12px 32px}
+  body{padding-left:max(12px, env(safe-area-inset-left, 0px));padding-right:max(12px, env(safe-area-inset-right, 0px))}
   .wrow{grid-template-columns:44px 28px 1fr 82px;gap:6px}
   .wm{padding:16px 22px 0}
   .big{font-size:1.65em}
@@ -125,14 +148,28 @@ footer{margin-top:20px;color:var(--muted);font-size:.8em}
 </head>
 <body>
 <header>
-  <h1>花壇鄉天氣日報</h1>
-  <div class="sub">{{TITLE_DATE}}｜更新 {{UPDATED}}（台北時間）</div>
-  <div class="sub">{{OBS_LINE}}</div>
-  <div class="fs" aria-label="字級大小">
-    <button type="button" data-fs="15px">小</button>
-    <button type="button" data-fs="17px">中</button>
-    <button type="button" data-fs="19px" class="on">大</button>
-    <button type="button" data-fs="22px">特大</button>
+  <div class="htop">
+    <div>
+      <h1>花壇鄉天氣日報</h1>
+      <div class="sub">{{TITLE_DATE}}｜更新 {{UPDATED}}（台北時間）</div>
+      <div class="sub">{{OBS_LINE}}</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="fs" aria-label="字級大小">
+      <button type="button" data-fs="15px">小</button>
+      <button type="button" data-fs="17px">中</button>
+      <button type="button" data-fs="19px" class="on">大</button>
+      <button type="button" data-fs="22px">特大</button>
+    </div>
+    <div class="act-group">
+      <button type="button" class="act-btn" id="btn-install" style="display:none">＋ 主畫面</button>
+      <button type="button" class="act-btn primary" id="btn-refresh">↻ 重新整理</button>
+    </div>
+  </div>
+  <div class="pwa-tip" id="pwa-tip">
+    <span id="pwa-tip-text"></span>
+    <button type="button" id="pwa-tip-close" aria-label="關閉提示">×</button>
   </div>
 </header>
 
@@ -190,6 +227,56 @@ footer{margin-top:20px;color:var(--muted);font-size:.8em}
     var saved = localStorage.getItem('huatan_fs');
     if(saved) apply(saved);
   }catch(e){}
+
+  var refreshBtn = document.getElementById('btn-refresh');
+  if(refreshBtn){
+    refreshBtn.addEventListener('click', function(){
+      refreshBtn.textContent = '更新中…';
+      var u = new URL(location.href);
+      u.searchParams.set('t', String(Date.now()));
+      location.replace(u.toString());
+    });
+  }
+
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var installBtn = document.getElementById('btn-install');
+  var tip = document.getElementById('pwa-tip');
+  var tipText = document.getElementById('pwa-tip-text');
+  var tipClose = document.getElementById('pwa-tip-close');
+  var deferredPrompt = null;
+
+  if(tipClose){
+    tipClose.addEventListener('click', function(){ tip.classList.remove('show'); });
+  }
+
+  if(!isStandalone && installBtn){
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+    });
+
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if(isIOS){
+      installBtn.style.display = 'inline-block';
+    }
+
+    installBtn.addEventListener('click', function(){
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(){
+          deferredPrompt = null;
+          installBtn.style.display = 'none';
+        });
+      }else if(isIOS){
+        tipText.textContent = 'iPhone 加入主畫面：點底部「分享」圖示 → 選擇「加入主畫面」，就能像 App 一樣隨時看花壇天氣。';
+        tip.classList.add('show');
+      }else{
+        tipText.textContent = '請點瀏覽器右上角選單 → 選擇「加到主畫面」或「安裝應用程式」。';
+        tip.classList.add('show');
+      }
+    });
+  }
 })();
 </script>
 </body>
