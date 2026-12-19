@@ -1,0 +1,57 @@
+name: Deploy Huatan Weather to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "out/report.html"
+      - "manifest.webmanifest"
+      - "icon.svg"
+      - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: ["Huatan Weather Daily Snapshot"]
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Prepare static mobile site
+        run: |
+          mkdir -p _site
+          cp out/report.html _site/index.html
+          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest _site/; fi
+          if [ -f icon.svg ]; then cp icon.svg _site/; fi
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
