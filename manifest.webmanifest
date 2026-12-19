@@ -1,0 +1,20 @@
+{
+  "name": "花壇鄉天氣日報",
+  "short_name": "花壇天氣",
+  "description": "彰化縣花壇鄉每日多模式天氣預報與空氣品質日報（手機版）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
