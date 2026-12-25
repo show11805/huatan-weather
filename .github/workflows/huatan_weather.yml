@@ -2,10 +2,8 @@ name: Huatan Weather Daily Snapshot
 
 on:
   schedule:
-    # 台北時間 週一～五 06:55 (UTC 週日～四 22:55) — 供 07:10 Claude 平日排程使用
-    - cron: "55 22 * * 0-4"
-    # 台北時間 週六～日 08:30 (UTC 週六、日 00:30) — 供 08:45 Claude 週末排程使用
-    - cron: "30 0 * * 0,6"
+    # 台北時間 每天（一～日）07:00 更新 (UTC 前一天 23:00)
+    - cron: "0 23 * * *"
   workflow_dispatch:
     inputs:
       skip_tests:
