@@ -242,18 +242,81 @@ footer{text-align:center;padding:4px 0 2px}
 @media (prefers-reduced-motion:reduce){
   .wx .rays,.wx .cloud.front,.wx .drop,.wx .bolt{animation:none}
 }
+
+/* ===== 氛圍版（2026-12-26）：今日一句／氛圍光／時間色溫／微動畫／陪伴卡／溫度金線 ===== */
+body{--atmo-gold:rgba(212,175,55,.30);--atmo-em:rgba(24,60,53,.95)}
+body[data-tod="dawn"]{--atmo-gold:rgba(242,220,155,.22);--atmo-em:rgba(52,120,100,.85)}
+body[data-tod="day"]{--atmo-gold:rgba(242,220,155,.36);--atmo-em:rgba(24,60,53,.80)}
+body[data-tod="dusk"]{--atmo-gold:rgba(212,150,55,.42);--atmo-em:rgba(60,44,30,.85)}
+body[data-tod="night"]{--atmo-gold:rgba(212,175,55,.20);--atmo-em:rgba(16,42,38,.95)}
+body{
+  background:
+    radial-gradient(120% 520px at 78% -120px, var(--atmo-gold) 0%, rgba(14,18,20,0) 58%),
+    radial-gradient(110% 520px at 8% -80px, var(--atmo-em) 0%, rgba(14,18,20,0) 62%),
+    #0e1214 !important;
+  transition:background 1.2s ease;
+}
+.atmo{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.atmo-glow{position:absolute;top:-90px;right:-50px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,220,155,.42),transparent 65%);
+  animation:atmo-breathe 5.5s ease-in-out infinite}
+body.mood-sun .atmo-glow{background:radial-gradient(circle,rgba(242,220,155,.62),transparent 65%)}
+body.mood-rain .atmo-glow,body.mood-aqi .atmo-glow{opacity:.45}
+body.mood-cold .atmo-glow{background:radial-gradient(circle,rgba(220,238,255,.34),transparent 65%)}
+@keyframes atmo-breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.13)}}
+.atmo-line{position:absolute;left:-35%;width:55%;height:1px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(129,240,200,.55),transparent)}
+body.mood-wind .atmo-line{animation:atmo-flow 4.5s linear infinite}
+.atmo-line.l1{top:118px}.atmo-line.l2{top:146px;animation-delay:1.4s !important}
+.atmo-line.l3{top:94px;animation-delay:2.6s !important}
+@keyframes atmo-flow{0%{transform:translateX(0);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(340%);opacity:0}}
+.atmo-drop{position:absolute;top:-40px;width:2px;height:34px;border-radius:99px;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(110,231,183,.75))}
+body.mood-rain .atmo-drop{animation:atmo-fall 1.6s linear infinite}
+.atmo-drop.d1{left:18%}.atmo-drop.d2{left:38%;animation-delay:.5s !important}
+.atmo-drop.d3{left:62%;animation-delay:.9s !important}.atmo-drop.d4{left:84%;animation-delay:.25s !important}
+@keyframes atmo-fall{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(52vh);opacity:0}}
+header,section,footer,.caps,.alert-banner,.gate-banner,.care{position:relative;z-index:1}
+.mood{margin:20px 2px 2px;animation:mood-rise 1.2s ease both}
+.mood-line{font-size:1.28em;line-height:1.65;letter-spacing:.06em;color:#fff3cd;font-weight:600}
+.mood-sub{color:var(--muted);font-size:.86em;line-height:1.6;margin-top:5px;letter-spacing:.03em}
+@keyframes mood-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section{animation:mood-rise 1s ease both}
+section:nth-of-type(2){animation-delay:.08s}section:nth-of-type(3){animation-delay:.16s}
+section:nth-of-type(4){animation-delay:.24s}section:nth-of-type(5){animation-delay:.32s}
+.care{margin-top:14px;border-left:2px solid var(--gold);border-radius:0 14px 14px 0;
+  padding:11px 14px;background:linear-gradient(90deg,rgba(212,175,55,.13),transparent 78%);
+  font-size:.94em;line-height:1.65;letter-spacing:.03em}
+.week-curve{margin:2px 0 6px}
+.week-curve svg{width:100%;height:auto;display:block}
+.curve-line{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.curve-line.hi{stroke:#d4af37;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+.curve-line.lo{stroke:#34d399;stroke-opacity:.85}
+.curve-dot-hi{fill:#f2dc9b;stroke:#7a5c1c;stroke-width:2}
+.curve-dot-lo{fill:#81f0c8;stroke:#065f46;stroke-width:2}
+.curve-lab{font-size:21px;font-weight:700;text-anchor:middle}
+.curve-lab.hi{fill:#f2dc9b}.curve-lab.lo{fill:#81f0c8}
+.curve-wk{font-size:20px;fill:#9ca3af;text-anchor:middle}
+.curve-note{color:var(--muted);font-size:.84em;margin-top:2px;letter-spacing:.03em}
+body.scrolling .atmo *,body.scrolling .wx .rays,body.scrolling .wx .cloud.front,
+body.scrolling .wx .drop,body.scrolling .wx .bolt{animation-play-state:paused !important}
+@media (prefers-reduced-motion:reduce){
+  .atmo-glow,.atmo-line,.atmo-drop,.mood,section{animation:none !important}
+}
 </style>
 </head>
-<body>
+<body class="mood-wind">
+<div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
 <header>
   <div class="htop">
     <div>
       <div class="kicker">HUATAN WEATHER</div>
       <h1>花壇鄉天氣日報</h1>
       <div class="sub">2026 年 12 月 25 日（星期五）｜更新 10:47（台北時間）</div>
-      <div class="sub">花壇實測 22.9°C（濕度 94%） ｜ 彰化站 AQI 65（普通，PM2.5 17.0 μg/m³）</div>
+      <div class="sub">花壇實測 22.9°C（濕度 94%） ｜ 彰化站 AQI 65（普通，PM2.5 17.0 μg/m³）<span id="tod-label"></span></div>
     </div>
   </div>
+  <div class="mood"><div class="mood-line">今天的風有點急，人可以穩一點。</div><div class="mood-sub">清晨偏涼、白天偏熱，務必採洋蔥式穿法，早出晚歸帶薄外套。</div></div>
   <div class="toolbar">
     <div class="fs" aria-label="字級大小">
       <button type="button" data-fs="15px">小</button>
@@ -275,6 +338,7 @@ footer{text-align:center;padding:4px 0 2px}
 <div class="alert-banner"><strong>彰化縣天氣警特報：</strong>陸上強風特報</div>
 
 <div class="caps"><div class="cap warn"><div class="cap-t">日夜溫差 10°C（大）</div><div class="cap-d">清晨偏涼、白天偏熱，務必採洋蔥式穿法，早出晚歸帶薄外套。</div></div><div class="cap info"><div class="cap-t">空品普通 AQI 65</div><div class="cap-d">PM2.5 約 17.0，一般人可正常戶外活動。</div></div><div class="cap danger"><div class="cap-t">外出／防風防曬</div><div class="cap-d">警特報：陸上強風特報；無顯著降雨（20%）；陣風可達 56 km/h，騎車注意側風</div></div></div>
+<div class="care">今天適合薄外套隨身帶，早晚都用得到，騎車注意側風，陽台物品先固定。</div>
 
 <section>
   <h2>一週天氣概況</h2>
@@ -294,6 +358,7 @@ footer{text-align:center;padding:4px 0 2px}
 
 <section id="week">
   <h2>一週綜合預報</h2>
+  <div class="week-curve"><svg viewBox="0 0 680 190" role="img" aria-label="一週溫度走勢"><polyline points="42,112 141,129 241,135 340,129 439,101 539,84 638,84" class="curve-line lo"/><polyline points="42,56 141,101 241,96 340,68 439,56 539,51 638,45" class="curve-line hi"/><circle cx="42" cy="56" r="5" class="curve-dot-hi"/><circle cx="42" cy="112" r="5" class="curve-dot-lo"/><circle cx="141" cy="101" r="5" class="curve-dot-hi"/><circle cx="141" cy="129" r="5" class="curve-dot-lo"/><circle cx="241" cy="96" r="5" class="curve-dot-hi"/><circle cx="241" cy="135" r="5" class="curve-dot-lo"/><circle cx="340" cy="68" r="5" class="curve-dot-hi"/><circle cx="340" cy="129" r="5" class="curve-dot-lo"/><circle cx="439" cy="56" r="5" class="curve-dot-hi"/><circle cx="439" cy="101" r="5" class="curve-dot-lo"/><circle cx="539" cy="51" r="5" class="curve-dot-hi"/><circle cx="539" cy="84" r="5" class="curve-dot-lo"/><circle cx="638" cy="45" r="5" class="curve-dot-hi"/><circle cx="638" cy="84" r="5" class="curve-dot-lo"/><text x="42" y="44" class="curve-lab hi">23°</text><text x="42" y="132" class="curve-lab lo">13°</text><text x="42" y="182" class="curve-wk">週五</text><text x="141" y="89" class="curve-lab hi">15°</text><text x="141" y="149" class="curve-lab lo">10°</text><text x="141" y="182" class="curve-wk">週六</text><text x="241" y="84" class="curve-lab hi">16°</text><text x="241" y="155" class="curve-lab lo">9°</text><text x="241" y="182" class="curve-wk">週日</text><text x="340" y="56" class="curve-lab hi">21°</text><text x="340" y="149" class="curve-lab lo">10°</text><text x="340" y="182" class="curve-wk">週一</text><text x="439" y="44" class="curve-lab hi">23°</text><text x="439" y="121" class="curve-lab lo">15°</text><text x="439" y="182" class="curve-wk">週二</text><text x="539" y="39" class="curve-lab hi">24°</text><text x="539" y="104" class="curve-lab lo">18°</text><text x="539" y="182" class="curve-wk">週三</text><text x="638" y="33" class="curve-lab hi">25°</text><text x="638" y="104" class="curve-lab lo">18°</text><text x="638" y="182" class="curve-wk">週四</text></svg><div class="curve-note">週日最冷 9°，記得加衣；週四最暖 25°。</div></div>
   <div class="wrow head"><div class="wd"><b>週五</b><span>12/25</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:30.0%;width:50.0%"><span class="lab lo" style="left:0">13°</span><span class="lab hi" style="right:0;transform:translateX(100%)">23°</span></div></div><div class="wn"><span>陰時多雲</span><span class="flag">各家分歧</span></div></div><div><span class="rp"><i style="width:20%"></i><b>降雨 0–31%</b></span></div></div><div class="wrow"><div class="wd"><b>週六</b><span>12/26</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:15.0%;width:25.0%"><span class="lab lo" style="left:0">10°</span><span class="lab hi" style="right:0;transform:translateX(100%)">15°</span></div></div><div class="wn"><span>陰天</span></div></div><div><span class="rp"><i style="width:20%"></i><b>降雨 20%</b></span></div></div><div class="wrow"><div class="wd"><b>週日</b><span>12/27</span></div><div><svg class="wx wx-partly sm" viewBox="0 0 64 68" aria-hidden="true"><g class="sun small"><g class="rays" style="transform-origin:22px 20px"><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(0 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(45 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(90 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(135 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(180 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(225 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(270 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(315 22 20)"/></g><circle cx="22" cy="20" r="10"/></g><g transform="translate(6 6)"><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></g></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:10.0%;width:35.0%"><span class="lab lo" style="left:0">9°</span><span class="lab hi" style="right:0;transform:translateX(100%)">16°</span></div></div><div class="wn"><span>晴時多雲</span></div></div><div><span class="rp"><i style="width:2%"></i><b>降雨 2%</b></span></div></div><div class="wrow"><div class="wd"><b>週一</b><span>12/28</span></div><div><svg class="wx wx-partly sm" viewBox="0 0 64 68" aria-hidden="true"><g class="sun small"><g class="rays" style="transform-origin:22px 20px"><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(0 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(45 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(90 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(135 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(180 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(225 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(270 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(315 22 20)"/></g><circle cx="22" cy="20" r="10"/></g><g transform="translate(6 6)"><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></g></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:15.0%;width:55.0%"><span class="lab lo" style="left:0">10°</span><span class="lab hi" style="right:0;transform:translateX(100%)">21°</span></div></div><div class="wn"><span>晴時多雲</span></div></div><div><span class="rp"><i style="width:0%"></i><b>降雨 0%</b></span></div></div><div class="wrow"><div class="wd"><b>週二</b><span>12/29</span></div><div><svg class="wx wx-partly sm" viewBox="0 0 64 68" aria-hidden="true"><g class="sun small"><g class="rays" style="transform-origin:22px 20px"><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(0 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(45 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(90 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(135 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(180 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(225 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(270 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(315 22 20)"/></g><circle cx="22" cy="20" r="10"/></g><g transform="translate(6 6)"><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></g></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:40.0%;width:40.0%"><span class="lab lo" style="left:0">15°</span><span class="lab hi" style="right:0;transform:translateX(100%)">23°</span></div></div><div class="wn"><span>晴時多雲</span><span>約 1.2mm</span></div></div><div><span class="rp"><i style="width:10%"></i><b>降雨 3–31%</b></span></div></div><div class="wrow"><div class="wd"><b>週三</b><span>12/30</span></div><div><svg class="wx wx-partly sm" viewBox="0 0 64 68" aria-hidden="true"><g class="sun small"><g class="rays" style="transform-origin:22px 20px"><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(0 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(45 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(90 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(135 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(180 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(225 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(270 22 20)"/><rect x="20.4" y="1" width="3.2" height="6" rx="1.6" transform="rotate(315 22 20)"/></g><circle cx="22" cy="20" r="10"/></g><g transform="translate(6 6)"><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></g></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:55.0%;width:30.0%"><span class="lab lo" style="left:0">18°</span><span class="lab hi" style="right:0;transform:translateX(100%)">24°</span></div></div><div class="wn"><span>晴時多雲</span></div></div><div><span class="rp"><i style="width:17%"></i><b>降雨 3–31%</b></span></div></div><div class="wrow"><div class="wd"><b>週四</b><span>12/31</span></div><div><svg class="wx wx-cloud sm" viewBox="0 0 64 68" aria-hidden="true"><g transform="translate(10 -10)"><path class="cloud back" d="M30 40h22a8 8 0 0 0 1-16 10 10 0 0 0-19-3 8 8 0 0 0-4 19z"/></g><path class="cloud front" d="M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"/></svg></div><div class="wm"><div class="trk"><div class="bar" style="left:55.0%;width:35.0%"><span class="lab lo" style="left:0">18°</span><span class="lab hi" style="right:0;transform:translateX(100%)">25°</span></div></div><div class="wn"><span>陰時多雲</span></div></div><div><span class="rp"><i style="width:10%"></i><b>降雨 10%</b></span></div></div>
 </section>
 
@@ -315,6 +380,18 @@ footer{text-align:center;padding:4px 0 2px}
 
 <script>
 (function(){
+  var hour = new Date().getHours();
+  var tod = hour < 5 ? 'night' : hour < 9 ? 'dawn' : hour < 17 ? 'day' : hour < 20 ? 'dusk' : 'night';
+  document.body.setAttribute('data-tod', tod);
+  var todNames = {dawn:'｜清晨模式', day:'｜白天模式', dusk:'｜黃昏模式', night:'｜夜晚模式'};
+  var todLabel = document.getElementById('tod-label');
+  if(todLabel) todLabel.textContent = todNames[tod] || '';
+  var scrollTimer = null;
+  window.addEventListener('scroll', function(){
+    document.body.classList.add('scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function(){ document.body.classList.remove('scrolling'); }, 160);
+  }, {passive:true});
   var btns = document.querySelectorAll('.fs button');
   function apply(sz){
     document.documentElement.style.setProperty('--fs', sz);

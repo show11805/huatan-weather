@@ -194,6 +194,137 @@ def render_week(week: list[dict[str, Any]]) -> str:
     return "".join(rows)
 
 
+# ===== 氛圍版（2026-12-26）：今日一句／生活陪伴／一週溫度金線 =====
+MOOD_LINES = {
+    "wind": ["風大的一天，把步調放慢一點。", "風在趕路，你不用跟著趕。", "今天的風有點急，人可以穩一點。"],
+    "rain": ["雨天適合把行程留一點空白。", "下雨的日子，慢慢來也很好。", "帶著傘出門，心裡比較踏實。"],
+    "cold": ["天冷的時候，先把自己照顧暖。", "清晨偏冷，出門前多加一件。", "冷空氣來了，熱飲和外套都別省。"],
+    "swing": ["早晚像兩個季節，記得帶外套。", "溫差大的一天，洋蔥式穿法最安心。", "白天暖、清晨涼，別被中午騙了。"],
+    "hot": ["太陽很認真，你記得補水休息。", "熱天慢慢走，陰涼處多停一下。", "今天適合把步調放涼一點。"],
+    "sun": ["有陽光的日子，心情也亮一點。", "好天氣，適合出門走走。", "陽光正好，把今天過得明亮些。"],
+    "aqi": ["空氣不太好，今天對自己溫柔一點。", "空品偏差，戶外活動量力而為。", "今天少一點奔波，多一點休息。"],
+    "calm": ["平穩的一天，適合把日子過好。", "天氣安靜，心也可以安靜。", "不冷不熱，正好慢慢來。"],
+}
+
+
+def mood_kind(data: dict[str, Any]) -> str:
+    today = data.get("today") or {}
+    adv = data.get("advisories") or {}
+    alerts = " ".join(a.get("title", "") for a in (data.get("alerts") or []))
+    cond = today.get("cond") or ""
+    gust = today.get("gust_max_kmh") or 0
+    rains = today.get("rains") or []
+    rain_med = med(rains) if rains else 0
+    lo = med(today["lows"]) if today.get("lows") else None
+    hi = med(today["highs"]) if today.get("highs") else None
+    swing = adv.get("temp_swing")
+    if swing is None and lo is not None and hi is not None:
+        swing = hi - lo
+    aqi = (data.get("air_quality") or {}).get("aqi") or 0
+    if "強風" in alerts or gust >= 50:
+        return "wind"
+    if rain_med >= 50 or "雨" in cond:
+        return "rain"
+    if aqi >= 101:
+        return "aqi"
+    if lo is not None and lo <= 12:
+        return "cold"
+    if swing is not None and swing >= 9:
+        return "swing"
+    if hi is not None and hi >= 32:
+        return "hot"
+    if "晴" in cond:
+        return "sun"
+    return "calm"
+
+
+def mood_sentence(data: dict[str, Any], kind: str) -> str:
+    lines = MOOD_LINES[kind]
+    seed = sum(ord(c) for c in str(data.get("report_date", "")))
+    return lines[seed % len(lines)]
+
+
+def render_mood(data: dict[str, Any]) -> tuple[str, str]:
+    kind = mood_kind(data)
+    adv = data.get("advisories") or {}
+    dress = next((c.get("desc", "") for c in (adv.get("capsules") or []) if c.get("kind") == "dress"), "")
+    sub = f'<div class="mood-sub">{esc(dress)}</div>' if dress else ""
+    html = (f'<div class="mood"><div class="mood-line">{esc(mood_sentence(data, kind))}</div>{sub}</div>')
+    return kind, html
+
+
+def render_care(data: dict[str, Any], kind: str) -> str:
+    today = data.get("today") or {}
+    lo = med(today["lows"]) if today.get("lows") else None
+    hi = med(today["highs"]) if today.get("highs") else None
+    rains = today.get("rains") or []
+    rain_med = med(rains) if rains else 0
+    aqi = (data.get("air_quality") or {}).get("aqi") or 0
+    uv = today.get("uv_max") or 0
+    parts: list[str] = []
+    if lo is not None and lo <= 12:
+        parts.append("厚一點的外套加一杯熱飲")
+    elif lo is not None and hi is not None and hi - lo >= 9:
+        parts.append("薄外套隨身帶，早晚都用得到")
+    elif hi is not None and hi >= 32:
+        parts.append("補水、防曬，避開正中午久曬")
+    elif hi is not None and hi >= 26:
+        parts.append("穿得透氣一點，記得補水")
+    else:
+        parts.append("照平常的步調出門就好")
+    if kind == "wind":
+        parts.append("騎車注意側風，陽台物品先固定")
+    if rain_med >= 40:
+        parts.append("傘帶著，鞋子選不怕濕的")
+    if aqi >= 101:
+        parts.append("敏感族群戴口罩、減少戶外久留")
+    elif uv >= 6:
+        parts.append("紫外線偏強，防曬別偷懶")
+    return f'<div class="care">今天適合{"，".join(parts)}。</div>'
+
+
+def render_week_curve(week: list[dict[str, Any]]) -> str:
+    pts = []
+    for w in week:
+        if w.get("lows") and w.get("highs"):
+            pts.append((w.get("wk", ""), w.get("date", ""), med(w["lows"]), med(w["highs"])))
+    if len(pts) < 2:
+        return ""
+    width, height, pad_x, pad_top, pad_bot = 680, 190, 42, 34, 44
+    vals = [p[2] for p in pts] + [p[3] for p in pts]
+    v_lo, v_hi = min(vals) - 2, max(vals) + 2
+    span = max(1.0, float(v_hi - v_lo))
+
+    def xy(i: int, v: float) -> tuple[float, float]:
+        x = pad_x + i * (width - 2 * pad_x) / (len(pts) - 1)
+        y = pad_top + (v_hi - v) / span * (height - pad_top - pad_bot)
+        return x, y
+
+    def poly(idx: int) -> str:
+        return " ".join(f"{xy(i, p[idx])[0]:.0f},{xy(i, p[idx])[1]:.0f}" for i, p in enumerate(pts))
+
+    dots, labels = [], []
+    for i, (wk, date, lo, hi) in enumerate(pts):
+        hx, hy = xy(i, hi)
+        lx, ly = xy(i, lo)
+        dots.append(f'<circle cx="{hx:.0f}" cy="{hy:.0f}" r="5" class="curve-dot-hi"/>')
+        dots.append(f'<circle cx="{lx:.0f}" cy="{ly:.0f}" r="5" class="curve-dot-lo"/>')
+        labels.append(f'<text x="{hx:.0f}" y="{hy - 12:.0f}" class="curve-lab hi">{hi}°</text>')
+        labels.append(f'<text x="{lx:.0f}" y="{ly + 20:.0f}" class="curve-lab lo">{lo}°</text>')
+        labels.append(f'<text x="{hx:.0f}" y="{height - 8}" class="curve-wk">週{esc(wk)}</text>')
+    coldest = min(pts, key=lambda p: p[2])
+    warmest = max(pts, key=lambda p: p[3])
+    note = f"週{esc(coldest[0])}最冷 {coldest[2]}°，記得加衣；週{esc(warmest[0])}最暖 {warmest[3]}°。"
+    return (
+        '<div class="week-curve">'
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="一週溫度走勢">'
+        f'<polyline points="{poly(2)}" class="curve-line lo"/>'
+        f'<polyline points="{poly(3)}" class="curve-line hi"/>'
+        f'{"".join(dots)}{"".join(labels)}</svg>'
+        f'<div class="curve-note">{note}</div></div>'
+    )
+
+
 def render_alerts(alerts: list[dict[str, str]]) -> str:
     if not alerts:
         return ""
@@ -300,8 +431,11 @@ def render_markdown(data: dict[str, Any]) -> str:
                 out.append(f"| {p['label']} {p['time']} | {med(ts)}°C | {rt} | {r(min(ts))}–{r(max(ts))}°C |")
         return out
 
+    kind, _ = render_mood(data)
     lines = [
         "# 花壇鄉天氣日報",
+        "",
+        mood_sentence(data, kind),
         "",
         f"- 報告日期：{data.get('report_date', '')}",
         f"- 涵蓋期間：{data.get('coverage', '')}",
@@ -345,6 +479,7 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
     today = data.get("today") or {}
     tmr = data.get("tomorrow") or {}
     ver_html, src_tbl = render_verification_and_sources(data)
+    kind, mood_html = render_mood(data)
 
     replacements = {
         "{{TITLE_DATE}}": esc(data.get("title_date", "")),
@@ -352,12 +487,16 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
         "{{OBS_LINE}}": render_obs_line(data.get("observations"), data.get("air_quality")),
         "{{ALERT_BANNER}}": render_alerts(data.get("alerts") or []),
         "{{GATE_BANNER}}": render_gate_banner(qg),
+        "{{MOOD_CLASS}}": f"mood-{kind}",
+        "{{MOOD_HTML}}": mood_html,
+        "{{CARE_HTML}}": render_care(data, kind),
         "{{CAPSULES}}": render_capsules(adv),
         "{{OVERVIEW_HTML}}": data.get("overview_html", ""),
         "{{TODAY_HEADING}}": esc(today.get("heading", "今日")),
         "{{TODAY_HTML}}": render_daycard(today, dew_desc=adv.get("dew_desc"), wind_dir_zh=adv.get("wind_dir_zh")),
         "{{TOMORROW_HEADING}}": esc(tmr.get("heading", "明日")),
         "{{TOMORROW_HTML}}": render_daycard(tmr),
+        "{{WEEK_CURVE_HTML}}": render_week_curve(data.get("week") or []),
         "{{WEEK_HTML}}": render_week(data.get("week") or []),
         "{{METHOD_HTML}}": data.get("method_html", ""),
         "{{SRC_NOTE}}": esc(data.get("src_note", "")),
