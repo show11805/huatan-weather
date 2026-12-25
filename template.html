@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0f1419">
+<meta name="theme-color" content="#0e1214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="花壇天氣">
@@ -144,12 +144,124 @@ footer{margin-top:20px;color:var(--muted);font-size:.8em}
   .big{font-size:1.65em}
   .wx.sm{width:28px;height:28px}
 }
+
+/* ===== 精品版（黑金＋翡翠綠，2026-12-26）===== */
+:root{
+  --bg:#0e1214; --card:#151b1e; --card2:#171d20; --line:rgba(212,175,55,.26); --track:rgba(255,255,255,.09);
+  --text:#f0eee8; --muted:#9ca3af; --accent:#f2dc9b;
+  --gold:#d4af37; --gold2:#f2dc9b; --emerald:#6ee7b7; --emerald2:#81f0c8;
+  --warn:#fcd34d; --ok:#6ee7b7; --danger:#f87171; --cool:#81f0c8;
+  --rain:#34d399; --rainhi:#6ee7b7;
+}
+html{background:#0e1214 !important}
+body{
+  background:
+    radial-gradient(120% 520px at 50% -120px, rgba(24,60,53,.95) 0%, rgba(14,18,20,0) 62%),
+    radial-gradient(90% 420px at 85% 0%, rgba(212,175,55,.10) 0%, rgba(14,18,20,0) 55%),
+    #0e1214 !important;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px));
+  letter-spacing:.01em;
+}
+header{padding:26px 2px 16px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--gold2);font-size:.68em;letter-spacing:.34em;margin-bottom:6px}
+h1{
+  font-size:1.62em;letter-spacing:.05em;line-height:1.25;
+  background:linear-gradient(92deg,#fff3cd 0%,var(--gold2) 42%,var(--gold) 78%,#b88e2e 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold2);
+}
+.sub{color:var(--muted)}
+.toolbar{margin-top:16px}
+.fs button,.act-btn{
+  background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.32);border-radius:999px;
+  padding:7px 14px;color:var(--text);transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+.fs button.on{border-color:var(--gold);color:#171207;background:linear-gradient(92deg,var(--gold2),var(--gold));font-weight:700}
+.act-btn.primary{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.10);font-weight:700}
+.act-btn:active{transform:scale(.96);background:rgba(212,175,55,.18)}
+.pwa-tip{background:rgba(110,231,183,.10);border:1px solid rgba(110,231,183,.42);color:#d9fbe9;border-radius:16px;padding:12px 14px}
+.alert-banner{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.55);color:#ffd9d9;border-radius:16px;padding:12px 15px}
+.gate-banner{background:rgba(252,211,77,.10);border:1px solid rgba(252,211,77,.5);color:#ffedb5;border-radius:16px;padding:12px 15px}
+.caps{gap:10px;margin-top:16px}
+.cap{
+  background:linear-gradient(155deg,rgba(212,175,55,.10),rgba(255,255,255,.035) 48%,rgba(110,231,183,.06));
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:18px;padding:14px 15px;
+  box-shadow:0 14px 34px rgba(0,0,0,.28);
+}
+.cap.ok,.cap.info,.cap.cool{border-left-color:var(--emerald)}
+.cap.warn{border-left-color:var(--warn)}
+.cap.danger{border-left-color:var(--danger)}
+.cap-t{font-size:.96em;letter-spacing:.02em}
+.cap-d{font-size:.8em;line-height:1.55}
+section{
+  background:linear-gradient(165deg,rgba(212,175,55,.07),rgba(255,255,255,.032) 42%,rgba(110,231,183,.045));
+  border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-top:18px;
+  box-shadow:0 18px 42px rgba(0,0,0,.30);scroll-margin-top:14px;
+}
+h2{color:var(--gold2);font-size:1.02em;letter-spacing:.16em;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.45),transparent)}
+.headline{border-left:2px solid var(--gold);padding-left:13px;background:linear-gradient(90deg,rgba(212,175,55,.12),transparent 72%)}
+.k{color:var(--warn)}
+a{color:var(--emerald2)}
+.rp{background:rgba(255,255,255,.08);border:1px solid rgba(110,231,183,.28);height:24px}
+.rp i{background:linear-gradient(90deg,#059669,var(--emerald));opacity:.92}
+.rp.hi i{background:linear-gradient(90deg,var(--emerald),var(--emerald2));opacity:1}
+.rp b{color:#eafff3}
+.rp.na{border:1px dashed rgba(255,255,255,.22);color:var(--muted)}
+.range{font-size:2.05em;letter-spacing:.01em}
+.lo{color:var(--emerald2)}
+.hi{color:var(--gold2)}
+.sep{color:rgba(242,220,155,.55)}
+.cond{letter-spacing:.03em}
+.slots{gap:10px}
+.slot{
+  background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:14px 8px 12px;
+}
+.sl{color:var(--muted);font-size:.86em;font-weight:600}
+.big{font-size:2.1em;color:var(--text)}
+.sub2{line-height:1.55}
+.micro{border-top:1px solid rgba(212,175,55,.20)}
+.wrow{border-top:1px solid rgba(255,255,255,.07)}
+.bar{background:linear-gradient(90deg,var(--emerald),var(--gold))}
+.lab.lo{color:var(--emerald2)}
+.lab.hi{color:var(--gold2)}
+.flag{border-color:rgba(252,211,77,.55);color:var(--warn);background:rgba(252,211,77,.08)}
+.wx .sun circle,.wx .sun rect,.wx .bolt{fill:#f2dc9b}
+.wx .cloud{fill:#f0eee8}
+.wx .cloud.back{fill:#9ca3af}
+.wx .cloud.dark{fill:#b8beb9}
+.wx .drop{stroke:#6ee7b7}
+.src-table th,.src-table td{border-bottom:1px solid rgba(255,255,255,.07);padding:8px 4px}
+summary{color:var(--gold2);letter-spacing:.04em;padding:4px 0}
+footer{text-align:center;padding:4px 0 2px}
+.bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  width:min(728px,calc(100% - 24px));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:8px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(14,18,20,.82);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+.bottom-nav a{
+  color:var(--muted);text-decoration:none;text-align:center;font-size:.82em;line-height:1.2;
+  padding:9px 4px;border-radius:999px;letter-spacing:.08em;
+}
+.bottom-nav a:first-child{color:#171207;background:linear-gradient(92deg,var(--gold2),var(--gold));font-weight:700}
+.bottom-nav a:active{background:rgba(212,175,55,.18);color:var(--gold2)}
+@media (max-width:420px){
+  section{padding:18px 15px;border-radius:20px}
+  .range{font-size:1.82em}
+  .big{font-size:1.82em}
+  .bottom-nav a{font-size:.78em;padding:9px 2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wx .rays,.wx .cloud.front,.wx .drop,.wx .bolt{animation:none}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="htop">
     <div>
+      <div class="kicker">HUATAN WEATHER</div>
       <h1>花壇鄉天氣日報</h1>
       <div class="sub">{{TITLE_DATE}}｜更新 {{UPDATED}}（台北時間）</div>
       <div class="sub">{{OBS_LINE}}</div>
@@ -182,22 +294,22 @@ footer{margin-top:20px;color:var(--muted);font-size:.8em}
   {{OVERVIEW_HTML}}
 </section>
 
-<section>
+<section id="today">
   <h2>{{TODAY_HEADING}}</h2>
   {{TODAY_HTML}}
 </section>
 
-<section>
+<section id="tomorrow">
   <h2>{{TOMORROW_HEADING}}</h2>
   {{TOMORROW_HTML}}
 </section>
 
-<section>
+<section id="week">
   <h2>一週綜合預報</h2>
   {{WEEK_HTML}}
 </section>
 
-<section>
+<section id="verify">
   <h2>統整方式與資料驗證</h2>
   {{METHOD_HTML}}
   <p class="note">{{SRC_NOTE}}</p>
@@ -211,6 +323,13 @@ footer{margin-top:20px;color:var(--muted);font-size:.8em}
 <footer>
   資料截止：{{DATA_CUTOFF}}｜<a href="{{ARTIFACT_URL}}">固定頁面連結</a>
 </footer>
+
+<nav class="bottom-nav" aria-label="日報快速導覽">
+  <a href="#today">今日</a>
+  <a href="#tomorrow">明日</a>
+  <a href="#week">一週</a>
+  <a href="#verify">資料驗證</a>
+</nav>
 
 <script>
 (function(){
