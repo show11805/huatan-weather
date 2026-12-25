@@ -129,7 +129,7 @@ def render_period(p: dict[str, Any]) -> str:
     return (
         f'<div class="slot"><div class="sl">{lbl}<span>{tm}</span></div>'
         f'<div class="big">{med(temps)}°</div>{rain_pill(rains)}'
-        f'<div class="sub2">{" · ".join(sub_parts)}</div></div>'
+        f'<div class="sub2">{"".join(f"<span>{part}</span>" for part in sub_parts)}</div></div>'
     )
 
 
