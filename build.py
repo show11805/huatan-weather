@@ -100,7 +100,16 @@ def wx_icon(cond: str | None, small: bool = False) -> str:
     else:
         body = _cloud("cloud dark") + '<path class="bolt" d="M34 48l-7 10h6l-3 8 10-12h-6l4-6z"/>'
     sm_cls = " sm" if small else ""
-    return f'<svg class="wx wx-{k}{sm_cls}" viewBox="0 0 64 68" aria-hidden="true">{body}</svg>'
+    defs = (
+        '<defs>'
+        '<radialGradient id="wxGold" cx=".38" cy=".32" r=".9">'
+        '<stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#f2dc9b"/>'
+        '<stop offset="1" stop-color="#c29936"/></radialGradient>'
+        '<linearGradient id="wxCloud" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#fffbf0"/><stop offset="1" stop-color="#d6cab0"/></linearGradient>'
+        '</defs>'
+    )
+    return f'<svg class="wx wx-{k}{sm_cls}" viewBox="0 0 64 68" aria-hidden="true">{defs}{body}</svg>'
 
 
 def render_period(p: dict[str, Any]) -> str:
@@ -325,6 +334,47 @@ def render_week_curve(week: list[dict[str, Any]]) -> str:
     )
 
 
+SOLAR_TERMS = [
+    (1, 5, "小寒"), (1, 20, "大寒"), (2, 4, "立春"), (2, 19, "雨水"),
+    (3, 6, "驚蟄"), (3, 20, "春分"), (4, 5, "清明"), (4, 20, "穀雨"),
+    (5, 6, "立夏"), (5, 21, "小滿"), (6, 6, "芒種"), (6, 21, "夏至"),
+    (7, 7, "小暑"), (7, 23, "大暑"), (8, 8, "立秋"), (8, 23, "處暑"),
+    (9, 8, "白露"), (9, 23, "秋分"), (10, 8, "寒露"), (10, 24, "霜降"),
+    (11, 8, "立冬"), (11, 22, "小雪"), (12, 7, "大雪"), (12, 22, "冬至"),
+]
+MONTH_EN = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+            "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
+CN_NUM = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十",
+          "十一", "十二", "十三", "十四", "十五"]
+
+
+def render_ritual(data: dict[str, Any]) -> str:
+    """儀式小字：英文月份＋節氣（近似日期，僅作氛圍標示）。"""
+    import datetime as _dt
+    import re as _re
+    m = _re.search(r"(\d{4})-(\d{2})-(\d{2})", str(data.get("report_date", "")))
+    if not m:
+        return ""
+    y, mo, d = (int(x) for x in m.groups())
+    try:
+        today = _dt.date(y, mo, d)
+    except ValueError:
+        return ""
+    term_name, term_date = "冬至", _dt.date(y - 1, 12, 22)
+    for tm, td, name in SOLAR_TERMS:
+        cand = _dt.date(y, tm, td)
+        if cand <= today:
+            term_name, term_date = name, cand
+    diff = (today - term_date).days
+    if diff == 0:
+        term_txt = term_name
+    elif diff < len(CN_NUM):
+        term_txt = f"{term_name}後第{CN_NUM[diff]}天"
+    else:
+        term_txt = term_name
+    return f"{MONTH_EN[mo - 1]} {y} · {term_txt}"
+
+
 def render_alerts(alerts: list[dict[str, str]]) -> str:
     if not alerts:
         return ""
@@ -487,6 +537,7 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
         "{{OBS_LINE}}": render_obs_line(data.get("observations"), data.get("air_quality")),
         "{{ALERT_BANNER}}": render_alerts(data.get("alerts") or []),
         "{{GATE_BANNER}}": render_gate_banner(qg),
+        "{{RITUAL_LINE}}": esc(render_ritual(data)),
         "{{MOOD_CLASS}}": f"mood-{kind}",
         "{{MOOD_HTML}}": mood_html,
         "{{CARE_HTML}}": render_care(data, kind),

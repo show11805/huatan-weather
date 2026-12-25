@@ -303,6 +303,50 @@ body.scrolling .wx .drop,body.scrolling .wx .bolt{animation-play-state:paused !i
 @media (prefers-reduced-motion:reduce){
   .atmo-glow,.atmo-line,.atmo-drop,.mood,section{animation:none !important}
 }
+
+/* ===== 質感層（2026-12-26）：字體分工／金屬邊／圖示同套／錶盤背景／玻璃卡／留白／觸感 ===== */
+h1,.mood-line{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
+.range,.big,.cap-t,.curve-lab,.src-table{font-variant-numeric:tabular-nums}
+h1{background-size:220% 100%;animation:title-shine 7s ease-in-out infinite}
+@keyframes title-shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.ritual{color:rgba(242,220,155,.62);font-size:.72em;letter-spacing:.30em;margin-top:7px}
+section,.cap{
+  border:1px solid transparent;
+  background:
+    linear-gradient(165deg,rgba(212,175,55,.08),rgba(21,27,30,.88) 42%,rgba(110,231,183,.05)) padding-box,
+    linear-gradient(150deg,#f2dc9b 0%,rgba(212,175,55,.55) 28%,rgba(122,92,28,.35) 55%,rgba(242,220,155,.65) 82%,#b88e2e 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,243,205,.22),inset 0 -1px 0 rgba(0,0,0,.55),0 18px 42px rgba(0,0,0,.32);
+}
+section{margin-top:22px;padding:22px 19px}
+.caps{gap:12px}
+.cap,.slot{
+  background:
+    linear-gradient(155deg,rgba(212,175,55,.10),rgba(255,255,255,.045) 48%,rgba(110,231,183,.06)) padding-box,
+    linear-gradient(150deg,rgba(242,220,155,.75),rgba(122,92,28,.30) 55%,rgba(242,220,155,.55)) border-box;
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+}
+.slot{border:1px solid transparent;border-radius:18px}
+.wx .sun circle{fill:url(#wxGold)}
+.wx .sun rect{fill:#d4af37}
+.wx .cloud{fill:url(#wxCloud);stroke:rgba(212,175,55,.65);stroke-width:1.4}
+.wx .cloud.back{fill:#b8beb9;stroke:none}
+.wx .cloud.dark{fill:#e8dfc8}
+.wx .bolt{fill:url(#wxGold)}
+.atmo::before{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(223,193,118,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(223,193,118,.045) 1px,transparent 1px);
+  background-size:128px 128px;
+  -webkit-mask-image:radial-gradient(90% 60% at 50% 0%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(90% 60% at 50% 0%,#000 30%,transparent 78%)}
+.atmo::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(0,0,0,.5) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+.fs button:active,.act-btn:active{transform:scale(.94)}
+.fs button,.act-btn{transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.note{font-size:.8em}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
 </head>
 <body class="{{MOOD_CLASS}}">
@@ -313,6 +357,7 @@ body.scrolling .wx .drop,body.scrolling .wx .bolt{animation-play-state:paused !i
       <div class="kicker">HUATAN WEATHER</div>
       <h1>花壇鄉天氣日報</h1>
       <div class="sub">{{TITLE_DATE}}｜更新 {{UPDATED}}（台北時間）</div>
+      <div class="ritual">{{RITUAL_LINE}}</div>
       <div class="sub">{{OBS_LINE}}<span id="tod-label"></span></div>
     </div>
   </div>
@@ -391,6 +436,22 @@ body.scrolling .wx .drop,body.scrolling .wx .bolt{animation-play-state:paused !i
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(function(){ document.body.classList.remove('scrolling'); }, 160);
   }, {passive:true});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.range .lo,.range .hi,.slot .big').forEach(function(el){
+      var target = parseInt(el.textContent, 10);
+      if(isNaN(target)) return;
+      var start = null;
+      function step(ts){
+        if(!start) start = ts;
+        var p = Math.min(1, (ts - start) / 650);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + '°';
+        if(p < 1) requestAnimationFrame(step);
+        else el.textContent = target + '°';
+      }
+      requestAnimationFrame(step);
+    });
+  }
   var btns = document.querySelectorAll('.fs button');
   function apply(sz){
     document.documentElement.style.setProperty('--fs', sz);
