@@ -1761,13 +1761,26 @@ html[data-theme=white] body #top #area6 #view6:after{background:linear-gradient(
  #top #area6 .meta61{font-size:13px}
 }
 
+
+#favorites62{margin:14px 0;border-block:1px solid var(--rule61);padding:8px 0}
+#favorites62[hidden]{display:none}
+#picker6 .favTitle62{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;color:var(--accent61);letter-spacing:.06em}
+#count62{font:13px system-ui;color:var(--minor61)}
+#picker6 .favLine62{display:flex;align-items:center;gap:8px;padding:5px 0}
+.favLine62+.favLine62{border-top:1px solid var(--rule61)}
+body #picker6 #rows62 .favName62{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;padding:5px 0;background:transparent!important;font-size:16px;line-height:1.5;min-height:44px}
+.favName62 span{display:block;font:13px/1.6 system-ui;color:var(--minor61)}
+body #picker6 #rows62 button.favAction62{font:14px system-ui;min-height:44px;flex:none;min-width:80px;padding:5px 9px;margin:0;border:1px solid var(--rule61);border-radius:12px;color:var(--accent61)!important;background:var(--pane61)!important;touch-action:manipulation}
+body #picker6 #rows62 button.undo62{background:var(--accent61)!important;color:#14242b!important}
+html:is([data-theme=white],[data-theme=paper]) body #picker6 #rows62 button.undo62{color:white!important}
+#notice62:not(:empty){padding:6px 0;font:14px/1.55 system-ui;color:var(--minor61)}
 </style></head>
 <body id="body6" data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-station="{{STATION}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
 <header id="top" tabindex="-1">
   <div class="mast"><div class="signature"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzEwMjYyZCIgcng9IjM4Ii8+PGcgc3Ryb2tlPSIjZTRjNzk0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zOCA3N0w5MCAzNkwxNDIgNzdWMTI3UTE0MiAxMzQgMTM1IDEzNEg0NVEzOCAxMzQgMzggMTI3Wk0zOSA3OUw5MCAxMTJMMTQxIDc5TTM5IDEzMEw3NiAxMDRNMTQxIDEzMEwxMDQgMTA0Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSI3MCIgcj0iMTIiIGZpbGw9IiNmNWQ0OTMiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik01MiA4N0w3MCA3NUw5MiA5MUwxMTMgNzdMMTI4IDg3IiBzdHJva2U9IiM5OWI5YTkiLz48L2c+PC9zdmc+"><div><h1>天氣有信</h1><div class="kicker">WEATHER LETTERS</div></div></div>
   <div class="toolbar">
-    <button id="mode61" type="button" aria-label="切換淺色與深色"></button><details id="sizes"><summary aria-label="字級與偏好設定">Aa</summary><div class="fs" aria-label="字級大小">
+    <button id="mode61" type="button" aria-label="切換淺色與深色"></button><details id="sizes"><summary aria-label="設定" title="設定"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M19.39 8.94 L19.76 10.06 L22.22 10.38 L22.22 13.62 L19.76 13.94 L19.39 15.06 L18.86 16.12 L20.37 18.08 L18.08 20.37 L16.12 18.86 L15.06 19.39 L13.94 19.76 L13.62 22.22 L10.38 22.22 L10.06 19.76 L8.94 19.39 L7.88 18.86 L5.92 20.37 L3.63 18.08 L5.14 16.12 L4.61 15.06 L4.24 13.94 L1.78 13.62 L1.78 10.38 L4.24 10.06 L4.61 8.94 L5.14 7.88 L3.63 5.92 L5.92 3.63 L7.88 5.14 L8.94 4.61 L10.06 4.24 L10.38 1.78 L13.62 1.78 L13.94 4.24 L15.06 4.61 L16.12 5.14 L18.08 3.63 L20.37 5.92 L18.86 7.88Z"/></svg></summary><div class="fs" aria-label="字級大小">
       <button type="button" data-fs="15px">小</button>
       <button type="button" data-fs="17px">中</button>
       <button type="button" data-fs="19px" class="on">大</button>
@@ -1789,9 +1802,10 @@ html[data-theme=white] body #top #area6 #view6:after{background:linear-gradient(
 <h2>牽掛的地方</h2><small>WEATHER LETTERS　/　02</small>
 <p>今天，想看看哪裡的天空？</p>
 <input id="search6" type="search" placeholder="搜尋縣市或鄉鎮，台、臺都可以" aria-label="搜尋地區">
+<div id="favorites62"><div class="favTitle62">我的收藏 <span id="count62"></span></div><div id="rows62"></div><div role="status" id="notice62"></div></div>
 <button id="geo6">◎ 使用目前位置</button><button id="noGeo6">不定位</button>
 <div id="near6" role="status"></div><small>預設不定位。按下定位才會在本機比對附近地區，不儲存座標。</small>
-<div id="manage6"><strong id="current6"></strong><button id="link6">分享地區</button><br><button id="save6"></button><button id="default6">設為家鄉</button>
+<div id="manage6"><strong id="current6"></strong><button id="link6">分享地區</button><br><button id="default6">設為家鄉</button>
 <input id="placeNick6" maxlength="15" placeholder="地區暱稱，如「我們的家」" aria-label="地區暱稱"><details id="relation61"><summary>這裡對我來說…</summary><div id="roles61"></div><small>可複選，僅在這部裝置用於溫暖問候。</small></details></div>
 <div id="list6"></div></dialog>
 <div id="dock6"><button id="today6">今日來信</button><button id="all6">牽掛的地方</button><button id="post6">風景郵局</button></div>
@@ -2067,7 +2081,7 @@ function scene(id,wx='',portrait=false){
  let active=new URLSearchParams(location.search).get('place')||prefs.base;
  if(!ids.includes(active))active=home;
  if(active==='10007010'&&new URLSearchParams(location.search).get('pair')==='1'){
-   for(const id of [home,active])if(!prefs.saved.includes(id)&&prefs.saved.length<8)prefs.saved.push(id)
+   for(const id of [home,active])if(!prefs.skipPair?.includes(id)&&!prefs.saved.includes(id)&&prefs.saved.length<8)prefs.saved.push(id)
  }
  let latest={},seq=0,gps=0;
  const store=()=>set('prefs',prefs),esc=x=>String(x??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),isAway=()=>active!==home;
@@ -2134,7 +2148,55 @@ function bands61(items){
  return '<span>三小時降雨機率</span>'+(items.length?items.map(skyLine61).join(''):'待更新')
 }
 
+ let favOrder62=[];
+ const undone62=new Set();
+ function savedRows62(){
+   const rows=$('rows62'),term=findText($('search6').value);
+   rows.replaceChildren();
+   $('count62').textContent=prefs.saved.length+' / 8';
+   for(const k of favOrder62){
+     if(term&&!findText(full(k)+(prefs.alias[k]||'')).includes(term))continue;
+     const saved=prefs.saved.includes(k),undo=undone62.has(k);
+     const line=document.createElement('div');line.className='favLine62';
+     const name=button(full(k),()=>select(k));
+     name.className='favName62';
+     const meta=document.createElement('span');
+     meta.textContent=[k===prefs.base?'家鄉':'',k===active?'目前查看':'',prefs.alias[k],undo?'已取消收藏':!saved?'未收藏':''].filter(Boolean).join(' · ');
+     if(meta.textContent)name.append(meta);
+     const action=undo?'復原':saved?'取消收藏':'加入收藏';
+     const change=button(action,()=>toggle62(k));
+     change.dataset.place=k;
+     if(k===active)change.id='save6';
+     change.className='favAction62'+(undo?' undo62':'');
+     change.setAttribute('aria-label',action+' '+full(k));
+     line.append(name,change);rows.append(line);
+   }
+   $('favorites62').hidden=!rows.childElementCount;
+ }
+ let savedOrder62=[];
+ function toggle62(k){
+   const index=prefs.saved.indexOf(k),undo=undone62.has(k);
+   if(index>=0){
+     undone62.add(k);
+     prefs.saved.splice(index,1);
+     if([home,'10007010'].includes(k))prefs.skipPair=[...new Set([...(prefs.skipPair||[]),k])];
+   }else{
+     if(prefs.saved.length>=8){$('notice62').textContent='已收藏 8 個地區，請先取消一個。';return}
+     if(!savedOrder62.includes(k))savedOrder62.push(k);
+     prefs.saved=savedOrder62.filter(id=>id===k||prefs.saved.includes(id));
+     prefs.skipPair=(prefs.skipPair||[]).filter(id=>id!==k);
+     undone62.delete(k);
+   }
+   store();updateTop();savedRows62();
+   const status=index>=0?'已取消收藏'+(k===prefs.base?'，仍是家鄉':k===active?'，仍在查看':''):undo?'已復原收藏':'已加入收藏';
+   $('notice62').textContent=places[k][1]+status+'。';
+   if(JSON.stringify(get('prefs',{}).saved)!==JSON.stringify(prefs.saved))$('notice62').textContent='未能儲存變更，重新載入後可能還原。';
+   $('rows62').querySelector('[data-place="'+k+'"]')?.focus({preventScroll:true});
+ }
  function pick(){
+   undone62.clear();$('notice62').textContent='';
+   savedOrder62=[...prefs.saved];
+   favOrder62=[...new Set([prefs.base,active,...prefs.saved])];
    rolesPanel();
    $('search6').value='';$('near6').textContent='';$('placeNick6').value=prefs.alias[active]||'';$('current6').textContent=full(active);
    list();$('picker6').showModal();$('picker6').scrollTop=0;$('close6').focus()
@@ -2142,21 +2204,20 @@ function bands61(items){
  const findText=v=>v.replace(/台/g,'臺').replace(/\s/g,'');
  function list(){
    const box=$('list6'),term=findText($('search6').value);box.replaceChildren();
-   $('save6').textContent=prefs.saved.includes(active)?'♥ 取消收藏':'♡ 收藏地區';
+   savedRows62();
    $('default6').textContent=prefs.base===active?'✓ 我的家鄉':'設為家鄉';
    const head=t=>{let h=document.createElement('h3');h.textContent=t;box.append(h)};
    const add=(k,parent=box)=>parent.append(button(full(k)+(prefs.alias[k]?' · '+prefs.alias[k]:''),()=>select(k)));
    if(term){ids.filter(k=>findText(full(k)+(prefs.alias[k]||'')).includes(term)).forEach(k=>add(k));if(!box.childElementCount)box.textContent='查無此地，試試縣市或鄉鎮名稱。';return}
-   head('我的家鄉與收藏');new Set([prefs.base,...prefs.saved]).forEach(k=>add(k));
+
    head('最近瀏覽');prefs.recent.forEach(k=>add(k));
    for(const [title,indices] of Object.entries({'北部':[15,17,12,1,2,13,0],'中部':[3,18,4,5,6],'南部':[14,7,19,16,8],'東部':[10,9],'離島':[11,21,20]})){
      head(title);for(const i of indices){let d=document.createElement('details'),s=document.createElement('summary');s.textContent=cities[i];d.append(s);ids.filter(k=>places[k][0]===i).forEach(k=>add(k,d));box.append(d)}
    }
  }
- $('choose6').onclick=$('all6').onclick=pick;$('search6').oninput=list;
+ $('choose6').onclick=$('all6').onclick=pick;$('search6').oninput=()=>{$('notice62').textContent='';list()};
  $('close6').onclick=()=>$('picker6').close();$('picker6').onclose=()=>gps++;
- $('save6').onclick=()=>{if(prefs.saved.includes(active))prefs.saved=prefs.saved.filter(v=>v!==active);else if(prefs.saved.length<8)prefs.saved.push(active);else{$('near6').textContent='已收藏八個地區，請先移除一個。';return}store();updateTop();list()};
- $('default6').onclick=()=>{prefs.base=active;store();list();updateTop()};
+ $('default6').onclick=()=>{$('notice62').textContent='';prefs.base=active;store();list();updateTop()};
  $('placeNick6').oninput=e=>{prefs.alias[active]=e.target.value.trim();store();updateTop();list()};
  $('noGeo6').onclick=()=>{gps++;$('near6').textContent='不使用定位，請直接搜尋地區。'};
  $('geo6').onclick=()=>{
