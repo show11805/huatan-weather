@@ -1,0 +1,36 @@
+name: Huatan observation check
+on:
+  push:
+    branches: [verify-huatan-40]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 37
+    steps:
+      - name: Verify three consecutive station times
+        env:
+          KEY: ${{ secrets.CWA_API_KEY }}
+        run: |
+          python -u - <<'PY'
+          import os,json,urllib.request,time,datetime
+          assert os.environ.get('KEY'), 'missing CWA_API_KEY'
+          seen=set()
+          for i in range(17):
+              try:
+                  url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0003-001?StationId=C0G910'
+                  req=urllib.request.Request(url,headers={'Authorization':os.environ['KEY']})
+                  data=json.load(urllib.request.urlopen(req,timeout=15))
+                  for s in data['records']['Station']:
+                      if s['StationId']!='C0G910' or s['StationName']!='花壇': continue
+                      dt=datetime.datetime.fromisoformat(s['ObsTime']['DateTime'])
+                      e=s['WeatherElement']
+                      t=float(e['AirTemperature'])
+                      print(dt.isoformat(),t,e.get('RelativeHumidity'),e.get('WindSpeed'),e.get('Now',{}).get('Precipitation'))
+                      if -10<t<50 and 0<=time.time()-dt.timestamp()<1200:
+                          seen.add(dt.timestamp())
+                          if all(dt.timestamp()-k in seen for k in [600,1200]): quit()
+              except Exception as ex: print(type(ex).__name__,getattr(ex,'code',''))
+              time.sleep(120)
+          raise SystemExit(1)
+          PY
