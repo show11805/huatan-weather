@@ -552,6 +552,7 @@ def journal(data, kind):
     d = data.get("today") or {}
     o = data.get("observations") or {}
     aq = data.get("air_quality") or {}
+    primary = (aq.get("moenv") or {}).get("primary") or {}
     def mid(key, unit):
         return f"{med(d[key]):.0f}{unit}" if d.get(key) else "—"
     temp = f'{o["temp"]:.1f}°' if o.get("temp") is not None else "—"
@@ -602,6 +603,7 @@ def journal(data, kind):
         "{{LENGTH}}":f"白晝約 {round(length)//60} 小時 {round(length)%60} 分鐘，{change}",
         "{{VERSE}}":verse, "{{TIP}}":tip, "{{CLOSE}}":closing,
         "{{TEMP}}":temp, "{{STAMP}}":esc(stamp), "{{STATION}}":esc(str(o.get("station_name") or "花壇")), "{{OBS_ISO}}":esc(str(o.get("obs_time") or "")), "{{RH}}":rh,
+        "{{AIR_TIME}}":esc((str(primary.get("sitename") or "")+" "+str(primary.get("publishtime") or "")[:16]) if primary.get("publishtime") and primary.get("aqi")==aq.get("aqi") else "日報資料"),
         "{{AQ}}":esc(str(aq.get("aqi") if aq.get("aqi") is not None else "—")),
         "{{COND}}":esc(d.get("cond") or "預報待更新"),
         "{{RANGE}}":mid("lows","°")+" – "+mid("highs","°"),
@@ -715,7 +717,7 @@ def reading_guide(data, kind):
         for a in alerts:
             end = str(a.get("end_time") or "")
             until = f'<small>預計至 {esc(end[5:16].replace("-","/"))}</small>' if len(end)>=16 else ""
-            lines.append(f'<b>{esc(a.get("title"))}</b> {until}')
+            lines.append(f'<span data-until="{esc(end)}"><b>{esc(a.get("title"))}</b> {until}</span>')
         detail = f'本站預估最大陣風 {r(gust)} km/h。' if strong and gust is not None else ""
         advice = "騎車留意側風，固定陽台物品。" if strong else "出行前請查看最新警特報。"
         warning = ('<div class="alert-banner" role="note"><div>彰化縣 · '+ '　'.join(lines)+'</div>'

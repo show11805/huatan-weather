@@ -36,7 +36,11 @@ for(const station of ['72G600','C0G910','A0G720']){
 }
 const old=db.prepare('SELECT payload FROM readings WHERE t BETWEEN ? AND ? ORDER BY t DESC').all(now-day,now);
 const fresh=await read(adapter,now);
+assert.equal(fresh.yesterday,22.3);
+delete fresh.yesterday;
 assert.deepEqual(fresh,choose(old.map(x=>JSON.parse(x.payload)),now));
+db.exec("DELETE FROM readings WHERE station='72G600' AND t="+(now-day));
+assert.equal((await read(adapter,now)).yesterday,undefined);
 console.log('Returned rows',old.length,n);
 assert.match(db.prepare('EXPLAIN QUERY PLAN DELETE FROM readings WHERE t<?').get(now).detail,/readings_time/);
 const raw=adapter.prepare;

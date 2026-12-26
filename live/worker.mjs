@@ -60,6 +60,8 @@ export async function read(db,now){
   const {station,t}=data.current;
   const history=await db.prepare("SELECT t,json_extract(payload,'$.temp') AS temp FROM readings WHERE station=? AND t BETWEEN ? AND ? ORDER BY t LIMIT 19").bind(station,t-180*minute,t).all();
   data.history=history.results.map(r=>[r.t,r.temp]);
+  const yesterday=await db.prepare("SELECT json_extract(payload,'$.temp') AS temp FROM readings WHERE station=? AND t=?").bind(station,t-86400000).first();
+  if(yesterday&&Number.isFinite(yesterday.temp))data.yesterday=yesterday.temp;
   return data;
 }
 
@@ -68,7 +70,7 @@ export default {
   async fetch(req,env,ctx){
     const path=new URL(req.url).pathname;
     if(req.method!=='GET'||!['/now','/health'].includes(path))return new Response(null,{status:404});
-    const key=new Request(new URL('/v401'+path,req.url).href);
+    const key=new Request(new URL('/v45'+path,req.url).href);
     const cache=caches.default;
     try{
       const hit=await cache.match(key);
@@ -82,7 +84,7 @@ export default {
         const now=Date.now();
         const alarm=await db.prepare('SELECT t FROM poll WHERE id=2').first();
         const latest=await db.prepare('SELECT t FROM readings WHERE station=? ORDER BY t DESC LIMIT 1').bind('72G600').first();
-        data={version:'4.0.1',alarm:alarm?.t,observed:latest?.t,
+        data={version:'4.5',alarm:alarm?.t,observed:latest?.t,
           clockOK:!!alarm&&now-alarm.t<11*minute,fresh:!!latest&&now-latest.t<20*minute};
       }else{
         try{
