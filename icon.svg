@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="#10262d" rx="38"/><g stroke="#e4c794" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="5"><circle cx="90" cy="90" r="77" stroke-width="2"/><path d="M38 77L90 36L142 77V127Q142 134 135 134H45Q38 134 38 127ZM39 79L90 112L141 79M39 130L76 104M141 130L104 104"/><circle cx="90" cy="70" r="12" fill="#f5d493" stroke="none"/><path d="M52 87L70 75L92 91L113 77L128 87" stroke="#99b9a9"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<defs>
+<linearGradient id="frame" x2=".82" y2="1"><stop stop-color="#fff9cb"/><stop offset=".22" stop-color="#ffdd83"/><stop offset=".49" stop-color="#a16926"/><stop offset=".72" stop-color="#ffe398"/><stop offset="1" stop-color="#98611b"/></linearGradient>
+<linearGradient id="metal" x1=".1" y1=".9" x2=".82" y2=".12"><stop stop-color="#935c21"/><stop offset=".24" stop-color="#e7b864"/><stop offset=".5" stop-color="#fff4bd"/><stop offset=".76" stop-color="#ce923d"/><stop offset="1" stop-color="#ffe6a2"/></linearGradient>
+<radialGradient id="bg" r=".68"><stop stop-color="#1d3c3c"/><stop offset=".84" stop-color="#08171b"/><stop offset="1" stop-color="#030b0c"/></radialGradient>
+<radialGradient id="sun" cx=".34" cy=".22" r=".82"><stop stop-color="#fffce1"/><stop offset=".58" stop-color="#ffda72"/><stop offset="1" stop-color="#b97826"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#ffbe50" stop-opacity=".32"/><stop offset="1" stop-color="#ffbe50" stop-opacity="0"/></radialGradient>
+<path id="letter" d="M40 80L90 113L140 80V125Q140 131 134 131H46Q40 131 40 125Z M42 129L77 105M138 129L103 105M90 33V43M60 45L67 53M120 45L113 53M47 65L57 68M133 65L123 68" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</defs>
+<rect width="180" height="180" rx="37" fill="url(#frame)"/>
+<rect x="3" y="3" width="174" height="174" rx="34" fill="url(#metal)" stroke="#fff2bf" stroke-opacity=".6"/>
+<rect x="7" y="7" width="166" height="166" rx="30" fill="#030b0c" stroke="url(#frame)" stroke-width="2"/>
+<rect x="9" y="10" width="162" height="161" rx="28" fill="url(#bg)"/>
+<circle cx="90" cy="76" r="52" fill="url(#halo)"/>
+<circle cx="90" cy="79" r="23" fill="#061010"/>
+<circle cx="90" cy="76" r="22" fill="url(#sun)" stroke="url(#frame)" stroke-width="2"/>
+<use href="#letter" stroke="#020909" y="4"/>
+<use href="#letter" stroke="#885322" y="1.8"/>
+<use href="#letter" stroke="url(#metal)"/>
+<use href="#letter" stroke="#fff4c4" y="-2" stroke-opacity=".38" style="stroke-width:1"/>
+</svg>
