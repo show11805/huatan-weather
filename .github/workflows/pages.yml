@@ -7,6 +7,9 @@ on:
       - "out/report.html"
       - "manifest.webmanifest"
       - "icon.svg"
+      - "icon-*.png"
+      - "apple-touch-icon.png"
+      - "favicon.ico"
       - ".github/workflows/pages.yml"
   workflow_run:
     workflows: ["Huatan Weather Daily Snapshot"]
@@ -42,6 +45,7 @@ jobs:
           cp out/report.html _site/index.html
           if [ -f manifest.webmanifest ]; then cp manifest.webmanifest _site/; fi
           if [ -f icon.svg ]; then cp icon.svg _site/; fi
+          cp favicon.ico apple-touch-icon.png icon-192.png icon-512.png _site/
           touch _site/.nojekyll
 
       - name: Setup Pages
