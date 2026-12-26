@@ -1674,6 +1674,93 @@ html:is([data-theme=white],[data-theme=paper]) body #top .vista #refresh,html:is
 html:is([data-theme=white],[data-theme=paper]) body #top #local6 .vista button#refresh{background-color:#ffffffb8!important;color:#173b44!important;border-color:#79939666!important}
 #top #area6 #view6 .reading small{font-family:system-ui;font-variant-numeric:tabular-nums}
 @media(max-width:850px){#top #area6 #view6 .reading small{font-size:13px}}
+/* 6.2 */
+.atmo .atmo-line,.atmo .atmo-drop{display:none}
+#top #area6 .end62{margin:16px auto 0;text-align:center;padding:10px 0 0;line-height:1.8;color:var(--ink61)}
+.end62 svg{width:190px;display:block;margin:auto;color:var(--accent61)}
+.place62{letter-spacing:.15em;font-size:1.18em}
+.facts62,.version62,.curve62{font:14px/1.6 system-ui;color:var(--minor61);font-variant-numeric:tabular-nums}
+.facts62{margin-top:8px;text-wrap:balance}
+.end62 p{margin:20px auto 0;text-wrap:balance;letter-spacing:.07em}
+#top #area6 .end62 #send6{font-size:16px;background:transparent;color:var(--ink61)}
+.version62{font-size:12px;letter-spacing:.12em;margin:24px 0 8px}
+.curve62{max-width:300px;margin:4px auto 12px;text-align:center}
+.curve62 svg{display:block;width:100%;color:var(--accent61)}
+.curve62>div{display:flex;justify-content:space-between}
+#top #area6 .days6 span:first-child{display:flex;align-items:center;gap:12px}
+#top #area6 .days6 span:first-child b{font-weight:500}
+#top #area6 .days6:first-of-type{color:var(--accent61)}
+#top #area6 .days6,#top #area6 .legend61{grid-template-columns:1.35fr 2fr 1.45fr 1fr;font-variant-numeric:tabular-nums}
+#top #area6 .days6 span:last-child{text-align:right}
+#top #area6 .days6 span:first-child small{font:13px/1.4 system-ui;color:var(--minor61)}
+#top #area6 .days6{padding:13px 0}
+#top #area6 .legend61+.days6 b{color:var(--accent61);font-weight:650}
+#top #area6 .meta61{padding:1px 0 6px}
+#top #area6 #view6 .reading small{line-height:1.6;font-size:14px}
+#top #area6 #view6 .reading .age62{font-size:.93em}
+#top #area6 #view6 .reading .late62,#top .vista #age.late{color:#ffe4b1!important}
+html:is([data-theme=white],[data-theme=paper]) body #top #area6 #view6 .reading .late62,html:is([data-theme=white],[data-theme=paper]) body #top #local6 .vista #age.late{color:#744421!important}
+#top #area6 .hourTitle small,#top #period5{white-space:normal;text-align:right}
+#top #area6 .block6 h2{letter-spacing:.08em}
+#top #area6 .day61{margin-top:16px}
+#top #area6 .block6 .tip62{margin:5px 0;line-height:1.8;text-wrap:pretty}
+#top #area6 .warn6,#top #warning5{line-height:1.6}
+#top #area6 .times6 small,#top #slots5 small{font-family:system-ui}
+#top .meta45,#top .meta61{font-size:14px}
+html[data-theme=white] body :is(#today,#tomorrow,#week,#verify){box-shadow:none!important;border:1px solid #dde5e3!important}
+html[data-theme=white] body #top .vista #feels{background:none!important}
+html[data-theme=white] body #top #area6 #view6:after{background:linear-gradient(90deg,#fffc,transparent 42%,transparent 58%,#fffb)}
+@media(min-width:851px){
+ #top #area6 .col6{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:36px}
+ #top #area6 .block6{margin-top:15px}
+ #top #area6 .col6 .times6{padding:18px 0 16px}
+ #top #area6 .days6,#top #area6 .legend61{padding-inline:2%}
+ #top #area6 #view6 .words{max-width:36%}
+ #top #area6 #view6 .reading{max-width:32%}
+}
+@media(max-width:850px){
+ #top #area6 .block6{padding-top:14px;margin-top:10px}
+ #top #area6 .col6 .block6:first-child{margin-top:0}
+ #top #area6 .days6 span:first-child{display:grid;gap:1px}
+ #top #area6 .days6,#top #area6 .legend61{grid-template-columns:1.05fr 1.95fr 1.3fr 1fr}
+ #top #area6 .days6{font-size:15px;padding:10px 0}
+ #top #area6 .days6 span:first-child small{font-size:12px}
+ #top #area6 #view6 .reading small{font-size:14px}
+ #top #area6 #view6 .reading{margin-top:6px}
+ #top #area6 #view6,#top #area6 #view6.bagua6{padding-bottom:103px}
+ #top #area6 #view6 p{font-size:18px;line-height:1.6}
+ #top #area6 #view6 svg{height:100%}
+ #top #area6 #view6 .reading strong{font-size:54px}
+ #top #area6 #view6.bagua6 div.reading:last-child{padding-right:0}
+ #top #area6 .times6 small,#top #slots5 small{font-size:12px}
+ #top #area6 .hourTitle small,#top #period5{max-width:51%;font-size:12px}
+ #top #area6 .sun61{display:flex;gap:4px 11px;flex-wrap:wrap}
+ #top .sun61 span{margin:0}
+ html[data-theme=white] body #top #area6 #view6:after{background:linear-gradient(#e9eefc66,#fffaf382 49%,transparent 79%)}
+ #top #area6 #view6:after{background:linear-gradient(#0b1f3644,#15233777 52%,transparent 78%)}
+ #top #area6 .meta61{padding:0;gap:0 9px}
+ .facts62{font-size:13px}
+ #top #area6 .end62 p{max-width:17em}
+}
+@media(max-width:370px){
+ #top #area6 .times6 small,#top #slots5 small{font-size:11px}
+ #top #area6 #view6 p{font-size:16px}
+ #top #area6 .days6,#top #area6 .legend61{font-size:13px}
+ #top #area6 #view6 .reading small{font-size:13px}
+}
+#top #area6 #view6{animation:none}
+@media(max-width:850px){
+ #top #area6 #view6 .reading small{font-size:13.5px}
+ #top #area6 #view6.bagua6{min-height:358px;padding-bottom:117px}
+ #top #area6 #view6.bagua6 svg{height:100%;width:100%;top:auto;bottom:0}
+ #top #area6 .tip62{font-size:17px}
+}
+@media(max-width:370px){
+ #top #area6 .times6 div,#top #slots5 div{font-size:12px}
+ #top #area6 #view6 .reading small{font-size:13px}
+ #top #area6 .meta61{font-size:13px}
+}
+
 </style></head>
 <body id="body6" data-overcast="1" data-wet="1" data-station="花壇" data-observed="2026-12-26T10:00:00+08:00" data-day="2026-12-26" data-season="冬" data-sky="wind" data-rise="398" data-set="1038" data-danger="0" class="mood-wind">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
@@ -1821,7 +1908,7 @@ html:is([data-theme=white],[data-theme=paper]) body #top #local6 .vista button#r
 
 </aside>
 <footer>
-  <div id="calendarNote"></div><div class="farewell">風再大，也願你一路平安。<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzEwMjYyZCIgcng9IjM4Ii8+PGcgc3Ryb2tlPSIjZTRjNzk0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zOCA3N0w5MCAzNkwxNDIgNzdWMTI3UTE0MiAxMzQgMTM1IDEzNEg0NVEzOCAxMzQgMzggMTI3Wk0zOSA3OUw5MCAxMTJMMTQxIDc5TTM5IDEzMEw3NiAxMDRNMTQxIDEzMEwxMDQgMTA0Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSI3MCIgcj0iMTIiIGZpbGw9IiNmNWQ0OTMiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik01MiA4N0w3MCA3NUw5MiA5MUwxMTMgNzdMMTI4IDg3IiBzdHJva2U9IiM5OWI5YTkiLz48L2c+PC9zdmc+"><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 6.1　·　花壇鄉</small></footer>
+  <div id="calendarNote"></div><div class="farewell">風再大，也願你一路平安。<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzEwMjYyZCIgcng9IjM4Ii8+PGcgc3Ryb2tlPSIjZTRjNzk0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zOCA3N0w5MCAzNkwxNDIgNzdWMTI3UTE0MiAxMzQgMTM1IDEzNEg0NVEzOCAxMzQgMzggMTI3Wk0zOSA3OUw5MCAxMTJMMTQxIDc5TTM5IDEzMEw3NiAxMDRNMTQxIDEzMEwxMDQgMTA0Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSI3MCIgcj0iMTIiIGZpbGw9IiNmNWQ0OTMiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik01MiA4N0w3MCA3NUw5MiA5MUwxMTMgNzdMMTI4IDg3IiBzdHJva2U9IiM5OWI5YTkiLz48L2c+PC9zdmc+"><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 6.2　·　花壇鄉</small></footer>
 </div>
 
 
@@ -1959,7 +2046,7 @@ function scene(id,wx='',portrait=false){
  case 12:case 15:case 16:case 18:mark=all(19,k=>{let h=r()*51+10;return rect(-126+k*14,-h,13,h,ink)+all(4,j=>rect(-123+k*14,-h+4+j*5,6,1,gold))})+(i===15?rect(-8,-111,16,111,ink)+all(8,k=>path('M-10 '+(-23-k*11)+'h20l-2 10h-16Z','#296063'))+rect(-1,-126,2,34,ink):i===16?path('M-20 0V-75L-7 -63V-99H7V-63L20 -75V0H9V-30H-9V0Z',ink):i===12?path('M-30 0V-79H54L-27 -72V0Z',gold):all(12,k=>g(k*16-90,0,1.2,tree)));break;
  default:mark=all(7,k=>g(k*33-99,-15-r()*18,1+r()*.5,house+(i===20?'':path('M-22 -19Q-14 -3 0 -16Q14 -3 22 -19L18 -2H-18Z',i===21?'#b76449':'#773f36'))));
  }
- if(i===23)out+=g(450,portrait?311:271,portrait?.66:.91,mark);
+ if(i===23)out+=g(450,portrait?314:271,portrait?.63:.91,mark);
  else out+=g(portrait&&i===15?544:450,264,portrait?.59:1,mark);
  if(!sea&&i!==23)out+=path('M455 264Q406 289 481 309T430 360H462Q518 337 485 308T455 264Z','#f2ce8944');
  else if(sea)out+=all(46,j=>rect(x+(r()-.5)*(55+j*2),266+j*1.7,4+r()*13,.7,'#f8d89770'));
@@ -2139,6 +2226,36 @@ function bands61(items){
    if(token!==seq)return;
    latest={...v,w,alerts,air};paint();$('area6').removeAttribute('aria-busy')
  }
+ function curve62(rows){
+   if(rows.length<2)return '';
+   const first=rows[0],end=rows.at(-1),dt=end.t-first.t;
+   if(dt<300000||rows.some((v,j)=>j&&v.t-rows[j-1].t>75*60000))return '';
+   const temps=rows.map(v=>v.temp),mid=(Math.min(...temps)+Math.max(...temps))/2,
+         scale=24/Math.max(1,Math.max(...temps)-Math.min(...temps));
+   const points=rows.map(v=>[5+290*(v.t-first.t)/dt,19-(v.temp-mid)*scale]);
+   const label=v=>hm(v.t)+'　'+v.temp.toFixed(1)+'°';
+   return '<div class="curve62">近 '+Math.round(dt/60000)+' 分鐘 · 本機實測紀錄<svg viewBox="0 0 300 38" role="img" aria-label="實測溫度變化"><polyline fill="none" stroke="currentColor" stroke-width="1.4" points="'+points.map(p=>p.join(',')).join(' ')+'"/>'+points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.3" fill="currentColor"/>').join('')+'</svg><div><span>'+label(first)+'</span><span>'+label(end)+'</span></div></div>';
+ }
+ function closing62(k,m,rise,setAt,wx,lo,hi,e,sourceTime,now){
+   const town=places[k][1],local=k==='10007010',night=m>=setAt||m<rise;
+   const when=night?'夜裡':m<720?'早晨':'午後';
+   const mood=local?(night?'沿著牌樓下的燈，慢慢走回家。':m<720?'晨光先到八卦山，再走進街巷。':'經過牌樓時，抬頭看看山。'):
+     night?'留一點安靜，給忙了一天的自己。':m<720?'把早晨留一小段，慢慢吃早餐。':'忙到這裡，給自己倒杯水吧。';
+   const text=/雨/.test(wx)?(local?'雨落在八卦山，屋簷下等一等。':'聽一會兒雨，讓腳步慢下來。'):mood;
+   const rain=valid(e?.Now?.Precipitation,0,3000),freshDay=e&&day(Date.parse(sourceTime)).slice(0,10)===day(now).slice(0,10);
+   const facts=freshDay?[lo!=null&&hi!=null&&hi>=lo?'實測 '+lo+'° – '+hi+'°':'',rain!=null?'累積雨量 '+rain+' mm':''].filter(Boolean):[];
+   return '<div class="end62"><svg viewBox="0 0 220 54" aria-hidden="true"><circle cx="113" cy="17" r="11" fill="currentColor" opacity=".18"/><path d="M3 42 Q33 38 48 30 T84 31 Q111 39 135 25 T177 31 T217 42 M26 45 Q49 33 77 39 T138 35 T197 45" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="113" cy="17" r="7" fill="currentColor"/></svg><div class="place62">'+esc(town)+'的'+when+'</div>'+
+    (facts.length?'<div class="facts62">'+facts.join('　')+' · 截至 '+hm(Date.parse(sourceTime))+'</div>':'')+
+    (['warm','poet'].includes(prefs.voice)?'<p>'+esc(text).replace('，','，<wbr>')+'</p>':'')+
+    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 6.2　·　'+esc(town)+'</div></div>';
+ }
+ function weekday62(d,now){
+   const days=Array.from({length:8},(_,j)=>now+j*24*H);
+   const j=days.findIndex(t=>md(t)===d);
+   return j<0?esc(d):'<b>'+(j===0?'今天':j===1?'明天':'週'+'日一二三四五六'[new Date(days[j]+8*H).getUTCDay()])+'</b><small>'+esc(d)+'</small>';
+ }
+
+
  function paint(){
    if(!isAway()||!latest.base)return;
    const {s,e,temp,source,sourceTime,wx,base,w,alerts,air}=latest,k=active,i=places[k][0],now=Date.now(),[rise,setAt,m]=sunTimes(k),tstr=n=>hm((n-480)*60000);
@@ -2153,31 +2270,33 @@ function bands61(items){
    const rain=val(s,'3小時降雨機率').filter(x=>Date.parse(x.EndTime)>now).slice(0,3),feel=valid(point(s,'體感溫度','ApparentTemperature',base),-60,75);
    const rainText=rain.map(x=>hm(Date.parse(x.StartTime)).slice(0,2)+'–'+hm(Date.parse(x.EndTime)).slice(0,2)+' 時 '+number(valid(x.ElementValue[0].ProbabilityOfPrecipitation,0,100),'%'));
    const uv=val(w,'紫外線指數').find(x=>Date.parse(x.EndTime)>now),wind=valid(e?.WindSpeed,0,100),windDir=valid(e?.WindDirection,0,360);
-   const tip=!a?'警特報待確認，出門前請查閱氣象署。':warn?'請先查看警示範圍，調整行程。':/雨/.test(wx)||rain.some(x=>+x.ElementValue[0].ProbabilityOfPrecipitation>=50)?'出門帶把傘，曬衣留意雨勢。':wind>7?'騎車留意側風。':temp==null?'天氣資料更新中。':temp<=16?'天氣偏涼，出門多帶件外套。':temp>=30?'外出補水，避開正午烈日。':'散步前看看接下來的降雨機率。';
+   const tip=!a?'警特報待確認，出門前請查閱氣象署。':warn?(/強風/.test(warn)?'有強風特報，騎車經過空曠路段時留意側風。':'出門前請看氣象署的警示範圍與時間。'):/雨/.test(wx)||rain.some(x=>+x.ElementValue[0].ProbabilityOfPrecipitation>=50)?'出門帶把傘，曬衣留意雨勢。':wind>7?'騎車留意側風。':temp==null?'天氣資料更新中。':temp<=16?'天氣偏涼，出門多帶件外套。':temp>=30?'外出補水，避開正午烈日。':'散步前看看接下來的降雨機率。';
    const poemText=!/雨/.test(wx)&&personal()||poem(k,wx,temp);
    const previousOpen=[...$('area6').querySelectorAll('details[open]')].map(el=>el.id);
-   const age=e?' · '+Math.floor((now-Date.parse(sourceTime))/60000)+' 分鐘前':'';
+   const minutes=e?Math.floor((now-Date.parse(sourceTime))/60000):0;
+   const age=e?' · '+(minutes?minutes+' 分鐘前':'剛剛更新'):'';
+   const detail62=e&&minutes>=20?wx+' · 先前觀測':wx;
    const tomorrow=week.get(md(now+24*H));
    const tomorrow61=tomorrow?'<div class="day61"><b>明日</b> '+esc(tomorrow.wx)+'　'+(tomorrow.lo.length&&tomorrow.hi.length?Math.min(...tomorrow.lo)+'–'+Math.max(...tomorrow.hi)+'°':'—')+'</div>':'';
    const direction=windDir==null?'':' · 風向 '+['北','東北','東','東南','南','西南','西','西北'][Math.round(windDir/45)%8]+'風';
    const traceKey='weather.'+k,trace=get(traceKey,[]).filter(v=>v.t>now-28*H);
    if(e){const t=Date.parse(sourceTime);if(Number.isFinite(t)&&!trace.some(v=>v.t===t)){trace.push({t,temp});trace.sort((a,b)=>a.t-b.t);set(traceKey,trace.slice(-180))}}
-   const recent=trace.filter(v=>v.t>now-3*H),past=trace.find(v=>Math.abs(now-v.t-24*H)<H/2);
-   const trend=recent.length>1?'<div class="block6">近三小時 · 本機實測紀錄<br><small>'+recent.filter((x,j)=>j===recent.length-1||j%Math.ceil(recent.length/5)===0).map(x=>hm(x.t)+' '+x.temp+'°').join('　')+'</small></div>':'';
+   const recent=trace.filter(v=>v.t>now-3*H&&v.t<=now&&Number.isFinite(v.temp)),past=trace.find(v=>Math.abs(now-v.t-24*H)<H/2);
+   const trend=e?curve62(recent):'';
    const compare=e&&past?'　昨天同期 '+past.temp+'°':'';
    const next=sunTimes(k,now+24*H)[0];
    const lo=valid(e?.DailyExtreme?.DailyLow?.TemperatureInfo?.AirTemperature),hi=valid(e?.DailyExtreme?.DailyHigh?.TemperatureInfo?.AirTemperature);
-   const span61=lo!==null&&hi!==null&&temp!=null&&hi>=lo?'<div class="range61">今日實測　'+lo.toFixed(1)+'° <i style="--pos:'+Math.min(100,Math.max(0,hi===lo?50:100*(temp-lo)/(hi-lo)))+'%"></i> '+hi.toFixed(1)+'°</div>':'';
+   const span61=e&&day(Date.parse(sourceTime)).slice(0,10)===day(now).slice(0,10)&&lo!==null&&hi!==null&&temp!=null&&hi>=lo?'<div class="range61">今日實測　'+lo.toFixed(1)+'° <i style="--pos:'+Math.min(100,Math.max(0,hi===lo?50:100*(temp-lo)/(hi-lo)))+'%"></i> '+hi.toFixed(1)+'°</div>':'';
    $('area6').innerHTML=
     (warn||!a?'<div class="warn6">'+cities[i]+' · '+esc(warn||'警特報待確認')+' <a href="https://www.cwa.gov.tw/V8/C/">氣象署 ↗</a></div>':'')+
-    '<div id="view6" class="vista '+(k==='10007010'?'bagua6':'')+'">'+scene(k,wx,innerWidth<=850).replace('272 0 356 360',innerWidth>500?'160 0 580 360':'272 0 356 360')+'<button id="refresh6" aria-label="更新目前觀測">↻</button><div class="words">'+(poemText?'<h2>'+esc(greeting())+'</h2><p class="mood-line">'+esc(poemText).replace('，','，<br>')+'</p>':'')+'</div><div class="reading"><small>'+esc(source)+'<br>'+esc(wx+age)+'</small><br><strong class="degrees">'+(temp===null?'—':temp.toFixed(e?1:0)+'<sup>°</sup>')+'</strong><br>預報體感 '+number(feel,'°')+'</div></div>'+
+    '<div id="view6" class="vista '+(k==='10007010'?'bagua6':'')+'">'+scene(k,wx,innerWidth<=850).replace('272 0 356 360',innerWidth>500?'160 0 580 360':'272 0 356 360')+'<button id="refresh6" aria-label="更新目前觀測">↻</button><div class="words">'+(poemText?'<h2>'+esc(greeting())+'</h2><p class="mood-line">'+esc(poemText).replace('，','，<br>')+'</p>':'')+'</div><div class="reading"><small>'+esc(source)+'<br>'+'<span class="age62'+(minutes>=20?' late62':'')+'">'+esc(detail62+age)+'</span>'+'</small><br><strong class="degrees">'+(temp===null?'—':temp.toFixed(e?1:0)+'<sup>°</sup>')+'</strong><br>預報體感 '+number(feel,'°')+'</div></div>'+
     span61+'<div class="row6"><span><b>濕度</b> '+number(valid(e?.RelativeHumidity,0,100),'%')+'</span><span><b>風速</b> '+number(wind==null?null:Math.round(wind*3.6),' km/h')+'</span><span><b>累積雨量</b> '+number(valid(e?.Now?.Precipitation,0,3000),' mm')+'</span></div>'+
     '<div class="meta61"><details id="station61" class="fold61"><summary>觀測來源</summary><small>'+esc(source)+' · '+(e?'距地區代表點約 '+places[k][6]+' km'+direction+'<br>今日實測 '+number(valid(e.DailyExtreme?.DailyLow?.TemperatureInfo?.AirTemperature),'°')+' – '+number(valid(e.DailyExtreme?.DailyHigh?.TemperatureInfo?.AirTemperature),'°'):'缺少適用的同區實測，改列整點預報。')+compare+'</small></details>'+air61(aq,air,k)+'</div>'+trend+
     '<div class="col6"><div class="block6"><div class="hourTitle"><b>接下來六小時</b><small>氣象署 · '+(s?hm(s.at)+' 查詢':'待更新')+'</small></div><div class="times6">'+Array.from({length:6},(_,j)=>{let t=base+(j+1)*H;return '<div>'+(hm(t)==='00:00'?'明日 00':hm(t))+'<strong>'+number(valid(point(s,'溫度','Temperature',t)),'°')+'</strong><small>體感 '+number(valid(point(s,'體感溫度','ApparentTemperature',t),-60,75),'°')+'</small></div>'}).join('')+'</div><div class="rain61">'+bands61(rainText)+'</div></div>'+
-    '<div class="block6"><h2>'+(m>=1200?'晚間來信':'今天的生活提案')+'</h2>'+tip+tomorrow61+'<div class="sun61">'+['日出 '+tstr(rise),'日落 '+tstr(setAt),'明晨 '+tstr(next)+'（估算）'].map(skyLine61).join('')+'</div>'+(uv?'<small>紫外線 '+md(Date.parse(uv.StartTime))+' · '+esc(uv.ElementValue[0].UVIndex)+' '+esc(uv.ElementValue[0].UVExposureLevel)+'</small>':'')+'</div></div>'+
+    '<div class="block6"><h2>'+(m>=setAt||m<rise?'晚間來信':'今天的生活提案')+'</h2><p class="tip62">'+tip+'</p>'+tomorrow61+'<div class="sun61">'+['日出 '+tstr(rise),'日落 '+tstr(setAt),'明晨 '+tstr(next)+'（估算）'].map(skyLine61).join('')+'</div>'+(uv?'<small>紫外線 '+md(Date.parse(uv.StartTime))+' · '+esc(uv.ElementValue[0].UVIndex)+' '+esc(uv.ElementValue[0].UVExposureLevel)+'</small>':'')+'</div></div>'+
     '<div class="block6"><h2>未來七天</h2><div class="legend61"><span>日期</span><span>天氣</span><span>低高溫</span><span>降雨率</span></div>'+
-    ([...week].slice(0,7).map(([d,x])=>'<div class="days6"><span>'+d+'</span><span>'+esc(x.wx)+'</span><span>'+(x.lo.length&&x.hi.length?Math.min(...x.lo)+'–'+Math.max(...x.hi)+'°':'—')+'</span><span>'+(x.pop.length?Math.max(...x.pop)+'%':'—')+'</span></div>').join('')||'一週預報待更新')+
-    '<details class="fold61" id="source61"><summary>預報來源與時間</summary><small>降雨率採各半日預報最高值，— 表示尚無資料。<br>中央氣象署 · 短期查詢 '+(s?hm(s.at):'待更新')+'　週預報查詢 '+(w?hm(w.at):'待更新')+'　警特報查詢 '+(alerts?hm(alerts.at):'待確認')+'</small></details></div><center><button id="send6">✉　把今天的天空，寄給你。</button></center>';
+    ([...week].slice(0,7).map(([d,x])=>'<div class="days6"><span>'+weekday62(d,now)+'</span><span>'+esc(x.wx)+'</span><span>'+(x.lo.length&&x.hi.length?Math.min(...x.lo)+'–'+Math.max(...x.hi)+'°':'—')+'</span><span>'+(x.pop.length?Math.max(...x.pop)+'%':'—')+'</span></div>').join('')||'一週預報待更新')+
+    '<details class="fold61" id="source61"><summary>預報來源與時間</summary><small>降雨率採各半日預報最高值，— 表示尚無資料。<br>中央氣象署 · 短期查詢 '+(s?hm(s.at):'待更新')+'　週預報查詢 '+(w?hm(w.at):'待更新')+'　警特報查詢 '+(alerts?hm(alerts.at):'待確認')+'</small></details></div>'+closing62(k,m,rise,setAt,wx,lo,hi,e,sourceTime,now);
    previousOpen.forEach(id=>{if($(id))$(id).open=true});$('refresh6').onclick=()=>{$('refresh6').disabled=true;$('refresh6').textContent='…';load(true)};$('send6').onclick=()=>$('makeCard').click()
  }
  function init(){
@@ -2189,6 +2308,14 @@ function bands61(items){
  dock61();nav61.addEventListener('change',dock61);
  $('date61').textContent=date61();setInterval(()=>{$('date61').textContent=date61()},60000);init();
  const renew=()=>{if(isAway()&&!document.hidden)load()};
+ setInterval(()=>{
+   if(!isAway()||document.hidden||!latest.e)return;
+   const node=$('view6')?.querySelector('.age62');
+   const minutes=Math.floor((Date.now()-Date.parse(latest.sourceTime))/60000);
+   if(!node||!Number.isFinite(minutes)||minutes<0)return;
+   node.classList.toggle('late62',minutes>=20);
+   node.textContent=(minutes>=20?latest.wx+' · 先前觀測':latest.wx)+' · '+(minutes?minutes+' 分鐘前':'剛剛更新');
+ },60000);
  setInterval(renew,300000);document.addEventListener('visibilitychange',renew);window.addEventListener('online',renew);
  matchMedia('(max-width:850px)').addEventListener('change',paint);
  let start;
@@ -2461,7 +2588,7 @@ if(WL.isAway())return;
     stamp.textContent=valid?prefix+' · '+(old?(tw.getUTCMonth()+1)+'/'+tw.getUTCDate()+' ':'')+tw.toISOString().slice(11,16):'花壇觀測 · 時間待確認';
     age.textContent=!valid?'':diff<60?(diff?diff+' 分鐘前':'剛剛更新'):diff<1440?'約 '+Math.floor(diff/60)+' 小時前':Math.floor(diff/1440)+' 天前';
     age.classList.toggle('late',diff>=20);
-    age.textContent=(disconnected?'離線或連線異常 · ':!x?'日報觀測 · ':diff>=20?'觀測延遲 · ':x.sky?x.sky+' · ':'')+age.textContent;
+    age.textContent=(disconnected?'離線或連線異常 · ':!x?'日報觀測 · ':diff>=20?(x.sky?x.sky+' · ':'')+'先前觀測 · ':x.sky?x.sky+' · ':'')+age.textContent;
     drawLive(now);
   }
   function lightAt(m){
