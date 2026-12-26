@@ -2197,7 +2197,21 @@ body.interim #below6 #light #makeCard{margin:8px auto 16px;color:inherit}
 body:not(.motion65) .vista *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.vista *{animation:none!important}}
 </style>
-</head>
+<style>
+/* Keep focus rings on controls, never frame the entire layout. */
+#top[tabindex="-1"]:focus{outline:none}
+#top #area6 .arrival{position:relative;isolation:isolate;overflow:hidden;margin:8px 0 0;border-radius:20px;height:var(--arrival-height,360px);padding:0;display:flex;align-items:center;justify-content:center}
+.arrival>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.arrival>div{text-align:center;transform:translateY(-65%);padding:12px 20px;border-radius:20px;background:#0e222e80;color:#fff6e4;line-height:1.9}
+.arrival b{display:block;font:500 21px/1.8 "Songti TC",serif;letter-spacing:.1em}
+.arrival small{font:14px system-ui}
+html:is([data-theme=white],[data-theme=paper]) .arrival>div{background:#ffffffad;color:#183438}
+@media(prefers-reduced-motion:no-preference){
+body:not(.economy80) .arrival,body:not(.economy80) #local6.returning .vista{animation:arrivePlace .28s ease-out}
+body:not(.economy80) #top #area6 #view6.enter85{animation:arrivePlace .28s ease-out}
+}
+@keyframes arrivePlace{from{opacity:.72;transform:translateY(2px)}to{opacity:1;transform:none}}
+</style></head>
 <body id="body6" data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-station="{{STATION}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
 <header id="top" tabindex="-1">
@@ -2887,12 +2901,26 @@ function scene(id,wx='',portrait=false,ratio=0){
    if(keys.length>1)$('choose6').textContent='﹀';
    if(keys.length>1)for(let k of keys){let el=button(places[k][1],()=>select(k));el.title=full(k);if(k===active){el.className='on';el.setAttribute('aria-current','location');el.onclick=()=>$('choose6').click()}$('tabs6').append(el)}
  }
+ let keyboardPlace=false;
+ document.addEventListener('keydown',()=>keyboardPlace=true,true);
+ document.addEventListener('pointerdown',()=>keyboardPlace=false,true);
  function select(k){
    if(!ids.includes(k))return;
    $('picker6').close();$('post').close();
-   if(k===active)return;
-   if(k===home||active===home){location.assign(location.pathname+'?place='+k);return}
-   active=k;history.replaceState(null,'','?place='+k);window.scrollTo(0,0);init();
+   if(k===active){if(keyboardPlace)$('choose6').focus({preventScroll:true});return}
+   const previous=document.querySelector(isAway()?'#area6 .vista':'#local6 .vista');
+   const height=previous?.getBoundingClientRect().height;
+   if(height)$('area6').style.setProperty('--arrival-height',Math.round(height)+'px');
+   ++seq;latest={};last85='';
+   active=k;
+   const url=new URL(location.href);
+   url.searchParams.set('place',k);
+   for(const param of ['pair','theme','t'])url.searchParams.delete(param);
+   history.replaceState(null,'',url);
+   window.scrollTo({top:0,behavior:'instant'});
+   init();motion65();
+   if(!isAway())document.dispatchEvent(new Event('homeSelected'));
+   if(keyboardPlace)$('choose6').focus({preventScroll:true});
  }
 prefs.roles ||= {};
 const roles=['我們的家','娘家','工作地點','旅行目的地','牽掛的人'];
@@ -3173,7 +3201,7 @@ function bands61(items){
    const token=++seq,k=active;
    $('area6').setAttribute('aria-busy','true');
    const [v,w,alerts,air]=await Promise.all([brief(k,force),...['week','warnings','air'].map(x=>feed(x,k,force))]);
-   if(token!==seq)return;
+   if(token!==seq||k!==active)return;
    latest={...v,w,alerts,air};paint();if(force&&v.e&&Date.now()-Date.parse(v.sourceTime)<2400000)success75($('refresh6'));$('area6').removeAttribute('aria-busy')
  }
  function curve62(rows){
@@ -3261,7 +3289,14 @@ function bands61(items){
  }
  function init(){
    prefs.recent=[active,...prefs.recent.filter(k=>k!==active)].slice(0,5);store();updateTop();
-   if(isAway()){latest={};$('area6').textContent='正在收取'+full(active)+'的天氣來信…';load()}
+   $('local6').classList.remove('returning');
+   if(isAway()){
+     const art=scene(active,'',innerWidth<=850).replace('272 0 356 360',innerWidth>500?'160 0 580 360':'272 0 356 360');
+     $('area6').innerHTML='<div class="arrival vista">'+art+'<div role="status"><b>'+esc(full(active))+'</b><small>正在收取天氣來信…</small></div></div>';
+     load()
+   }else{
+     $('area6').replaceChildren();$('area6').removeAttribute('aria-busy');
+   }
  }
  const nav61=matchMedia('(max-width:850px)');
  function dock61(){if(nav61.matches)document.querySelector('.toolbar').prepend($('dock6'));else $('local6').before($('dock6'))}
@@ -3906,6 +3941,10 @@ if(WL.prefs.voice==='brief'||WL.prefs.voice==='poet')words.textContent=WL.poem(W
   setInterval(checkDay,30000);
   document.addEventListener('visibilitychange',checkDay);
   window.addEventListener('pageshow',checkDay);
+  document.addEventListener('homeSelected',()=>{
+    local75.classList.add('returning');
+    compose();checkDay();update();
+  });
   sync.onclick=()=>update(true);
   addEventListener('online',()=>update(true));
   addEventListener('offline',()=>{disconnected=true;daylight()});
