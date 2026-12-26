@@ -598,7 +598,7 @@ def journal(data, kind):
         closing = "願你和家人都平安。"
     return {
         "{{DAY}}":day.isoformat(), "{{SEASON}}":"冬春夏秋"[season],
-        "{{RISE}}":str(rise), "{{SET}}":str(setting),
+        "{{NEXT_RISE}}":clock(sunlight(day+timedelta(days=1))[0]), "{{NEXT_MIN}}":str(sunlight(day+timedelta(days=1))[0]), "{{RISE}}":str(rise), "{{SET}}":str(setting),
         "{{SUN}}":f"日出 {clock(rise)}　 日落 {clock(setting)}",
         "{{LENGTH}}":f"白晝約 {round(length)//60} 小時 {round(length)%60} 分鐘，{change}",
         "{{VERSE}}":verse, "{{TIP}}":tip, "{{CLOSE}}":closing,
