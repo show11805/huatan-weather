@@ -163,7 +163,7 @@ def render_daycard(d: dict[str, Any], dew_desc: str | None = None, wind_dir_zh: 
 
     return (
         f'<div class="dtop"><div class="dleft">{wx_icon(cond)}'
-        f'<div class="range"><span class="lo">{lo_txt}</span><span class="sep">～</span><span class="hi">{hi_txt}</span></div>'
+        f'<div class="range"><span class="lo">{lo_txt}</span><span class="sep">–</span><span class="hi">{hi_txt}</span></div>'
         f'</div><div class="meta"><div class="cond">{esc(cond)}</div>{rain_pill(d.get("rains"))}</div></div>'
         f'<div class="slots">{slots_html}</div>{more}{micro_html}'
     )
@@ -601,7 +601,7 @@ def journal(data, kind):
         "{{SUN}}":f"日出 {clock(rise)}　 日落 {clock(setting)}",
         "{{LENGTH}}":f"白晝約 {round(length)//60} 小時 {round(length)%60} 分鐘，{change}",
         "{{VERSE}}":verse, "{{TIP}}":tip, "{{CLOSE}}":closing,
-        "{{TEMP}}":temp, "{{STAMP}}":esc(stamp), "{{RH}}":rh,
+        "{{TEMP}}":temp, "{{STAMP}}":esc(stamp), "{{OBS_ISO}}":esc(str(o.get("obs_time") or "")), "{{RH}}":rh,
         "{{AQ}}":esc(str(aq.get("aqi") if aq.get("aqi") is not None else "—")),
         "{{COND}}":esc(d.get("cond") or "預報待更新"),
         "{{RANGE}}":mid("lows","°")+" – "+mid("highs","°"),
