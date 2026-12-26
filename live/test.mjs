@@ -18,3 +18,57 @@ assert.equal(choose([other,{...row,t:now-41*60000}],now).current.name,'臺中農
 assert.deepEqual(choose([row,{...row,t:now-4*3600000}],now).history,[[now,22.3]]);
 assert.equal(choose([],now),null);
 console.log('Station validation, age, history, schema OK');
+import {read,maintain,poll,WeatherClock} from './worker.mjs';
+const day=86400000;
+let cleanups=0,n=0;
+const adapter={prepare(sql){return {bind(...a){
+ const stmt=db.prepare(sql);
+ return {first:()=>stmt.get(...a),all:()=>{const results=stmt.all(...a);n+=results.length;return {results}},run:()=>{
+ if(sql.startsWith('DELETE'))cleanups++;
+ return {meta:stmt.run(...a)}}}
+},first:()=>db.prepare(sql).get()}},batch:async qs=>qs.map(q=>q.all?q.all():q.run())};
+
+const insert=db.prepare('INSERT INTO readings VALUES(?,?,?)');
+for(const station of ['72G600','C0G910','A0G720']){
+ for(let t=now;t>=now-7*day;t-=station==='C0G910'?3600000:600000){
+   insert.run(station,t,JSON.stringify({...row,station,t,name:station==='72G600'?'臺中農改':station==='A0G720'?'彰師大':'花壇'}));
+ }
+}
+const old=db.prepare('SELECT payload FROM readings WHERE t BETWEEN ? AND ? ORDER BY t DESC').all(now-day,now);
+const fresh=await read(adapter,now);
+assert.deepEqual(fresh,choose(old.map(x=>JSON.parse(x.payload)),now));
+console.log('Returned rows',old.length,n);
+assert.match(db.prepare('EXPLAIN QUERY PLAN DELETE FROM readings WHERE t<?').get(now).detail,/readings_time/);
+const raw=adapter.prepare;
+adapter.prepare=(sql)=>{const obj=raw(sql);return {...obj,bind(...a){const q=obj.bind(...a);return sql.startsWith('SELECT')?q:{run:q.run}}}};
+await maintain(adapter,now);await maintain(adapter,now+100);
+assert.equal(cleanups,1);
+const env={DB:adapter};
+globalThis.fetch=async()=>Response.json({records:{Station:[sample]}});
+await poll(env);
+const before=db.prepare('SELECT total_changes() n').get().n;
+db.exec('UPDATE poll SET t=1 WHERE id=1');
+await poll(env);
+assert.equal(db.prepare('SELECT total_changes() n').get().n-before,2);
+let armed;
+const clock=new WeatherClock({storage:{setAlarm:x=>armed=x,getAlarm:()=>armed??null}},env);
+n=0;
+await Promise.all(Array.from({length:10},()=>clock.fetch()));
+assert.equal(n,22);
+await clock.fetch();assert.equal(n,22);
+await clock.alarm();assert.ok(armed>Date.now());
+db.exec('UPDATE poll SET t=1 WHERE id=1');
+globalThis.fetch=async()=>{throw Error('offline')};
+assert.equal((await (await clock.fetch()).json()).current.station,'72G600');
+console.log('PASS: index, daily cleanup, dedup, coalescing, alarm, outage');
+import worker from './worker.mjs';
+let cached;
+globalThis.caches={default:{match:()=>cached?.clone(),put:async(k,v)=>{cached=v}}};
+env.CLOCK={get:()=>clock,idFromName:x=>x};
+const request=new Request('https://example.org/now');
+const ctx={waitUntil:p=>p};
+const miss=await worker.fetch(request,env,ctx),hit=await worker.fetch(request,env,ctx);
+assert.equal(miss.headers.get('X-Huatan-Cache'),'miss');
+assert.equal(hit.headers.get('X-Huatan-Cache'),'hit');
+assert.deepEqual(await hit.json(),await miss.json());
+console.log('PASS: edge cache');

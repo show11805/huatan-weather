@@ -21,7 +21,7 @@ export function choose(rows,now){
   if(!current)return null;
   return {current,local,history:rows.filter(x=>x.station===current.station&&current.t-x.t<=180*minute).reverse().map(x=>[x.t,x.temp])};
 }
-async function poll(env){
+export async function poll(env){
   const db=env.DB,now=Date.now();
   const lease=await db.prepare('INSERT INTO poll VALUES(1,?) ON CONFLICT(id) DO UPDATE SET t=excluded.t WHERE poll.t<?').bind(now,now-115000).run();
   if(!lease.meta.changes)return;
@@ -33,22 +33,71 @@ async function poll(env){
   }
   const batches=await Promise.allSettled([source('O-A0001-001','C0G910'),source('O-A0003-001','C0G910,72G600,A0G720')]);
   const rows=batches.flatMap(r=>r.value||[]);
+  if(batches.some(r=>!r.value?.length))console.warn('CWA partial or missing');
   if(!rows.length)throw Error('No valid stations');
-  await db.batch([...rows.map(x=>db.prepare('INSERT OR REPLACE INTO readings VALUES(?,?,?)').bind(x.station,x.t,JSON.stringify(x))),
-    db.prepare('DELETE FROM readings WHERE t<?').bind(now-7*86400000)]);
+  const unique=new Map(rows.map(x=>[x.station+'-'+x.t,x]));
+  await db.batch([...unique.values()].map(x=>db.prepare(
+    'INSERT INTO readings VALUES(?,?,?) ON CONFLICT(station,t) DO UPDATE SET payload=excluded.payload WHERE readings.payload<>excluded.payload'
+  ).bind(x.station,x.t,JSON.stringify(x))));
 }
-export default {
 
-  async fetch(req,env){
-    if(req.method!=='GET'||new URL(req.url).pathname!=='/now')return new Response(null,{status:404});
-    const headers={'Access-Control-Allow-Origin':'https://show11805.github.io','Cache-Control':'no-store'};
+export async function maintain(db,now){
+  const day=Math.floor((now+8*3600000)/86400000);
+  const last=await db.prepare('SELECT t FROM poll WHERE id=3').first();
+  if(!last||last.t<day){
+    await db.batch([db.prepare('DELETE FROM readings WHERE t<?').bind(now-7*86400000),
+      db.prepare('INSERT OR REPLACE INTO poll VALUES(3,?)').bind(day)]);
+  }
+}
+
+export async function read(db,now){
+  const latest=await db.batch(Object.keys(names).map(id=>db.prepare(
+    'SELECT payload FROM readings WHERE station=? AND t BETWEEN ? AND ? ORDER BY t DESC LIMIT 1'
+  ).bind(id,now-86400000,now)));
+  const rows=latest.flatMap(r=>r.results.map(x=>JSON.parse(x.payload))).sort((a,b)=>b.t-a.t);
+  const data=choose(rows,now);
+  if(!data)return null;
+  const {station,t}=data.current;
+  const history=await db.prepare("SELECT t,json_extract(payload,'$.temp') AS temp FROM readings WHERE station=? AND t BETWEEN ? AND ? ORDER BY t LIMIT 19").bind(station,t-180*minute,t).all();
+  data.history=history.results.map(r=>[r.t,r.temp]);
+  return data;
+}
+
+const headers={'Access-Control-Allow-Origin':'https://show11805.github.io','Cache-Control':'no-store'};
+export default {
+  async fetch(req,env,ctx){
+    const path=new URL(req.url).pathname;
+    if(req.method!=='GET'||!['/now','/health'].includes(path))return new Response(null,{status:404});
+    const key=new Request(new URL('/v401'+path,req.url).href);
+    const cache=caches.default;
     try{
-      try{await env.CLOCK.get(env.CLOCK.idFromName('huatan')).fetch('https://internal/start')}catch{console.warn('Clock unavailable')}
-      try{await poll(env)}catch{console.warn('Observation unavailable')}
-      const now=Date.now();
-      const {results}=await env.DB.prepare("SELECT payload FROM readings WHERE station IN ('72G600','C0G910','A0G720') AND t BETWEEN ? AND ? ORDER BY t DESC").bind(now-86400000,now).all();
-      const data=choose(results.map(x=>JSON.parse(x.payload)),now);
-      if(data)return Response.json(data,{headers});
+      const hit=await cache.match(key);
+      if(hit)return new Response(hit.body,{status:hit.status,headers:{...headers,'Content-Type':'application/json','X-Huatan-Cache':'hit'}});
+    }catch{}
+    try{
+      const db=env.DB;
+      const clock=env.CLOCK.get(env.CLOCK.idFromName('huatan'));
+      let data;
+      if(path==='/health'){
+        const now=Date.now();
+        const alarm=await db.prepare('SELECT t FROM poll WHERE id=2').first();
+        const latest=await db.prepare('SELECT t FROM readings WHERE station=? ORDER BY t DESC LIMIT 1').bind('72G600').first();
+        data={version:'4.0.1',alarm:alarm?.t,observed:latest?.t,
+          clockOK:!!alarm&&now-alarm.t<11*minute,fresh:!!latest&&now-latest.t<20*minute};
+      }else{
+        try{
+          const shared=await clock.fetch('https://internal/now');
+          if(shared.ok)data=await shared.json();
+        }catch{console.warn('Clock unavailable')}
+        if(!data){
+          try{await poll(env)}catch{console.warn('Observation unavailable')}
+          data=await read(db,Date.now());
+        }
+      }
+      if(data){
+        ctx.waitUntil(cache.put(key,Response.json(data,{headers:{'Cache-Control':'public, max-age=30'}})).catch(()=>{}));
+        return Response.json(data,{headers:{...headers,'X-Huatan-Cache':'miss'}});
+      }
     }catch{console.warn('Storage unavailable')}
     return Response.json({error:'unavailable'},{status:503,headers});
   }
@@ -60,13 +109,27 @@ export class WeatherClock {
     const now=Date.now();
     await this.storage.setAlarm(now+300000-now%300000+12000);
   }
+  async load(){
+    try{await poll(this.env)}catch{console.warn('CWA failed, retaining readings')}
+    const data=await read(this.env.DB,Date.now());
+    if(data)this.cached={data,until:Date.now()+30000};
+    return data;
+  }
   async fetch(){
+    if(this.cached?.until>Date.now())return Response.json(this.cached.data);
     if(await this.storage.getAlarm()===null)await this.arm();
-    return new Response('armed');
+    if(!this.pending)this.pending=this.load().finally(()=>{this.pending=null});
+    return Response.json(await this.pending);
   }
   async alarm(){
     await this.arm();
+    const db=this.env.DB;
+    await maintain(db,Date.now());
     await poll(this.env);
-    await this.env.DB.prepare('INSERT OR REPLACE INTO poll VALUES(2,?)').bind(Date.now()).run();
+    this.cached=null;
+    const now=Date.now();
+    await db.prepare('INSERT OR REPLACE INTO poll VALUES(2,?)').bind(now).run();
+    const latest=await db.prepare("SELECT t FROM readings WHERE station='72G600' ORDER BY t DESC LIMIT 1").first();
+    if(!latest||now-latest.t>20*minute)console.warn('Primary observation delayed');
   }
 }
