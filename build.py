@@ -601,7 +601,7 @@ def journal(data, kind):
         "{{SUN}}":f"日出 {clock(rise)}　 日落 {clock(setting)}",
         "{{LENGTH}}":f"白晝約 {round(length)//60} 小時 {round(length)%60} 分鐘，{change}",
         "{{VERSE}}":verse, "{{TIP}}":tip, "{{CLOSE}}":closing,
-        "{{TEMP}}":temp, "{{STAMP}}":esc(stamp), "{{OBS_ISO}}":esc(str(o.get("obs_time") or "")), "{{RH}}":rh,
+        "{{TEMP}}":temp, "{{STAMP}}":esc(stamp), "{{STATION}}":esc(str(o.get("station_name") or "花壇")), "{{OBS_ISO}}":esc(str(o.get("obs_time") or "")), "{{RH}}":rh,
         "{{AQ}}":esc(str(aq.get("aqi") if aq.get("aqi") is not None else "—")),
         "{{COND}}":esc(d.get("cond") or "預報待更新"),
         "{{RANGE}}":mid("lows","°")+" – "+mid("highs","°"),

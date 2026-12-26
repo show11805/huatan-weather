@@ -3,3 +3,10 @@ __pycache__/
 *$py.class
 .DS_Store
 Thumbs.db
+
+# Local cloud settings and generated state
+.env
+.env.*
+.dev.vars*
+.wrangler/
+cf40/

@@ -1,0 +1,16 @@
+name = "huatan-now"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+[[d1_databases]]
+binding = "DB"
+database_name = "huatan-observations-v4"
+database_id = "b2398a92-c29b-43fe-a57c-0da92f8fc1f2"
+
+[[durable_objects.bindings]]
+name = "CLOCK"
+class_name = "WeatherClock"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WeatherClock"]

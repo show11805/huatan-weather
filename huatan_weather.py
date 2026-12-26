@@ -35,7 +35,7 @@ HUATAN_LON = 120.537
 HUATAN_TID = "1000708"
 HUATAN_COUNTY = "彰化縣"
 HUATAN_TOWN = "花壇鄉"
-CWA_STATION_IDS = ("C0G910", "C0G650", "467270")  # 花壇優先，彰師大/彰化為鄰近備援
+CWA_STATION_IDS = ("C0G910", "C0G650", "467270")  # 花壇優先，員林/田中為備援
 MOENV_PREFERRED_SITES = ("彰化", "員林", "線西")
 
 TAIPEI_TZ = dt.timezone(dt.timedelta(hours=8), name="Asia/Taipei")

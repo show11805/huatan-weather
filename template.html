@@ -896,8 +896,25 @@ nav a{white-space:nowrap;letter-spacing:.025em}
 .vista .reading>div:last-child{text-shadow:0 1px 4px #08151b,0 0 8px #08151b}
 }
 #readout span{white-space:nowrap;display:inline-block;margin:0 .35em}
-</style></head>
-<body data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
+</style><style>
+#refresh{position:absolute;z-index:3;top:10px;right:10px;width:44px;height:44px;color:#fff9e9;background:#10233340;border:1px solid #fffae54a;border-radius:50%;font:23px Georgia;cursor:pointer}
+#refresh:disabled{opacity:.56}
+#stamp:before{content:'';display:inline-block;width:7px;height:7px;background:var(--signal,#ddd1b7);border-radius:50%;margin:0 7px 2px 0}
+#livePanel{color:#f6efde;text-align:center;padding:10px 1% 14px;border-bottom:1px solid #fff3;font:14px/1.85 system-ui}
+#livePanel [hidden],#livePanel[hidden]{display:none}
+#liveNote{font-size:12px;margin-left:8px}
+#metrics{display:flex;justify-content:center;gap:0 16px;flex-wrap:wrap;font-variant-numeric:tabular-nums;text-wrap:balance}
+#metrics span{white-space:nowrap}
+#localTemp,#trendTime{color:#eddab6}
+#curve{width:min(100%,360px);display:block;margin:0 auto;color:#c4e3ce}
+#trend{margin:8px auto 0}
+#delta{padding:0 6px}
+#localTemp:empty{display:none}
+body[data-wet="0"] .drizzle{display:none}
+@media(min-width:681px){#refresh{top:auto;bottom:10px}#livePanel{font-size:15px}}
+</style>
+</head>
+<body data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-station="{{STATION}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
 <header id="top" tabindex="-1">
   <div class="mast"><div class="signature"><img alt="" src="data:image/png;base64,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"><div><div class="kicker">HUATAN WEATHER</div><h1>花壇鄉天氣日報</h1></div></div>
@@ -910,7 +927,7 @@ nav a{white-space:nowrap;letter-spacing:.025em}
     </div>
     </details><div class="act-group">
       <button type="button" class="act-btn" id="btn-install" style="display:none">＋ 主畫面</button>
-      <button type="button" class="act-btn primary" id="btn-refresh" aria-label="重新整理"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button>
+      <button type="button" class="act-btn primary" id="btn-refresh" title="重新載入整份日報" aria-label="重新載入整份日報"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button>
     </div>
   </div>
   <div class="pwa-tip" id="pwa-tip">
@@ -919,7 +936,7 @@ nav a{white-space:nowrap;letter-spacing:.025em}
   </div>
 
   </div>
-  <div class="issue"><span>{{SHORT_DATE}}</span><span>{{UPDATED}} 更新</span></div>
+  <div class="issue"><span>{{SHORT_DATE}}</span><span>日報 {{UPDATED}} 更新</span></div>
   <div class="kicker" id="festival">{{HOLIDAY}}</div>
   <div id="old" hidden>這是先前的日報，請確認日期與最新警特報。</div>
 {{GATE_BANNER}}
@@ -964,13 +981,15 @@ nav a{white-space:nowrap;letter-spacing:.025em}
       <path filter="url(#paper)" opacity=".105" d="M0 0H900V300H0Z"/>
     </svg>
     <div class="words"><div id="hello">花壇・日常</div>{{MOOD_HTML}}</div>
-    <div class="reading"><div id="stamp">花壇觀測 · {{STAMP}}</div><small id="age"></small><div class="degrees">{{TEMP}}</div><div>{{RH}}　AQI {{AQ}}</div></div>
+    <button type="button" id="refresh" aria-label="更新目前觀測" title="更新目前觀測">↻</button><div class="reading"><div id="stamp">花壇觀測 · {{STAMP}}</div><small id="age"></small><div class="degrees">{{TEMP}}</div><div><span id="humidity">{{RH}}</span>　日報 AQI {{AQ}}</div></div>
   </div>
+  <div id="livePanel" hidden><div id="metrics"></div><div><span id="localTemp"></span><span id="liveNote" role="status"></span></div>
+    <div id="trend" hidden><span id="trendTime"></span><span id="delta"></span><svg id="curve" role="img" aria-label="近三小時同站實測氣溫，缺測時斷線" viewBox="0 0 300 42"></svg></div></div>
   <div class="outlook"><strong>{{COND}}</strong><span>{{RANGE}}</span><span>{{RAIN}}</span></div>
 {{COMPARE}}
 </header>
 <nav><a href="#today">今日</a><a href="#tomorrow">明日</a><a href="#week">一週</a><a href="#light">節氣</a></nav>
-<aside class="moment"><div class="kicker">A LITTLE MOMENT</div><h2>今天的生活提案</h2>{{CARE_HTML}}{{GUIDE}}<div class="tip">{{TIP}}</div><div id="little" hidden><b>今天值得期待的一刻</b><p></p></div></aside>
+<aside class="moment"><div class="kicker">HUATAN 4.0　·　A LITTLE MOMENT</div><h2>今天的生活提案</h2>{{CARE_HTML}}{{GUIDE}}<div class="tip">{{TIP}}</div><div id="little" hidden><b>今天值得期待的一刻</b><p></p></div></aside>
 <details class="extra"><summary>穿搭、外出與空品詳情</summary>{{OBS_LINE}}<p>降雨機率以中位數呈現，下方小字列出各來源範圍。</p>{{CAPSULES}}</details>
 <section id="today">
   <h2>{{TODAY_HEADING}}</h2>
@@ -1088,7 +1107,7 @@ nav a{white-space:nowrap;letter-spacing:.025em}
   if(info.season==='夏'&&info.wet==='0'){
     for(let j=0;j<6;j++)svg('#seeds','circle',{class:'glint',cx:352+j*34,cy:254+(j*17)%30,r:1.8,fill:'#fff3a2',style:'animation-delay:-'+j+'s'});
   }
-  if(info.wet==='1')for(let i=1;i<=92;i++){
+  for(let i=1;i<=92;i++){
     const x=i*149%930,y=i*73%222-40;
     svg('.drizzle','path',{d:'M'+x+' '+y+'l-3 9',stroke:'#d6e6eb','stroke-width':.75});
   }
@@ -1097,16 +1116,102 @@ nav a{white-space:nowrap;letter-spacing:.025em}
     b.classList.toggle('asleep',document.hidden);
     if(!document.hidden)daylight();
   });
-  const stamp=one('#stamp'),obs=Date.parse(info.observed);
+  const stamp=one('#stamp');let obs=Date.parse(info.observed);
+  const initialWet=info.wet,initialOvercast=info.overcast;
+  const liveURL='https://huatan-now.show11805.workers.dev/now';
+  const sync=one('#refresh'),note=one('#liveNote'),cacheKey='huatan.live.4';
+  let liveSnapshot=null,inflight=null,checked=0,disconnected=!navigator.onLine;
+  const localDay=t=>new Date(t+28800000).toISOString().slice(0,10);
+  function liveVerse(m){
+    const x=liveSnapshot?.current;
+    if(!x||Date.now()-x.t>1200000||warn)return '';
+    if(x.sky?.includes('雨'))return '窗外有雨，出門把傘帶上。';
+    if(x.wind>=8)return '風正穿過田野，路上慢些走。';
+    if(x.temp>=30)return '天氣還熱，喝口水再走吧。';
+    if(x.temp<=16)return m>=rise-50&&m<660?'晨風有點涼，帶件外套再出門。':'天氣微涼，留點暖意給自己。';
+    if(x.rh>=90)return '空氣裡帶著水氣，衣裳留在簷下吧。';
+    if(m>=sunset+60||m<rise-50)return '夜色落在花壇，今天也辛苦了。';
+    if(m>=sunset-50)return '暮色漫過田埂，慢慢走回家吧。';
+    return m<660?'早晨的風很輕，讓今天慢慢開始。':'午後的花壇，留一點時間給自己。';
+  }
+  function drawLive(now){
+    const x=liveSnapshot?.current, panel=one('#livePanel');
+    if(!x){panel.hidden=false;return;}
+    const local=liveSnapshot.local;
+    one('#localTemp').textContent=local&&local.station!==x.station&&localDay(local.t)===localDay(now)?'花壇站 · '+new Date(local.t+28800000).toISOString().slice(11,16)+'　'+local.temp.toFixed(1)+'°':'';
+
+    const today=localDay(now)===localDay(x.t);
+    const metrics=[];
+    if(today&&x.low!=null&&x.high!=null)metrics.push('今日實測 '+x.low+'–'+x.high+'°');
+    if(today&&x.rain!=null)metrics.push('累積雨量 '+x.rain+' mm');
+    if(x.wind!=null)metrics.push('風速 '+x.wind+' m/s');
+    if(x.rh!=null&&x.wind!=null){
+      const vap=x.rh/100*6.105*Math.exp(17.27*x.temp/(237.7+x.temp));
+      metrics.push('體感估計 '+(x.temp+.33*vap-.7*x.wind-4).toFixed(1)+'°');
+    }
+    one('#metrics').replaceChildren(...metrics.map(v=>{const item=document.createElement('span');item.textContent=v;return item}));
+    const h=liveSnapshot.history,prev=h.find(p=>x.t-p[0]===3600000);
+    const d=prev?+(x.temp-prev[1]).toFixed(1):null;
+    one('#delta').textContent=!prev?'':d===0?'與一小時前持平':'比一小時前'+(d>0?'暖':'涼')+'了 '+Math.abs(d)+'°';
+    const graph=one('#trend');
+    graph.hidden=h.length<2;
+    if(!graph.hidden){
+      const vals=h.map(p=>p[1]),min=Math.min(...vals)-.3,range=Math.max(...vals)-min+.3;
+      const clock=t=>new Date(t+28800000).toISOString().slice(11,16);
+      one('#curve').setAttribute('aria-label',x.name+'近三小時實測，'+h.map(p=>clock(p[0])+' '+p[1]+'度').join('，'));
+      one('#trendTime').textContent=x.name+'　'+clock(h[0][0])+' '+h[0][1]+'° → '+clock(x.t)+' '+x.temp+'°';
+      const g=one('#curve');g.replaceChildren();
+      const pts=h.map(([t,v])=>[6+288*(t-h[0][0])/Math.max(1,x.t-h[0][0]),36-30*(v-min)/range]);
+      svg('#curve','path',{d:pts.map(([a,b],i)=>(i&&h[i][0]-h[i-1][0]<=600000?'L':'M')+a+' '+b).join(' '),fill:'none',stroke:'currentColor','stroke-width':2});
+      pts.forEach(([cx,cy],i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('cx',cx);p.setAttribute('cy',cy);p.setAttribute('r',2.4);p.setAttribute('fill','currentColor');const title=document.createElementNS(p.namespaceURI,'title');title.textContent=clock(h[i][0])+' · '+h[i][1]+'°';p.append(title);g.append(p)});
+    }
+    panel.hidden=!metrics.length&&graph.hidden;
+  }
+  function accept(data){
+    const x=data?.current;
+    if(!x||!['72G600','C0G910','A0G720'].includes(x.station)||!Number.isFinite(x.temp)||x.temp< -10||x.temp>50||!Number.isFinite(x.t)||x.t>Date.now()||x.t<obs||Date.now()-x.t>=86400000||!Array.isArray(data.history)||!data.history.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))return false;
+    liveSnapshot=data;obs=x.t;
+    if(x.sky&&Date.now()-obs<2400000){
+      info.wet=/雨|雪/.test(x.sky)?'1':'0';
+      info.overcast=/雲|陰|雨|霧/.test(x.sky)?'1':'0';
+    }
+    const val=x.temp.toFixed(1);
+    if(degree.textContent!==val+'°'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)degree.animate?.([{opacity:.78},{opacity:1}],400);
+    const sign=document.createElement('sup');sign.textContent='°';degree.replaceChildren(val,sign);
+    one('#humidity').textContent=x.rh==null?'':('濕度 '+x.rh+'%');
+    try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}
+    return true;
+  }
+  async function update(force=false){
+    if(inflight)return inflight;
+    if(!force&&Date.now()-checked<60000)return;
+    checked=Date.now();sync.disabled=true;note.textContent='查詢中…';
+    inflight=(async()=>{
+      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7500);
+      try{
+        const r=await fetch(liveURL,{signal:ctrl.signal,cache:'no-store'});
+        if(!r.ok)throw Error();
+        const ok=accept(await r.json());disconnected=false;
+        note.textContent=ok?(force?'已查詢':''):'保留較新觀測';
+      }catch{disconnected=true;note.textContent='暫時無法更新'}
+      finally{clearTimeout(timer);sync.disabled=false;inflight=null;daylight()}
+    })();
+    return inflight;
+  }
+
   function freshness(now){
     const diff=Math.floor((now-obs)/60000),age=one('#age');
     const valid=Number.isFinite(diff)&&diff>=0&&degree.textContent!=='—';
     const old=valid&&new Date(obs+28800000).toISOString().slice(0,10)!==new Date(now+28800000).toISOString().slice(0,10);
     const tw=new Date(obs+28800000);
-    const prefix=old?'先前觀測':diff>=180?(tw.getUTCHours()<12?'上午觀測':'下午觀測'):diff>=60?'最近觀測':'花壇實測';
+    const x=liveSnapshot?.current;
+    const prefix=x?.station==='72G600'?'大村・臺中農改站':(x?.name||info.station||'日報')+'站';
+    stamp.style.setProperty('--signal',disconnected||!x?'#ccc':diff>=20?'#f5c675':x.station==='72G600'?'#b7e0ba':'#aed9ef');
     stamp.textContent=valid?prefix+' · '+(old?(tw.getUTCMonth()+1)+'/'+tw.getUTCDate()+' ':'')+tw.toISOString().slice(11,16):'花壇觀測 · 時間待確認';
     age.textContent=!valid?'':diff<60?(diff?diff+' 分鐘前':'剛剛更新'):diff<1440?'約 '+Math.floor(diff/60)+' 小時前':Math.floor(diff/1440)+' 天前';
-    age.classList.toggle('late',diff>=180);
+    age.classList.toggle('late',diff>=20);
+    age.textContent=(disconnected?'離線或連線異常 · ':!x?'日報觀測 · ':diff>=20?'觀測延遲 · ':x.sky?x.sky+' · ':'')+age.textContent;
+    drawLive(now);
   }
   function lightAt(m){
     const keys=[[0,'#101b32','#92a0cb'],[rise-48,'#273550','#b5b0da'],[rise,'#815d64','#ffc599'],[rise+90,'#567876','#ffe4b8'],[720,'#56777c','#fff1cd'],[sunset-100,'#686f72','#f8ba7a'],[sunset-12,'#865952','#ffa16e'],[sunset+32,'#39456e','#c09bd1'],[sunset+90,'#1e304c','#9daee1'],[1320,'#132237','#8394bf'],[1440,'#101b32','#92a0cb']];
@@ -1190,7 +1295,7 @@ nav a{white-space:nowrap;letter-spacing:.025em}
     if(info.danger==='0'&&!stale){
   
       const quiet=slot===7||slot===0;
-      const phrase=verse(now,slot);
+      const phrase=liveVerse(m)||verse(now,slot);
       const [a,...rest]=phrase.split('，');
       if(rest.length)words.replaceChildren(a+'，',document.createElement('br'),rest.join('，'));
       const message=quiet?'把明天要帶的東西放在門邊，安心休息。':slot===6&&now.getUTCDay()===5?'這一週辛苦了，今晚留點時間給自己。':initial;
@@ -1208,6 +1313,7 @@ nav a{white-space:nowrap;letter-spacing:.025em}
   if(info.danger==='1') words.textContent='出門前，先留意最新警特報。';
   function daylight(){
     const now=new Date(Date.now()+28800000), m=now.getUTCHours()*60+now.getUTCMinutes();
+    if(liveSnapshot&&Date.now()-obs>=2400000){info.wet=initialWet;info.overcast=initialOvercast}
     const stale=now.toISOString().slice(0,10)!==info.day;
     document.querySelector('#old').hidden=!stale;
     const slot=[rise-50,rise+48,660,840,sunset-45,sunset+60,1320].filter(x=>m>=x).length;
@@ -1230,7 +1336,15 @@ nav a{white-space:nowrap;letter-spacing:.025em}
     daylight();
   }
   if(mobile.addEventListener)mobile.addEventListener('change',compose);else mobile.addListener(compose);
+  try{accept(JSON.parse(localStorage.getItem(cacheKey)))}catch{}
   compose();
+  sync.onclick=()=>update(true);
+  addEventListener('online',()=>update(true));
+  addEventListener('offline',()=>{disconnected=true;daylight()});
+  addEventListener('pageshow',()=>update());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+  setInterval(()=>{if(!document.hidden)update()},300000);
+  update();
 
   const rows=[...document.querySelectorAll('.wrow')],targets=[...document.querySelectorAll('#week .target')];
   const displayDay=idx=>{
@@ -1398,12 +1512,15 @@ nav a{white-space:nowrap;letter-spacing:.025em}
     status.textContent='正在繪製花壇的天空…';
     post.querySelectorAll('[data-height]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.height===mode)));
     try{
+      await update(true);
+      if(request!==version||!post.open)return;
+      const cardTemp=degree.textContent,cardStamp=stamp.textContent;
       const canvas=document.createElement('canvas'), w=lock?1290:1080, h=height;
       canvas.width=w;canvas.height=h;
       const ctx=canvas.getContext('2d'), dark=info.dark==='yes',blue=info.blue==='yes';
       const base=getComputedStyle(b),field=base.getPropertyValue('--field').trim(),skyColor=base.getPropertyValue('--sky').trim();
       const sun=base.getPropertyValue('--light').trim(),social=mode===1920;
-      const condition=one('.outlook strong').textContent,phrase=words.innerText.replace(/\n/g,'');
+      const condition=Date.now()-obs>=1200000?'先前觀測':liveSnapshot?.current.sky||'觀測',phrase=words.innerText.replace(/\n/g,'');
       const memo={condition,line:phrase,term,tone:skyColor,kind:/雨|雪/.test(condition)?'雨':/^晴/.test(condition)?'晴':'其他'};
       const y=Math.round(h*(pure?.79:lock?.684:social?.705:.682));
       const artH=Math.round(w*(pure?1.12:lock?.84:social?.64:.5));
@@ -1438,6 +1555,7 @@ nav a{white-space:nowrap;letter-spacing:.025em}
       art.querySelector('#sun').style.display=dark?'none':'block';
       art.querySelector('.clouds').style.opacity=info.overcast==='1'?.46:.14;
       art.querySelector('#orb').style.opacity=info.wet==='1'?.46:.88;
+      if(info.wet!=='1')art.querySelector('.drizzle')?.remove();
       art.querySelector('#seeds').style.opacity='.29';
       const xml=new XMLSerializer().serializeToString(art).replaceAll('var(--field)',field).replaceAll('var(--leaf)','#eee3c9').replaceAll('var(--lamp,#31494d)',dark?'#ffce8b':'#31494d');
       const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
@@ -1485,14 +1603,14 @@ nav a{white-space:nowrap;letter-spacing:.025em}
           label('H U A T A N   W E A T H E R',29,social?388:184,gold,'Georgia,serif');
           label(info.day.replaceAll('-','  .  ')+'    ·    '+term,39,social?454:242);
           ctx.shadowColor='#07151c';ctx.shadowBlur=12;
-          label(degree.textContent,132,social?602:375,'#fff7e5','"Segoe UI","Helvetica Neue",sans-serif');
-          label(condition+'   ·   '+stamp.textContent,36,social?667:443,'#fff8ee');
+          label(cardTemp,132,social?602:375,'#fff7e5','"Segoe UI","Helvetica Neue",sans-serif');
+          label(condition+'   ·   '+cardStamp,36,social?667:443,'#fff8ee');
           ctx.shadowBlur=0;
         }
-        const greeting=warn?'風大的日子，願你一路平安。':info.wet==='1'?'今天的花壇有雨，記得帶傘。':'捎一片花壇的天空，給今天的你。';
+        const greeting=liveVerse((new Date(Date.now()+28800000).getUTCHours()*60))||(warn?'風大的日子，願你一路平安。':info.wet==='1'?'今天的花壇有雨，記得帶傘。':'捎一片花壇的天空，給今天的你。');
         const lines=social?(warn&&info.sky!=='wind'?'惦記遠方的你，願你平安。':greeting).split('，').map((s,i)=>s+(i?'':'，')):line;
         lines.slice(0,2).forEach((s,i)=>label(s,lock?68:social?61:58,(lock?2056:social?1440:1034)+i*(lock?106:82)));
-        if(lock)label('H U A T A N   ·   '+term,38,2300,gold);
+        if(lock){label('H U A T A N   ·   '+term,38,2300,gold);label(cardTemp+'   ·   '+cardStamp,36,2370,gold)}
         else if(social)label('花 壇   ·   彰 化      /      No. '+serial,32,1640,gold);
         else{
           ctx.save();ctx.translate(540,1192);ctx.strokeStyle='#ddc293ab';ctx.lineWidth=2;
