@@ -40,10 +40,10 @@ def rain_pill(rains: list[float | int] | None) -> str:
     if not rains:
         return '<span class="rp na"><b>未提供</b></span>'
     m = med(rains)
-    rt = rtext(rains) or "未提供"
+    spread = f'<small>各家 {r(min(rains))}–{r(max(rains))}%</small>' if r(max(rains))!=r(min(rains)) else ""
     hi_cls = " hi" if m >= 50 else ""
     w = max(0, min(100, m))
-    return f'<span class="rp{hi_cls}"><i style="width:{w}%"></i><b>降雨 {esc(rt)}</b></span>'
+    return f'<span class="rp{hi_cls}"><i style="width:{w}%"></i><b>降雨 {m}%</b>{spread}</span>'
 
 
 CLOUD = "M17 50h30a11 11 0 0 0 1-22 14 14 0 0 0-27-4 11 11 0 0 0-4 26z"
@@ -121,15 +121,12 @@ def render_period(p: dict[str, Any]) -> str:
             f'<div class="slot"><div class="sl">{lbl}<span>{tm}</span></div>'
             f'<div class="big na">未提供</div>{rain_pill([])}</div>'
         )
-    sub_parts = [f"範圍 {r(min(temps))}–{r(max(temps))}°"]
-    if p.get("apparent_med") is not None:
-        sub_parts.append(f"體感 {r(p['apparent_med'])}°")
-    if p.get("gust_max_kmh") is not None and p["gust_max_kmh"] >= 30:
-        sub_parts.append(f"陣風 {r(p['gust_max_kmh'])}k")
+    feel = f'<div class="feel">體感 {r(p["apparent_med"])}°</div>' if p.get("apparent_med") is not None else ""
+    gust = f'<span>陣風 {r(p["gust_max_kmh"])} km/h</span>' if (p.get("gust_max_kmh") or 0)>=30 else ""
     return (
         f'<div class="slot"><div class="sl">{lbl}<span>{tm}</span></div>'
-        f'<div class="big">{med(temps)}°</div>{rain_pill(rains)}'
-        f'<div class="sub2">{"".join(f"<span>{part}</span>" for part in sub_parts)}</div></div>'
+        f'<div class="big">{med(temps)}°</div>{feel}{rain_pill(rains)}'
+        f'<div class="sub2">{gust}<span>範圍 {r(min(temps))}–{r(max(temps))}°</span></div></div>'
     )
 
 
@@ -292,14 +289,14 @@ def render_care(data: dict[str, Any], kind: str) -> str:
     return f'<div class="care">今天適合{"，".join(parts)}。</div>'
 
 
-def render_week_curve(week: list[dict[str, Any]]) -> str:
+def render_week_curve(week: list[dict[str, Any]], mobile=False) -> str:
     pts = []
     for w in week:
         if w.get("lows") and w.get("highs"):
             pts.append((w.get("wk", ""), w.get("date", ""), med(w["lows"]), med(w["highs"])))
     if len(pts) < 2:
         return ""
-    width, height, pad_x, pad_top, pad_bot = 680, 190, 42, 34, 44
+    width, height, pad_x, pad_top, pad_bot = (326, 176, 21, 25, 50) if mobile else (800, 210, 46, 32, 55)
     vals = [p[2] for p in pts] + [p[3] for p in pts]
     v_lo, v_hi = min(vals) - 2, max(vals) + 2
     span = max(1.0, float(v_hi - v_lo))
@@ -321,16 +318,14 @@ def render_week_curve(week: list[dict[str, Any]]) -> str:
         labels.append(f'<text x="{hx:.0f}" y="{hy - 12:.0f}" class="curve-lab hi">{hi}°</text>')
         labels.append(f'<text x="{lx:.0f}" y="{ly + 20:.0f}" class="curve-lab lo">{lo}°</text>')
         labels.append(f'<text x="{hx:.0f}" y="{height - 8}" class="curve-wk">週{esc(wk)}</text>')
-    coldest = min(pts, key=lambda p: p[2])
-    warmest = max(pts, key=lambda p: p[3])
-    note = f"週{esc(coldest[0])}最冷 {coldest[2]}°，記得加衣；週{esc(warmest[0])}最暖 {warmest[3]}°。"
+    variant = "compact" if mobile else "wide"
     return (
-        '<div class="week-curve">'
-        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="一週溫度走勢">'
+        f'<svg class="{variant}" viewBox="0 0 {width} {height}" role="img" aria-label="一週溫度走勢">'
+        f'<line x1="{pad_x}" y1="0" x2="{pad_x}" y2="{height-28}" stroke="#d8c79755" stroke-dasharray="3 5"/>'
+        f'<polygon points="{poly(3)} {" ".join(reversed(poly(2).split()))}" fill="#afc6b50c"/>'
         f'<polyline points="{poly(2)}" class="curve-line lo"/>'
         f'<polyline points="{poly(3)}" class="curve-line hi"/>'
         f'{"".join(dots)}{"".join(labels)}</svg>'
-        f'<div class="curve-note">{note}</div></div>'
     )
 
 
@@ -387,7 +382,7 @@ def render_gate_banner(qg: dict[str, Any]) -> str:
         return ""
     msgs: list[str] = []
     if not qg.get("passed", True):
-        msgs.append("資料品質警示：" + "；".join(qg.get("reasons") or []))
+        msgs.append("資料品質警示：" + "；".join(qg.get("reasons") or ["部分資料未通過檢查"]))
     if qg.get("outlier_warnings"):
         msgs.append("離群值提醒：" + "；".join(qg["outlier_warnings"]))
     return f'<div class="gate-banner">{" ｜ ".join(esc(m) for m in msgs)}</div>'
@@ -533,7 +528,7 @@ def journal(data, kind):
         return round(noon-half), round(noon+half), 2*half
     rise, setting, length = sunlight(day)
     delta = round((length-sunlight(day-timedelta(days=1))[2])*60)
-    change = f'比昨天{"多" if delta>0 else "少"} {abs(delta)} 秒' if delta else "與昨天相近"
+    change = f'比昨天{"長" if delta>0 else "短"}約 {round(abs(delta)/60)} 分鐘' if abs(delta)>=60 else "與昨天相差不到一分鐘"
     def clock(m):
         return f"{m//60:02}:{m%60:02}"
     d = data.get("today") or {}
@@ -597,6 +592,95 @@ def journal(data, kind):
     }
 
 
+def edition(data, path, kind):
+    from datetime import date, timedelta
+    from pathlib import Path
+    day = date.fromisoformat(data["report_date"][:10])
+    today = data["today"]
+    gate = data.get("quality_gate") or {}
+    delta = ""
+    try:
+        rows = Path(path).with_name("history.jsonl").read_text(encoding="utf8").splitlines()
+    except OSError:
+        rows = []
+    for line in reversed(rows):
+        try:
+            row = json.loads(line)
+            if row["date"] != str(day-timedelta(days=1)):
+                continue
+            diff = med(today["highs"]) - r(row["pred_today"]["high_med"])
+            change = f'{"低" if diff<0 else "高"} {abs(diff)}°' if diff else "相同"
+            delta = f'<div class="compare">今日預報高溫與昨日預報相同</div>' if not diff else f'<div class="compare">今日預報高溫比昨日預報{change}</div>'
+            break
+        except (KeyError, ValueError, TypeError, IndexError):
+            continue
+    week = data.get("week") or []
+    highlights = []
+    for key, func, label, unit in (("lows",min,"最低溫","°"),("highs",max,"最高溫","°"),("rains",max,"降雨機率最高","%")):
+        values = [(med(w[key]),"週"+esc(w["wk"])) for w in week if w.get(key)]
+        if values:
+            extreme = func(v for v,_ in values)
+            days = [d for v,d in values if v==extreme]
+            names = "、".join(days) if len(days)<4 else f"{days[0]}等 {len(days)} 天"
+            highlights.append(f'<div><span>{label}</span><strong>{extreme}{unit}</strong>{names}</div>')
+    terms = render_ritual(data).split(" · ")[-1]
+    term = terms[:2]
+    holiday = {(1,1):"元旦 · 新歲第一頁",(12,31):"歲末 · 今年最後一頁"}.get((day.month,day.day),"")
+    if terms==term:
+        holiday = f"今日{term}"
+    count = gate.get("fresh_source_count",len(gate.get("fresh_sources") or []))
+    good = gate.get("passed") and not gate.get("outlier_warnings") and not gate.get("reasons") and not gate.get("freeze_overwrite")
+    cond = today.get("cond") or ""
+    wet = "雨" in cond or bool(today.get("rains") and med(today["rains"])>=50)
+    return {
+        "{{SHORT_DATE}}":f'{day.month} 月 {day.day} 日　星期{"一二三四五六日"[day.weekday()]}',
+        "{{COMPARE}}":delta, "{{HIGHLIGHTS}}":"".join(highlights),
+        "{{TERM}}":esc(term), "{{TERM_DETAIL}}":esc(terms if terms!=term else "節氣交替"),
+        "{{HOLIDAY}}":holiday, "{{WET}}":str(int(wet)),
+        "{{OVERCAST}}":str(int("陰" in cond or "雲" in cond or wet)),
+        "{{CHECK}}":f"{count} 個預報來源通過檢查" if good else "請查看資料品質與來源說明",
+        "{{EXPAND}}":"" if good else "open",
+    }
+
+
+def daily_words(data, kind):
+    from datetime import date
+    day = date.fromisoformat(data["report_date"][:10])
+    lines = {
+        "wind":"風在趕路，腳步留給自己。|風拂樹梢，聽見了嗎？|風掠過田埂，山還在原地。|風有些急，出門多留幾分鐘。|風從窗邊過，屋裡自有節奏。",
+        "cold":"天涼了，讓掌心先暖起來。|冷空氣來了，記得添衣。|天氣偏冷，適合熱湯。|早晚有涼意，別忘了外套。|風裡有些冷，杯裡有些暖。",
+        "rain":"今天有雨意，傘就放在門邊。|天色柔了，給行程留點空白。|雲影低垂，聽一聽屋簷。|出門帶把傘，腳步更從容。|雲裡藏著雨，別忘了帶傘。",
+        "hot":"熱意漸濃，記得補水。|日頭有勁，樹蔭格外可愛。|天氣熱了，把水壺裝滿。|暑氣裡，留一口清涼。|避開暑氣，給身體歇一歇。",
+        "aqi":"空品欠佳，行程留點彈性。|空氣有些沉，今天少些奔波。|空品要留心，運動放輕些。|留意空品，先看看監測值。|空品偏差，減少戶外久留。",
+        "sun":"日光入窗，今天多了一點亮。|光落在田間，風景有了顏色。|天光明朗，抬頭看看山。|晴光裡，連影子都有輪廓。|有陽光的日子，窗邊正好。",
+        "swing":"早晚溫差大，外套帶著走。|朝夕有涼意，穿搭留點彈性。|白天和夜裡，像兩個季節。|溫度起落間，多備一件衣。|溫差明顯，出門多想一步。",
+        "calm":"花壇的天空，今天慢慢讀。|日子平常，也值得記住。|看看遠山，讓眼睛歇一歇。|平靜的一天，從容一點。|今天，聽聽小鎮的聲音。"
+    }
+    n = day.toordinal()
+    lead = lines[kind].split("|")[n%5]
+    if n%3:
+        suffix = {
+            "wind":["風急，腳步放穩些。","腳步可以慢一些。"],
+            "sun":["光影落在窗前。","天色敞亮，心也舒展。"],
+            "hot":["給自己一點清涼。","記得躲一躲暑氣。"],
+            "cold":["有點冷，衣服穿暖。","冷天裡，熱茶剛好。"],
+            "rain":["有雨意，傘別忘了。","給雨留一點時間。"],
+            "calm":["日子有自己的節奏。","小鎮也有安靜時分。"],
+            "swing":["溫差大，記得添衣。","日夜之間，記得保暖。"],
+            "aqi":["空品偏差，多留心。","戶外行程量力而為。"],
+        }[kind][n%3-1]
+        lead = lead.split("，")[0]+"，"+suffix
+
+    # Three independent cycles give 30 days of distinct pairings.
+    time = ["留一首歌的時間","空出十分鐘","趁著茶還溫熱","等手邊的事告一段落","找個舒服的角落","在下一次忙碌之前"][n%6]
+    action = ["翻幾頁上回沒讀完的書。","寫下今天想記住的小事。","挑張照片，捎給想念的人。","抬頭看看窗外的天色。","聽一首久違的老歌。"][n%5]
+    if day.weekday()>=5:
+        time = ["週末的空檔","難得的休息日","這個週末","趁著週末","週末留一點時間","給週末一點留白"][n%6]
+    if n%6==0 and n%5==4:
+        time = "找個自在的角落"
+    return lead, time+"，"+action
+
+
 def build_report(template_path: str, data_path: str, out_html: str, out_md: str, respect_gate: bool = False) -> int:
     with open(template_path, "r", encoding="utf-8") as f:
         tpl = f.read()
@@ -630,7 +714,7 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
         "{{TODAY_HTML}}": render_daycard(today, dew_desc=adv.get("dew_desc"), wind_dir_zh=adv.get("wind_dir_zh")),
         "{{TOMORROW_HEADING}}": esc(tmr.get("heading", "明日")),
         "{{TOMORROW_HTML}}": render_daycard(tmr),
-        "{{WEEK_CURVE_HTML}}": render_week_curve(data.get("week") or []),
+        "{{WEEK_CURVE_HTML}}": '<div class="week-curve">' + "".join(render_week_curve(data.get("week") or [], m) for m in (True, False)) + "</div>",
         "{{WEEK_HTML}}": render_week(data.get("week") or []),
         "{{METHOD_HTML}}": data.get("method_html", ""),
         "{{SRC_NOTE}}": esc(data.get("src_note", "")),
@@ -640,6 +724,12 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
         "{{ARTIFACT_URL}}": esc(data.get("artifact_url", "")),
     }
     replacements.update(journal(data, kind))
+    replacements.update(edition(data, data_path, kind))
+    if replacements["{{DANGER}}"]=="0":
+        lead, tip = daily_words(data,kind)
+        replacements["{{MOOD_HTML}}"] = f'<div class="mood"><div class="mood-line">{esc(lead)}</div></div>'
+        replacements["{{TIP}}"] = esc(tip)
+
     html_out = tpl
     for k, v in replacements.items():
         html_out = html_out.replace(k, v)
