@@ -514,6 +514,89 @@ def render_markdown(data: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def journal(data, kind):
+    from datetime import date, timedelta
+    from math import sin, cos, acos, tan, radians, degrees, pi
+    try:
+        day = date.fromisoformat(str(data.get("report_date"))[:10])
+    except ValueError:
+        return {}
+    # Approximate solar noon and apparent horizon at Huatan, UTC+8.
+    def sunlight(d):
+        g = 2*pi*(d.timetuple().tm_yday-1)/365
+        eq = 229.18*(.000075+.001868*cos(g)-.032077*sin(g)-.014615*cos(2*g)-.040849*sin(2*g))
+        dec = (.006918-.399912*cos(g)+.070257*sin(g)-.006758*cos(2*g)
+               +.000907*sin(2*g)-.002697*cos(3*g)+.00148*sin(3*g))
+        lat = radians(24.03)
+        half = 4*degrees(acos(cos(radians(90.833))/(cos(lat)*cos(dec))-tan(lat)*tan(dec)))
+        noon = 720-4*(120.54-120)-eq
+        return round(noon-half), round(noon+half), 2*half
+    rise, setting, length = sunlight(day)
+    delta = round((length-sunlight(day-timedelta(days=1))[2])*60)
+    change = f'比昨天{"多" if delta>0 else "少"} {abs(delta)} 秒' if delta else "與昨天相近"
+    def clock(m):
+        return f"{m//60:02}:{m%60:02}"
+    d = data.get("today") or {}
+    o = data.get("observations") or {}
+    aq = data.get("air_quality") or {}
+    def mid(key, unit):
+        return f"{med(d[key]):.0f}{unit}" if d.get(key) else "—"
+    temp = f'{o["temp"]:.1f}°' if o.get("temp") is not None else "—"
+    rh = f'濕度 {o["rh"]:.0f}%' if o.get("rh") is not None else "濕度待更新"
+    stamp = str(o.get("obs_time") or "")[11:16]
+    season = day.month%12//3
+    verses = {
+        "立春":"風還涼，田埂已悄悄換上新綠。", "雨水":"雨滴把窗外的綠，洗深了一點。",
+        "驚蟄":"春雷喚醒泥土裡的小住客。", "春分":"晝夜平分，一半留給花，一半留給夢。",
+        "清明":"沿著山腳的小路，想起一起走過的人。", "穀雨":"田裡盛著水，也盛著一片天。",
+        "立夏":"把竹椅搬到簷下，等第一陣晚風。", "小滿":"穀粒慢慢飽滿，日子也留一點空白。",
+        "芒種":"風吹過稻田，一波一波都是夏天。", "夏至":"長長的白日，把影子收在腳邊。",
+        "小暑":"一朵茉莉，替傍晚留住清香。", "大暑":"冰塊碰著杯沿，是盛夏的聲音。",
+        "立秋":"暑氣還在，日光已慢慢往回走。", "處暑":"等一陣風，把午後的熱帶走。",
+        "白露":"草葉上的露水，藏著清晨的光。", "秋分":"白晝與黑夜，在秋天又碰了一次面。",
+        "寒露":"晨起的涼意，值得多一件薄衫。", "霜降":"八卦山的輪廓，在暮色裡一層層展開。",
+        "立冬":"把熱湯端上桌，冬天就有了香氣。", "小雪":"花壇的冬意，從袖口的一陣風開始。",
+        "大雪":"山色沉靜，窗裡的燈慢慢亮起。", "冬至":"白日漸長，光一點一點回來了。",
+        "小寒":"用雙手捧住杯子，留一點暖。", "大寒":"走到冬天深處，春天也近了。",
+    }
+    ritual = render_ritual(data)
+    verse = next((v for k,v in verses.items() if k in ritual), "今天，也看看花壇的天空。")
+    tips = {
+        "wind":("挑一張喜歡的唱片，讓屋裡有自己的節奏。","把椅子挪到窗邊，看看樹梢怎麼寫風。"),
+        "rain":("把傘放在門邊，回來時換上乾爽的襪子。","留一頁書，配著屋簷下的雨聲讀。"),
+        "cold":("把常用的杯子溫一溫，再泡一壺茶。","讓一碗熱湯，替今天收尾。"),
+        "hot":("切一盤冰涼的水果，留給午後。","出門前，先把水壺裝滿。"),
+        "aqi":("今天就在屋裡，聽完一張專輯。","把想看的電影找出來，留給今晚。"),
+        "sun":("把床單洗一洗，收一點陽光回家。","替窗台的綠葉拂一拂灰。"),
+        "swing":("把薄外套掛在門邊，留給晚歸的自己。","替傍晚留一件披肩。"),
+        "calm":("挑一張近照，捎給想念的人。","整理一小角桌面，留給喜歡的花。")}
+    severe = any(any(w in a.get("title","") for w in ("颱風","豪雨","高溫","大雨","雷雨","低溫")) for a in data.get("alerts") or [])
+    choice = "aqi" if (aq.get("aqi") or 0)>=101 else kind
+    tip = tips[choice][day.toordinal()%2]
+    if not data.get("alerts") and choice=="calm" and day.weekday()>=5:
+        tip = "週末，留一頓不用看時鐘的早餐。"
+    if day.weekday()==4 and choice=="calm":
+        tip = "這一週辛苦了，今晚留給自己喜歡的事。"
+    if severe:
+        tip = "請先查看氣象署最新警特報，再決定行程。"
+    closing = dict(wind="風再大，也願你一路平安。",rain="願回家的路上，有一把好傘。",cold="夜裡，記得替自己添一床被。",hot="願晚風帶來一點清涼。").get(choice,"願今天有一刻，剛好屬於你。")
+    if severe:
+        closing = "願你和家人都平安。"
+    return {
+        "{{DAY}}":day.isoformat(), "{{SEASON}}":"冬春夏秋"[season],
+        "{{RISE}}":str(rise), "{{SET}}":str(setting),
+        "{{SUN}}":f"日出 {clock(rise)}　 日落 {clock(setting)}",
+        "{{LENGTH}}":f"白晝約 {round(length)//60} 小時 {round(length)%60} 分鐘，{change}",
+        "{{VERSE}}":verse, "{{TIP}}":tip, "{{CLOSE}}":closing,
+        "{{TEMP}}":temp, "{{STAMP}}":esc(stamp), "{{RH}}":rh,
+        "{{AQ}}":esc(str(aq.get("aqi") if aq.get("aqi") is not None else "—")),
+        "{{COND}}":esc(d.get("cond") or "預報待更新"),
+        "{{RANGE}}":mid("lows","°")+" – "+mid("highs","°"),
+        "{{RAIN}}":mid("rains","%"), "{{DANGER}}":str(int(severe)),
+        "{{SKY}}":"storm" if severe else "cloud" if kind=="calm" and "雲" in (d.get("cond") or "") else kind,
+    }
+
+
 def build_report(template_path: str, data_path: str, out_html: str, out_md: str, respect_gate: bool = False) -> int:
     with open(template_path, "r", encoding="utf-8") as f:
         tpl = f.read()
@@ -556,6 +639,7 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
         "{{DATA_CUTOFF}}": esc(data.get("data_cutoff", "")),
         "{{ARTIFACT_URL}}": esc(data.get("artifact_url", "")),
     }
+    replacements.update(journal(data, kind))
     html_out = tpl
     for k, v in replacements.items():
         html_out = html_out.replace(k, v)

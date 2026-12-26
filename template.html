@@ -485,20 +485,91 @@ header{padding-bottom:20px}
   .sub2{font-size:.74em}
 }
 </style>
+<style>
+html{background:#101719!important;scroll-padding-top:18px}
+body[class]{background:transparent!important;max-width:890px;--sky:#617775;--light:#efbe86;--leaf:#d6be92;font-variant-numeric:tabular-nums}
+body[data-season="春"]{--leaf:#bddbb5}body[data-season="夏"]{--leaf:#e2d69b}body[data-season="秋"]{--leaf:#e9ad85}body[data-season="冬"]{--leaf:#b7d3de}
+body[data-sky="wind"]{--sky:#516e78}body[data-sky="rain"]{--sky:#385671}body[data-sky="storm"]{--sky:#394456}body[data-sky="sun"]{--sky:#92734c}body[data-sky="cold"]{--sky:#476781}body[data-sky="hot"]{--sky:#975943}body[data-sky="cloud"]{--sky:#68757b}body[data-sky="aqi"]{--sky:#786855}body[data-sky="swing"]{--sky:#486f67}
+body[data-tod="night"]{--light:#8098db}body[data-tod="dusk"]{--light:#ff966f}body[data-tod="dawn"]{--light:#f6c4b4}body[data-phase="3"]{--light:#f8ebc4}body[data-phase="4"]{--light:#ffad67}
+.atmo{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--sky) 24%,transparent),transparent 72%)}
+.atmo-glow{background:radial-gradient(circle,var(--light),transparent 68%);opacity:.1;animation:drift 60s infinite alternate ease-in-out}
+.mast,.issue,.vista,.outlook,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:24px 0 0;border:none}
+.mast h1{font-size:1.43em;margin:3px 0;letter-spacing:.09em}
+.mast .toolbar{margin:0;gap:10px;flex-wrap:wrap}
+.mast button{min-height:38px}
+.issue,.reading,.outlook,nav,.extra,#light,footer{font-size:max(.8em,14px);color:#c8d4d3}
+.issue{margin:10px 0 16px;row-gap:1px}
+#old{color:#ffdb9a}
+.vista{isolation:isolate;overflow:hidden;position:relative;min-height:288px;border-radius:20px;margin-top:15px;padding:32px 5%;background:radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--light) 65%,transparent),transparent 54%),linear-gradient(150deg,#15252e,var(--sky),#17252d);box-shadow:inset 0 0 0 1px #ffffff12}
+.land,.vista:before,.vista:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.vista:before{content:"";background:radial-gradient(ellipse at center,#fff8dc38,transparent 50%);animation:drift 70s infinite alternate}
+.vista:after{content:"";z-index:-1;background:linear-gradient(90deg,#0b181ece,transparent 48%,#0b181eb5)}
+@keyframes drift{from{transform:translate(-20%,5%)}to{transform:translate(22%,-9%)}}
+@keyframes breathe{to{opacity:.55}}
+.land circle:first-of-type{animation:breathe 16s alternate infinite}
+[data-tod="night"] .land{filter:saturate(.4) hue-rotate(165deg)}
+.words,.reading{color:#fff7e5;text-shadow:0 2px 10px #0c1a20;animation:mood-rise .65s both}
+.words{max-width:52%}
+#hello{letter-spacing:.15em;font-size:.87em}
+.vista .mood{margin:10px 0 0;padding:0}
+.vista .mood-line{font-size:1.44em;font-weight:500;letter-spacing:.04em;text-wrap:balance;color:inherit}
+.mood-sub,[data-danger="1"] .care{display:none}
+.reading{text-align:right}
+.degrees{font:300 clamp(66px,7vw,86px)/1.22 "Segoe UI",sans-serif;letter-spacing:-.055em}
+.outlook{padding:16px 3%;font-size:.95em;color:#eee8d9}
+.outlook strong{color:var(--leaf)}
+nav,aside,.extra{position:relative;z-index:1}
+nav{justify-content:space-around;border-block:1px solid #d8c79833}
+nav a{color:#e8d4ac;text-decoration:none;letter-spacing:.14em;padding:10px}
+nav a:hover{color:white;background:#ffffff09}
+.moment{padding:30px 0 14px}
+.moment h2{margin:6px 0}
+.moment .care{background:none;border:0;padding:0;margin:8px 0;font-weight:400}
+.tip,.farewell{font:500 1.11em/1.8 "Noto Serif TC",PMingLiU,serif;color:#ecd8b5;text-wrap:balance}
+.extra{margin:0 0 26px}
+.extra summary{padding:10px 0}
+.extra .cap,body .slot{background:#ffffff04;border:none;box-shadow:none}
+body section{padding:24px;border:0;background:#ffffff05;box-shadow:none;margin-top:32px}
+body section.plain,body #verify{background:none;padding:10px 0}
+#light,.farewell{text-align:center;padding:40px 0}
+#light svg{color:var(--leaf);margin-bottom:10px}
+#light small{color:#a6b6ba}
+.arc{width:min(320px,85%);margin:19px auto;height:2px;background:linear-gradient(90deg,#746453,#efcd89,#746453);position:relative}
+.arc i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#ffdf95;box-shadow:0 0 18px #ffcf78}
+footer{overflow-wrap:anywhere}
+@media(max-width:680px){
+body[class]{padding-inline:clamp(15px,5vw,22px)}
+.mast{display:block}.mast .toolbar{margin-top:12px;gap:6px}.mast button{padding-inline:9px}
+.vista{padding:19px 10px 24px;flex-direction:column;min-height:300px;text-align:center;gap:10px}
+.vista:after{background:linear-gradient(#0a172184,#091a2244 48%,#0a171f99)}
+.land{height:72%;top:auto;transform:translateX(31%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.words{max-width:100%}.vista .mood-line{font-size:1.17em}.vista .mood{margin:3px 0}
+.reading{text-align:center}.degrees{font-size:64px}
+.outlook{justify-content:center;gap:4px 16px;font-size:.86em;padding:12px 0}
+nav a{padding:11px 3px}
+body section{padding:18px 12px}
+.moment{padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:480px){
+  #week .wrow{grid-template-columns:52px 32px minmax(0,1fr);gap:6px}
+  .wrow>div:last-child{grid-column:3;width:100%;max-width:152px}
+  .slot .rp{font-size:12px}
+  .slots .slot{padding:12px 3px}
+  .slots{gap:4px}
+}
+@media(max-width:365px){
+  .slots{grid-template-columns:1fr}
+  .slots .slot{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .slot .rp{font-size:14px}
+}
+</style>
 </head>
-<body class="{{MOOD_CLASS}}">
+<body data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
 <header>
-  <div class="htop">
-    <div>
-      <div class="kicker">HUATAN WEATHER</div>
-      <h1>花壇鄉天氣日報</h1>
-      <div class="sub">{{TITLE_DATE}}｜更新 {{UPDATED}}（台北時間）</div>
-      <div class="ritual">{{RITUAL_LINE}}</div>
-      <div class="sub">{{OBS_LINE}}<span id="tod-label"></span></div>
-    </div>
-  </div>
-  {{MOOD_HTML}}
+  <div class="mast"><div><div class="kicker">HUATAN WEATHER</div><h1>花壇鄉天氣日報</h1></div>
   <div class="toolbar">
     <div class="fs" aria-label="字級大小">
       <button type="button" data-fs="15px">小</button>
@@ -515,18 +586,36 @@ header{padding-bottom:20px}
     <span id="pwa-tip-text"></span>
     <button type="button" id="pwa-tip-close" aria-label="關閉提示">×</button>
   </div>
-</header>
 
-{{ALERT_BANNER}}
+  </div>
+  <div class="issue"><span>{{TITLE_DATE}}</span><span>台北時間 {{UPDATED}} 更新</span></div>
+  <div id="old" hidden>這是先前的日報，請確認日期與最新警特報。</div>
 {{GATE_BANNER}}
-{{CAPSULES}}
-{{CARE_HTML}}
-
-<section>
-  <h2>一週天氣概況</h2>
-  {{OVERVIEW_HTML}}
-</section>
-
+  {{ALERT_BANNER}}
+  <div class="vista">
+    <svg class="land" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#fcdfac" stop-opacity=".82"/><stop offset="1" stop-color="#efb478" stop-opacity=".16"/></linearGradient>
+        <filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+        <path id="ridge" d="M-10 238 Q40 227 79 237 T196 226 L241 217 259 221 289 209 307 212 342 195 355 198 385 188 404 191 423 182 447 185 477 168 489 171 511 159 524 163 545 155 575 168 607 174 619 182 660 189 687 202 719 206 763 219 840 208 929 233 V320 H-10Z"/>
+      </defs>
+      <circle cx="453" cy="145" r="49" fill="url(#haze)"/>
+      <circle cx="453" cy="145" r="65" stroke="#fce6bf" stroke-opacity=".24" fill="none" stroke-dasharray="1 5"/>
+      <use href="#ridge" fill="#668282" opacity=".52" stroke="#fbd59d" stroke-width="1"/>
+      <use href="#ridge" transform="translate(900 31) scale(-1 1)" fill="#345358" opacity=".86"/>
+      <use href="#ridge" transform="translate(50 61)" fill="#20393f"/>
+      <path d="M0 241Q130 214 340 269T900 224V300H0" fill="#14292c"/>
+      <g fill="none" stroke="#e4c189" opacity=".48" stroke-width=".8"><path d="M366 267l107 -3m-54 8h105m-196 6h135m-63 8h88m-59 7h39M343 130q6 -2 9 3q1 -6 8 -7m13 -11q5 0 7 3q2 -5 6 -5"/></g>
+      <path filter="url(#grain)" opacity=".115" d="M0 0H900V300H0Z"/>
+    </svg>
+    <div class="words"><div id="hello">花壇・日常</div>{{MOOD_HTML}}</div>
+    <div class="reading"><div>花壇實測 · {{STAMP}}</div><div class="degrees">{{TEMP}}</div><div>{{RH}}　AQI {{AQ}}</div></div>
+  </div>
+  <div class="outlook"><strong>{{COND}}</strong><span>今日 {{RANGE}}</span><span>降雨 {{RAIN}}</span></div>
+</header>
+<nav><a href="#today">今日</a><a href="#tomorrow">明日</a><a href="#week">一週</a><a href="#light">節氣</a></nav>
+<aside class="moment"><div class="kicker">A LITTLE MOMENT</div><h2>今天的生活提案</h2>{{CARE_HTML}}<div class="tip">{{TIP}}</div></aside>
+<details class="extra"><summary>穿搭、外出與空品詳情</summary>{{OBS_LINE}}<p>首頁降雨為各來源中位數，預報區列出各來源範圍。</p>{{CAPSULES}}</details>
 <section id="today">
   <h2>{{TODAY_HEADING}}</h2>
   {{TODAY_HTML}}
@@ -537,12 +626,24 @@ header{padding-bottom:20px}
   {{TOMORROW_HTML}}
 </section>
 
+<section class="plain">
+  <h2>一週天氣概況</h2>
+  {{OVERVIEW_HTML}}
+</section>
+
 <section id="week">
   <h2>一週綜合預報</h2>
   {{WEEK_CURVE_HTML}}
   {{WEEK_HTML}}
 </section>
 
+<aside id="light">
+<svg viewBox="-45 -45 90 90" width="68" aria-hidden="true" stroke="currentColor" fill="none"><path id="petal" d="M0 0C-38 -28 10 -61 1 -4Q-4 -22 -8 -22"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/><circle r="5"/></svg>
+<div class="kicker">{{SEASON}} · {{RITUAL_LINE}}</div>
+<p class="tip">{{VERSE}}</p>
+<div>{{SUN}}</div><div class="arc"><i></i></div>
+<div>{{LENGTH}}</div><small>花壇當地日照與節氣日期均為估算</small>
+</aside>
 <section id="verify">
   <h2>統整方式與資料驗證</h2>
   {{METHOD_HTML}}
@@ -555,18 +656,34 @@ header{padding-bottom:20px}
 </section>
 
 <footer>
-  資料截止：{{DATA_CUTOFF}}｜<a href="{{ARTIFACT_URL}}">固定頁面連結</a>
-</footer>
+  資料截止：{{DATA_CUTOFF}}｜<a href="https://show11805.github.io/huatan-weather/">固定頁面連結</a>
+<div class="farewell">{{CLOSE}}<br>明天見，花壇。</div></footer>
 
 
 <script>
 (function(){
-  var hour = new Date().getHours();
-  var tod = hour < 5 ? 'night' : hour < 9 ? 'dawn' : hour < 17 ? 'day' : hour < 20 ? 'dusk' : 'night';
-  document.body.setAttribute('data-tod', tod);
-  var todNames = {dawn:'｜清晨模式', day:'｜白天模式', dusk:'｜黃昏模式', night:'｜夜晚模式'};
-  var todLabel = document.getElementById('tod-label');
-  if(todLabel) todLabel.textContent = todNames[tod] || '';
+  const b=document.body, info=b.dataset, rise=+info.rise, sunset=+info.set;
+  const words=document.querySelector('.mood-line');
+  if(info.danger==='1') words.textContent='出門前，先留意最新警特報。';
+  if(words && words.textContent.includes('，')){
+    const [first,...rest]=words.textContent.split('，');
+    words.replaceChildren(first+'，',document.createElement('br'),rest.join('，'));
+  }
+  function daylight(){
+    const now=new Date(Date.now()+28800000), m=now.getUTCHours()*60+now.getUTCMinutes();
+    const stale=now.toISOString().slice(0,10)!==info.day;
+    document.querySelector('#old').hidden=!stale;
+    const slot=[rise-50,rise+48,660,840,sunset-45,sunset+60,1320].filter(x=>m>=x).length;
+    b.dataset.tod=['night','dawn','day','day','day','dusk','night','night'][slot];
+    b.dataset.phase=slot;
+    document.querySelector('#hello').textContent=stale?'花壇・日常':['夜深了，花壇。','早安，花壇。','早安，花壇。','午安，花壇。','午後好，花壇。','向晚了，花壇。','晚安，花壇。','夜深了，花壇。'][slot];
+    const dot=document.querySelector('.arc i');
+    dot.hidden=stale||m<rise||m>sunset;
+    dot.style.left=(100*Math.min(1,Math.max(0,(m-rise)/(sunset-rise))))+'%';
+  }
+  daylight();
+  setInterval(daylight,60000);
+
   var scrollTimer = null;
   window.addEventListener('scroll', function(){
     document.body.classList.add('scrolling');
