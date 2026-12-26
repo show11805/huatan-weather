@@ -2,8 +2,10 @@ name: Huatan Weather Daily Snapshot
 
 on:
   schedule:
-    # 台北時間 每天（一～日）07:00 更新 (UTC 前一天 23:00)
-    - cron: "0 23 * * *"
+    # 00:17 Asia/Taipei. Allow queue time before morning.
+    - cron: "17 16 * * *"
+    # 02:43 Taipei fallback after queue delays or frozen reports.
+    - cron: "43 18 * * *"
   workflow_dispatch:
     inputs:
       skip_tests:
@@ -15,23 +17,43 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: huatan-snapshot-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   fetch-build-and-commit:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Check published Taipei date
+        id: daily
+        shell: python
+        run: |
+          import datetime as dt, os, pathlib
+          today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
+          report = pathlib.Path("out/report.html").read_text(encoding="utf-8")
+          if os.environ["GITHUB_EVENT_NAME"] == "schedule" and f'data-day="{today}"' in report:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("skip=true", file=out)
+              print(f"Daily report already built for {today}")
 
       - name: Set up Python 3.12
+        if: steps.daily.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Run unit tests
-        if: ${{ github.event.inputs.skip_tests != 'true' }}
+        if: ${{ steps.daily.outputs.skip != 'true' && github.event.inputs.skip_tests != 'true' }}
         run: python3 -m unittest discover -s tests -v
 
       - name: Fetch multi-model weather & air quality
+        if: steps.daily.outputs.skip != 'true'
         env:
           CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
           MOENV_API_KEY: ${{ secrets.MOENV_API_KEY }}
@@ -39,6 +61,7 @@ jobs:
           python3 huatan_weather.py --out data/latest.json --history data/history.jsonl
 
       - name: Build fixed-layout HTML & Markdown with Quality Gate
+        if: steps.daily.outputs.skip != 'true'
         run: |
           set +e
           python3 -I build.py template.html data/latest.json out/report.html out/report.md --respect-gate
@@ -51,6 +74,7 @@ jobs:
           fi
 
       - name: Optional event-driven alert via ntfy.sh
+        if: steps.daily.outputs.skip != 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
@@ -87,6 +111,7 @@ jobs:
           EOF
 
       - name: Commit and push updated data & outputs
+        if: steps.daily.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
