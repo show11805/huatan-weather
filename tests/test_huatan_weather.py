@@ -292,7 +292,7 @@ class TestHuatanWeather(unittest.TestCase):
             self.assertEqual(rc, 0)
             with open(out_h, "r", encoding="utf-8") as f:
                 html_txt = f.read()
-            self.assertIn("花壇鄉天氣日報", html_txt)
+            self.assertIn("<title>天氣有信</title>", html_txt)
             self.assertIn("陸上強風特報", html_txt)
             self.assertIn('data-fs="19px" class="on"', html_txt)
             self.assertIn("wx-partly", html_txt)
