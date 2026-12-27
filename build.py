@@ -432,20 +432,7 @@ def render_obs_line(obs: dict[str, Any] | None, aq: dict[str, Any] | None) -> st
 
 
 def render_verification_and_sources(data: dict[str, Any]) -> tuple[str, str]:
-    ver = data.get("verification") or {}
-    y_obs = ver.get("yesterday_vs_obs")
-    mae_14 = ver.get("mae_14d") or {}
-    v_parts: list[str] = []
-    if y_obs:
-        v_parts.append(
-            f"昨日（{esc(y_obs['date'])}）預報 {y_obs['pred_low']:.0f}～{y_obs['pred_high']:.0f}°C vs "
-            f"{esc(y_obs.get('station', '花壇'))}站實測 {y_obs['obs_low']:.1f}～{y_obs['obs_high']:.1f}°C"
-            f"（誤差 低溫 {y_obs['err_low']:+.1f}° / 高溫 {y_obs['err_high']:+.1f}°）。"
-        )
-    if mae_14.get("ensemble") is not None:
-        v_parts.append(f"近 14 日綜合預報平均誤差 (MAE)：{mae_14['ensemble']:.2f}°C。")
-    ver_html = f'<p class="note">{" ".join(v_parts)}</p>' if v_parts else '<p class="note">尚無昨日實測對照紀錄（設定 CWA_API_KEY 後將每日自動對比花壇站 C0G910 誤差）。</p>'
-
+    ver_html = ""
     s_meta = data.get("sources_meta") or {}
     rows: list[str] = []
     for k, info in s_meta.items():

@@ -1,3 +1,23 @@
+ let bulletin225=get('bulletin225',{}),checked225=0
+ function cold225(now,k){
+   const hour=new Date(now+8*H).getUTCHours()
+   if(hour>=12&&hour<17)return
+   if(now-Math.max(checked225,bulletin225?.checked||0)>30*60000&&navigator.onLine&&!document.hidden){
+     checked225=now
+     setTimeout(async()=>{
+       try{
+         const r=await fetch('/cold225',{signal:AbortSignal.timeout(3500)})
+         if(!r.ok)return
+         bulletin225={...await r.json(),checked:now}
+         set('bulletin225',bulletin225);tips21()
+       }catch{}
+     },1600)
+   }
+   if(!(now>=bulletin225?.saved&&now-bulletin225.saved<14*H))return
+   const date=new Date(now+(hour>=17?32:8)*H).toISOString().slice(0,10)
+   const name=bulletin225.out?.[places[k][0]]?.[date]
+   return ['寒流','強烈大陸冷氣團','大陸冷氣團'].includes(name)?name:null
+ }
  const toggle21=$('tipsEnabled21')
  let snapshot21=null
  const rendered21=new WeakMap()
@@ -59,7 +79,8 @@
      const now=Date.now(),feeds=snapshot21?.feeds,s=away?latest.s:feeds?.forecast,a=away?latest.alerts:feeds?.alerts
      const fresh=(v,m)=>v&&!v.error&&now-v.at>=-60000&&now-v.at<m*60000
      const prior=rendered21.get(hero),stampTime=Math.floor(now/60000)
-     if(prior&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old)return
+     const official=cold225(now,k)
+     if(prior&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old)return
      const alerts=!fresh(a,30)?[]:away?(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards||[]).map(x=>({start:Date.parse(x.validTime.startTime),end:Date.parse(x.validTime.endTime),label:x.info.phenomena+x.info.significance})):a.value||[]
      const rows=!fresh(s,180)?[]:away?val(s,'溫度').map(x=>{
        const t=Date.parse(x.DataTime)
@@ -70,8 +91,19 @@
      let dirty=false
      for(const [t,temp] of obs)if(Number.isFinite(temp)&&t%H===0&&t<=now&&now-t<4*24*H&&hist[t]!==temp){hist[t]=temp;dirty=true}
      if(dirty){for(let t in hist)if(now-t>4*24*H)delete hist[t];set(key,hist)}
-     const card=advice21(rows,alerts,now,k,hist)
-     const remember=node=>rendered21.set(hero,{k,s,a,time:stampTime,node})
+     let card=advice21(rows,alerts,now,k,hist)
+     if(official&&card?.[0]!=='storm'){
+       const next=new Date(now+8*H).getUTCHours()>=17
+       const start=Math.floor((now+8*H)/(24*H))*24*H-8*H+(next?24*H:0)
+       const temps=rows.filter(v=>v.t>=Math.max(now-H,start+5*H)&&v.t<start+12*H&&Number.isFinite(v.temp)).map(v=>v.temp)
+       const label='氣象署 · '+official+'影響',when=next?'明天':'今天'
+       if(card?.[0]==='cold'&&card[2].startsWith(when)&&/凌晨|清晨|早上/.test(card[2]))card[1]=label
+       else if(temps.length&&Math.min(...temps)<=18){
+         const phrases=['早餐來杯熱豆漿，暖暖手。','那件擋風的外套，早上用得上囉。','早上想來碗熱呼呼的粥。']
+         card=['cold',label,when+'早上偏冷','預報低溫約',Math.round(Math.min(...temps))+'°C',phrases[Math.floor(start/(24*H))%3]]
+       }
+     }
+     const remember=node=>rendered21.set(hero,{k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
      const [kind,label,title,line,value,say]=card,stamp=card.join('|')
      if(old?.dataset.key===stamp){remember(old);return}

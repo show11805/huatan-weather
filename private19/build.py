@@ -10,6 +10,7 @@ out=Path(sys.argv[2])
 assert origin=='http://127.0.0.1:19190' or re.fullmatch('https://[a-z0-9.-]+',origin)
 out.mkdir(parents=True,exist_ok=True)
 page=(repo/'out/report.html').read_text('utf8')
+page=re.sub(r'<p class="note">(?:昨日（|尚無昨日實測|近 14 日綜合預報)[^<]*</p>(?=<table class="src-table">)','',page)
 for label in ('WEATHER LETTERS','Scriptable','更新至','已執行','Weather Letters'):
     page=page.replace(label+' 18.0',label+' 19.0')
 page=page.replace('https://huatan-now.show11805.workers.dev',origin).replace('https://show11805.github.io/huatan-weather/',origin+'/')

@@ -983,42 +983,8 @@ def compute_verification(
     yesterday_str: str,
     obs: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """對比過去預報與實測，算出各模型 MAE 校驗表現（若有昨日紀錄與實測）。"""
-    # 若 history 中有昨日預報及過去已校驗資料，統計各模型近 14 天 MAE
-    errors_by_source: dict[str, list[float]] = {}
-    for rec in history_records[-14:]:
-        for src_id, err_info in (rec.get("verified_errors") or {}).items():
-            if isinstance(err_info, dict) and err_info.get("mae") is not None:
-                errors_by_source.setdefault(src_id, []).append(float(err_info["mae"]))
-
-    yesterday_summary = None
-    if obs and obs.get("daily_high") is not None and obs.get("daily_low") is not None:
-        # 尋找 history 中昨日的預測紀錄
-        y_rec = next((r for r in reversed(history_records) if r.get("date") == yesterday_str), None)
-        if y_rec and y_rec.get("pred_today"):
-            p_hi = y_rec["pred_today"].get("high_med")
-            p_lo = y_rec["pred_today"].get("low_med")
-            if p_hi is not None and p_lo is not None:
-                yesterday_summary = {
-                    "date": yesterday_str,
-                    "station": obs.get("station_name"),
-                    "pred_low": p_lo,
-                    "pred_high": p_hi,
-                    "obs_low": obs["daily_low"],
-                    "obs_high": obs["daily_high"],
-                    "err_low": round(p_lo - obs["daily_low"], 1),
-                    "err_high": round(p_hi - obs["daily_high"], 1),
-                }
-
-    mae_table = {
-        src_id: round(sum(vals) / len(vals), 2)
-        for src_id, vals in errors_by_source.items()
-        if vals
-    }
-    return {
-        "yesterday_vs_obs": yesterday_summary,
-        "mae_14d": mae_table,
-    }
+    # Only compare timestamp-matched forecasts in the separate verification job.
+    return {"yesterday_vs_obs": None, "mae_14d": {}}
 
 
 def synthesize_report_data(
