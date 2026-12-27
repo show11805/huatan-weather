@@ -31,7 +31,7 @@ async function pool(items,n,fn){
 const cwa=async path=>(await get('https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+path,{headers:{Authorization:process.env.CWA_API_KEY}})).records
 export async function collect(keys,d,all=false){
  const data={},stations={},history={},obs={},short={},week={},models={},met={},elev={}
- const raw=await get('https://codis.cwa.gov.tw/api/station_list')
+ const raw=await get('https://codis.cwa.gov.tw/api/station_list').catch(()=>({data:[]}))
  for(const group of raw.data)for(const st of group.item)if(!st.stationEndDate)history[st.stationID]=group.stationAttribute==='auto'?'auto_C0':group.stationAttribute
  const counties=all?cities.map((_,i)=>i):[...new Set(keys.map(k=>places[k][0]))]
  const jobs=['O-A0001-001','O-A0003-001',...counties.flatMap(i=>[i*4+1,i*4+3])]

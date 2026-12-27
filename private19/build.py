@@ -194,12 +194,20 @@ update('if(r.status===401||r.status===403)access20(true)','letters201.observe(r)
 update("      const url=new URL(location.href);url.searchParams.set('daily',today);","      letters201.observe(r);if(letters201.pending())return;const url=new URL(location.href);url.searchParams.set('daily',today);")
 from private19.performance22 import tune22
 page=tune22(page)
+from private19.stability23 import tune23
+page=tune23(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
     export(out,src)
 index=out/'index.html'
 html=index.read_text('utf8')
+main23=re.search(r'main-[0-9a-f]{16}\.js',html).group()
+packed23=(out/main23).read_text('utf8')
+assert f'name="letters-site" content="{site}"' in html
+assert f'Scriptable {widget} 小型' in packed23
+assert '/settings-access' in (here/'owner-entry.js').read_text('utf8') and 'huatan-now.show11805' not in packed23
+assert all((out/asset).is_file() for asset in re.findall(r'(?:letters|towns)-[0-9a-f]{16}\.(?:css|js)',html))
 assert html.count('</body>')==1 and 'id="btn-refresh"' in html
 index.write_text(html.replace('</body>', '<script>'+ (here/'owner-entry.js').read_text('utf8')+'</script></body>'), encoding='utf8')
 if '--daily' in sys.argv:

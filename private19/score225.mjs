@@ -11,9 +11,9 @@ export function score(s,archive,logs){
    const {id,reason}=s.data[k].pairing
    if(reason||!id)continue
    const obs={}
-   for(const a of [s,...archive])if(a.obs[k]?.id===id)
-    for(const [t,v] of Object.entries(a.obs[k].v))if(Number.isFinite(v))obs[t]??=v
-   const valid=archive.filter(a=>a.data[k]?.pairing.id===id&&!a.data[k].pairing.reason)
+   for(const a of [s,...archive])if(a.obs?.[k]?.id===id)
+    for(const [t,v] of Object.entries(a.obs[k].v||{}))if(Number.isFinite(v))obs[t]??=v
+   const valid=archive.filter(a=>a.data[k]?.pairing?.id===id&&!a.data[k].pairing.reason&&Array.isArray(a.data[k].h)&&Array.isArray(a.data[k].periods))
    const prev=valid.find(a=>a.d===shift(d,-1)&&a.saved<at(d))
    const rec=daily[k]?.id===id?daily[k]:{id,points:{},six:{},week:{}}
    rec.actual??={}
