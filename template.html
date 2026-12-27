@@ -2602,7 +2602,7 @@ html:is([data-theme=white],[data-theme=paper]) #body6{--muted135:#496366;--accen
 #body6 #top :is(.warn6,#warning5,.alert-banner) a{white-space:nowrap}
 #body6 #top .vista{contain:layout paint}
 #body6 :is(#verify,.extra,.end6){content-visibility:auto;contain-intrinsic-size:auto 68px}
-/* Weather Letters 14.0 */
+/* Weather Letters 17.0 */
 #body6{--wash14:#bbdec60d;--edge14:#adc8c32e;--metal14:#e6c18a;--paper14:#173135;--deep14:#f4efe0}
 html[data-theme=white] #body6{--muted135:#51696c;--accent135:#8a5d32;--copper13:#8a5d32;--wash14:#f8f9f8;--selected135:#edf4f2;--edge14:#e4eae8;--rule13:#e4eae8;--metal14:#926536;--paper14:white;--deep14:#19363d}
 html[data-theme=paper] #body6{--paper14:#faf8f4;--deep14:#243f40;--edge14:#dfddcf;--wash14:#e8ded038;--metal14:#885937}
@@ -2803,7 +2803,7 @@ html[data-theme=paper] #body6{--paper14:#faf8f4;--deep14:#243f40;--edge14:#dfddc
 </header>
 <div id="below6">
 <nav><a href="#today">今日</a><a href="#tomorrow">明日</a><a href="#week">一週</a><a href="#light">節氣</a></nav>
-<aside class="moment"><div class="kicker">A LITTLE MOMENT</div><h2>今天的生活提案</h2><div id="nowCare">{{TIP}}</div><div id="nowTip"></div><div class="change85" id="change85"></div><div id="yester5"></div><div id="little" hidden><b>今天值得期待的一刻</b><p></p></div></aside>
+<aside class="moment"><div class="kicker">A LITTLE MOMENT</div><h2>今天的生活提案</h2><div id="nowCare">{{TIP}}</div><div id="nowTip"></div><div class="change85" id="change85"></div><div id="yester5"></div><div id="little" hidden><b>今天的日照</b><p></p></div></aside>
 <details class="extra"><summary>日報原文與穿搭、空品詳情</summary><small>日報 {{UPDATED}} · 警示請以最新公告為準</small>{{CARE_HTML}}{{GUIDE}}<div class="tip">{{TIP}}</div>{{OBS_LINE}}<p>降雨機率以中位數呈現，下方小字列出各來源範圍。</p>{{CAPSULES}}</details>
 <section id="week">
   <h2>未來七天</h2>
@@ -2830,7 +2830,7 @@ html[data-theme=paper] #body6{--paper14:#faf8f4;--deep14:#243f40;--edge14:#dfddc
   {{VERIFICATION_HTML}}{{SOURCE_TABLE_HTML}}
   <p>資料截止：{{DATA_CUTOFF}}（台北時間）</p></details>
 </section>
-<aside id="review5" hidden><div class="kicker">DAY IN REVIEW</div><h2>今天的花壇</h2><p id="recap5"></p><small id="recapSource5"></small><p>一天走到了這裡，辛苦了。</p></aside>
+<aside id="review5" hidden><div class="kicker">DAY IN REVIEW</div><h2>今天的花壇</h2><p id="recap5"></p><small id="recapSource5"></small><p>今天也辛苦啦。</p></aside>
 <aside id="light">
 <svg viewBox="-45 -45 90 90" width="68" aria-hidden="true" stroke="currentColor" fill="none"><path id="petal" d="M0 0C-38 -28 10 -61 1 -4Q-4 -22 -8 -22"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/><circle r="5"/></svg>
 <h2>{{TERM}}</h2><div class="kicker">{{SEASON}} · {{TERM_DETAIL}}</div>
@@ -2847,7 +2847,7 @@ html[data-theme=paper] #body6{--paper14:#faf8f4;--deep14:#243f40;--edge14:#dfddc
 
 </aside>
 <footer>
-  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 16.0　·　花壇鄉</small></footer>
+  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 17.0　·　花壇鄉</small></footer>
 </div>
 
 
@@ -2934,9 +2934,9 @@ function verse85(id){
  const pre={春:'春光慢慢走過',夏:'夏日的風穿過',秋:'秋光落在',冬:'冬日的光停在'}[season]||'光落在';
  const views=['蘭陽平原','埤塘邊','客庄的茶園','山城小徑','八卦山的田埂','層層山嵐','稻田邊','山林鐵道','南方海岸','縱谷','山與海之間','玄武岩岸','港邊的街巷','風車下的海岸','木造車站','城市的窗邊','港灣','河岸長橋','綠園道','古城紅瓦','石屋的窗台','燕尾屋脊'];
  const view=id===home?'花壇的茉莉花田':id==='10007010'?'八卦山的牌樓旁':views[places[id][0]];
- const endings=['讓春天慢慢來。','記得帶把傘。','聽聽窗外的新聲音。','今天，晝夜幾乎一樣長。','留一點時間給想念。','春天快走到尾聲了。','換上輕一點的衣裳。','讓日子慢慢飽滿。','忙過了也要歇一歇。','把長長的白晝留給喜歡的事。','留一杯涼水給自己。','午間記得找片樹蔭。','等一陣傍晚的風。','把暑氣留在門外。','晨起記得添件薄衫。','留一半時間給自己。','晚歸時，披件外套。','捧一杯熱茶暖暖手。','回家吃頓熱飯吧。','願你一路都有暖意。','夜裡記得蓋暖。','往後，白晝會慢慢變長。','別讓手心著涼。','再過一個節氣，就是春天。'];
+ const endings=['春天到了。','記得帶把傘。','聽聽窗外的新聲音。','今天，晝夜幾乎一樣長。','又到吃潤餅的時候了。','春天快走到尾聲了。','換上輕一點的衣裳。','稻穗開始飽滿了。','田裡開始忙了。','今年白天最長的一天到了。','冰茶滿適合這時候。','午間記得找片樹蔭。','等一陣傍晚的風。','傍晚比午後舒服些。','晨起記得添件薄衫。','白天跟夜晚差不多長。','晚歸時，披件外套。','捧一杯熱茶暖暖手。','回家吃頓熱飯吧。','熱湯上桌，剛好暖手。','夜裡記得蓋暖。','往後，白晝會慢慢變長。','別讓手心著涼。','再過一個節氣，就是春天。'];
  const n='立春 雨水 驚蟄 春分 清明 穀雨 立夏 小滿 芒種 夏至 小暑 大暑 立秋 處暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至 小寒 大寒'.split(' ').indexOf(document.querySelector('#light h2').textContent.trim());
- const end=endings[n]||'留一點時間給自己。';
+ const end=endings[n]||'今天想來杯什麼茶？';
  return pre+view+'，'+end
 }
 function seal85(k){
@@ -3060,9 +3060,9 @@ function trace90(box,k,pops){
 function letter90(k,wx){
  const el=isAway()?$('send6'):$('light');if(!el)return;
  const d=new Date(Date.now()+8*H),n=Math.floor(d.getTime()/86400000),h=d.getUTCHours();
- const lines=['留一點空白，給今天意料之外的風景。','再忙也替自己留一頓，好好坐下來吃的飯。','路過熟悉的街口，也可以抬頭看看雲。','遠方的人，也許正望著同一片天空。','有些日子走得慢，反而記得沿途的事。','留一盞小燈，給今天晚歸的自己。','找個喜歡的角落，讓時間走慢一點。'];
- const season=['冬天的暖意，有時只是一杯剛泡好的茶。','春天來得很輕，先從路邊的小花開始。','把傍晚的風，留給一段散步的時間。','秋天的光短了一點，晚餐的香氣早了一點。'][Math.floor((d.getUTCMonth()+1)%12/3)];
- const msg=/雨/.test(wx)?(h>=16?'回家的路不用趕，平安到家就好。':'聽一會兒雨，再把傘帶上。'):wet80(k,undefined,false)?'近站雨歇了。地面還可能濕滑，慢慢走。':d.getUTCDay()===5&&h>=16?'這一週辛苦了。把今晚留給喜歡的人和事。':n%5===0?season:lines[(n+Math.floor(n/7)+places[k][0])%7];
+ const lines=['今天的天氣跟昨天差多少？',h<11?'早餐吃了嗎？':'今天晚餐吃什麼？','今天的雲多嗎？','你那邊的天氣也一樣嗎？','今天路上還順嗎？',h>=18?'快到家了嗎？':'今天幾點出門？','窗邊的位置還空著嗎？'];
+ const season=['冬天喝熱茶，第一口最香。','春天來得很輕，先從路邊的小花開始。','夏天吃西瓜，冰過的最好吃。','秋天的光短了一點，晚餐的香氣早了一點。'][Math.floor((d.getUTCMonth()+1)%12/3)];
+ const msg=/雨/.test(wx)?(h>=16?'路上有雨，回家小心喔。':'外頭有雨，傘帶了嗎？'):wet80(k,undefined,false)?'近站雨歇了。地面還可能濕滑，慢慢走。':d.getUTCDay()===5&&h>=16?'星期五啦，今晚有約嗎？':n%5===0?season:lines[(n+Math.floor(n/7)+places[k][0])%7];
  let node=el.previousElementSibling;
  if(!node?.classList.contains('letter90')){node=document.createElement('aside');node.className='letter90';el.before(node)}
  node.hidden=!['warm','poet'].includes(prefs.voice);
@@ -3099,11 +3099,11 @@ function rows90(root){
 }
 
 function landscape12(code,region,id,pale,phone,minutes,wx='',rise=360,set=1080,white=pale,ratio=0,edition={}){
- const {local='',spring:stage=1}=edition
+ const {local='',spring:stage=1}=edition,county=places[code]?.[0]??region
  const bsk=region===22&&id===6,waterRace=id===11&&([12,16,17,39].includes(region)||region===24)
  const feast=id!==16||!!local
- const names=['聖誕節','春節','中秋節','萬聖節','週末'],lines=['聖誕燈亮了，<br>繞點路去看看吧。','聞到年菜香了嗎？<br>回家吃飯囉。','月亮出來了，<br>一起分塊月餅吧。','今晚討到糖了嗎？<br>留一顆給我吧。','這週辛苦了，<br>想睡就瞇一下吧。']
-const more=[["元旦","新年的第一道光，<br>陪你慢慢醒來。","06:45","15","f2bc9a ffeac7 ffc67c","383456 955d60 fac089"],["元宵節","花燈都亮了，<br>湯圓想吃哪一種？","19:10","18","bbc0db f6e0cc f9c282","141b38 593958 dc7750"],["情人節","今天一起吃晚餐，<br>巷口那家也好。","17:20","20","f4c3c4 fce6db f6afa5","37283e 774054 c97975"],["清明節","泡杯茶吧，<br>想念的人慢慢想。","09:20","21","b4c9c6 e7eee6 d3e1d7","213744 395560 799e92"],["勞動節","難得放假，<br>想睡就多睡一會。","14:30","26","b5dace f3f1d0 f1da95","193640 396059 beaa68"],["母親節","買份媽媽愛吃的，<br>陪她喝下午茶吧。","15:10","27","f4d4c8 fff1df f8d0b5","42283d 874c5b d49582"],["端午節","粽子蒸好了，<br>趁熱吃一顆吧。","11:40","29","8ecfd6 e1f6ec c7e3ab","133744 236367 8cb898"],["父親節","陪爸爸坐一會，<br>聽他聊聊最近的事。","17:55","30","edc28d fbe9ca ffad65","263344 665049 d38451"],["七夕","七夕的晚上，<br>陪我走一小段吧。","20:10","27","a0afcf e3dbf2 ebcbdc","111633 2c315f 81658b"],["國慶日","雙十放假，<br>早餐慢慢吃吧。","08:15","24","94c7e2 e8f4fb fce4c4","153451 315b7e 9db8bf"],["跨年夜","一起等倒數吧，<br>明年也一起。","23:55","16","abbad1 e3dfeb d8bfaa","0b172b 202f4c 5a5366"]];names.push(...more.map(v=>v[0]));lines.push(...more.map(v=>v[1]))
+ const names=['聖誕節','春節','中秋節','萬聖節','週末'],lines=['聖誕燈亮了，<br>繞點路去看看吧。','聞到年菜香了嗎？<br>回家吃飯囉。','月亮出來了，<br>一起分塊月餅吧。','今晚討到糖了嗎？<br>留一顆給我吧。','週末啦，<br>睡到幾點？']
+const more=[["元旦","新年的第一道光，<br>陪你慢慢醒來。","06:45","15","f2bc9a ffeac7 ffc67c","383456 955d60 fac089"],["元宵節","花燈都亮了，<br>湯圓想吃哪一種？","19:10","18","bbc0db f6e0cc f9c282","141b38 593958 dc7750"],["情人節","今天一起吃晚餐，<br>巷口那家也好。","17:20","20","f4c3c4 fce6db f6afa5","37283e 774054 c97975"],["清明節","清明到了，<br>你家潤餅加花生粉嗎？","09:20","21","b4c9c6 e7eee6 d3e1d7","213744 395560 799e92"],["勞動節","難得放假，<br>想睡就多睡一會。","14:30","26","b5dace f3f1d0 f1da95","193640 396059 beaa68"],["母親節","買份媽媽愛吃的，<br>陪她喝下午茶吧。","15:10","27","f4d4c8 fff1df f8d0b5","42283d 874c5b d49582"],["端午節","粽子蒸好了，<br>趁熱吃一顆吧。","11:40","29","8ecfd6 e1f6ec c7e3ab","133744 236367 8cb898"],["父親節","陪爸爸坐一會，<br>聽他聊聊最近的事。","17:55","30","edc28d fbe9ca ffad65","263344 665049 d38451"],["七夕","七夕的晚上，<br>陪我走一小段吧。","20:10","27","a0afcf e3dbf2 ebcbdc","111633 2c315f 81658b"],["國慶日","雙十放假，<br>早餐慢慢吃吧。","08:15","24","94c7e2 e8f4fb fce4c4","153451 315b7e 9db8bf"],["跨年夜","一起等倒數吧，<br>明年也一起。","23:55","16","abbad1 e3dfeb d8bfaa","0b172b 202f4c 5a5366"]];names.push(...more.map(v=>v[0]));lines.push(...more.map(v=>v[1]))
 
  names.push('日常','連假','週日')
  const night=minutes<rise-25||minutes>set+30,city=region===23,W=phone?360:1000,H=ratio?Math.max(326,Math.round(W*ratio)):phone?446:396,Y=H-88,C=W/2
@@ -3201,7 +3201,7 @@ const turn=(x,y,a,s)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+s+'
 const wing=(x,y,z,c)=>g(x,y,z,path('M-15-6Q-4-5 0 0Q5-8 14-7Q5-4 0 3Q-5-2-15-6',c))
 const gem=(x,y,z,c)=>g(x,y,z,path('M0-8Q.5-.7 6 0Q.5.7 0 8Q-.5.7-6 0Q-.5-.7 0-8',c))
 const skyLamp=(x,y,z)=>g(x,y,z,dot(0,1,16,glow)+path('M-8-11Q0-16 8-11L6 4L3 9H-3L-6 4Z','#e98242')+path('M-5-11Q0-13 5-11L2 8H-2Z','#ffc168')+el(0,8,4,1.3,'#fff6c1')+dot(0,4,3,'#fff7cc'))
-if(lights&&local==="pingxi")out+=all(phone?4:8,i=>{const x=phone?(i%2?W-1:0)+(i%2?-1:1)*(14+r()*64):C-208+r()*426;return skyLamp(x,phone?Y-85-r()*110:40+r()*128,.25+r()*.62)})
+if(lights&&local==="pingxi"&&night&&!storm)out+=all(phone?4:8,i=>{const x=phone?(i%2?W-1:0)+(i%2?-1:1)*(14+r()*64):C-208+r()*426;return skyLamp(x,phone?Y-85-r()*110:40+r()*128,.25+r()*.62)})
 if(first||qing||dad||labor)out+=all(6,i=>wing(mx+11+i*10,my-(phone?1:23)+Math.cos(i*.96)*6,.26+r()*.31,tone[3]))
 if(stars){
  const band=phone?'M-25 97C60 311 239 309 399 118':'M257-16Q470 264 757-10'
@@ -3262,7 +3262,7 @@ if(labor||dad||mum)out+=all(5,i=>g((i%2?W:0)+(i%2?-1:1)*(7+Math.floor(i/2)*23),Y
 
 if(region<22||region>23){
  out+=island15()
- if((spring||lights||winter)&&!openSea){
+ if((spring||lights)&&!openSea&&![1,5,7,39,41].includes(region)&&terrain15!=="river"&&!local){
    for(let j of [-1]){
      let left=C+j*(phone?98:149)
      out+=pen('M'+left+' '+(Y+12)+'v-37',tone[3],2)
@@ -3289,7 +3289,7 @@ let illuminations=''
 for(let side of [-1,1]){
  let x=side<0?0:W
  if(trio) out+=all(Math.ceil((C-124)/18),i=>bush(x-side*(i*18+r()*4),Y+26+r()*11,1.24+r()*1.18,2))
- if(winter)for(let i=0;i<(side<0?3:1);i++){
+ if(winter&&trio)for(let i=0;i<(side<0?3:1);i++){
   let a=x-side*(18+i*25),b=Y+36-i*11,z=1.55-i*.43
   out+=pine(a,b,z)
   illuminations+=g(a,b,z,all(5,j=>strand(-6-j*3,-61+j*11,12+j*6,3+j))+dim(0,-82,1.48))
@@ -3332,22 +3332,24 @@ const leaf=(x,y,a,z,c)=>turn(x,y,a,g(0,0,z,path('M0 0Q-12-12 1-28Q11-11 0 0',c)+
 const side=(j,s)=>'<g transform="translate('+(j?W:0)+' '+H+') scale('+(j?-1:1)+' 1)">'+s+'</g>'
 const red='#a83132'
 if(first)out+=all(2,j=>side(j,all(42,i=>{let x=r()*90,h=14+r()*30;return pen('M'+x+' 0q3 -12 -4 -'+h,'#876e3f',.7)+turn(x-4,-h,-29,el(0,0,1.6,7,'#edbe6b')+pen('M0-9V6',milk,.7))})))
-if(lights&&!bsk){
+if(lights&&!bsk&&trio){
  const palace=(x,y,z)=>g(x,y,z,pen('M0 0V-74H19',tone[4],2.1)+pen('M0-60L13-74M17-74V-67',tone[4],1.1)+dot(17,-51,39,glow)+g(17,-52,1,path('M-8-14H8L13-7V7L8 14H-8L-13 7V-7Z','url(#lantern)')+rect(-8,-16,16,3,'#734135')+rect(-8,13,16,3,'#734135')+pen('M-8-13V13M8-13V13M-4-13V13M4-13V13M0 13V26M-2 18V25M2 18V25',gold,.74)+flower(0,0,1.14,milk))+el(12,-2,27,7,glow))
  out+=palace(17,H-12,1.17)+palace(W-44,H-22,.93)
 }
 if(qing)out+=all(2,j=>side(j,pen('M-5-13Q24-76 10-153M16-99Q37-135 95-123',tone[3],4)+all(10,i=>{let x=13+8*i,t=-117-Math.sin(i*.28)*11,h=35+r()*57;return pen('M'+x+' '+t+'q-10 22 -3 '+h,tone[2],.85)+all(8,k=>leaf(x-5,t+k*h/8,k%2?153:198,.38,k%2?'#79a177':'#658b65'))})+all(9,i=>flower(i*7,-8-r()*21,.86,milk))))
-if(love||mum)out+=all(2,j=>side(j,all(10,i=>{
- let x=4+i*9,y=-12-r()*48*(1-i/14),c=(mum?['#c44c63','#e38a8a','#ffb8a8']:['#913942','#c3535a','#dc7974'])[i%3]
+if(love||mum)out+=all(2,j=>side(j,all(j?4:6,i=>{
+ let x=4+i*8,y=-12-r()*35*(1-i/14),c=(mum?['#c44c63','#e38a8a','#ffb8a8']:['#913942','#c3535a','#dc7974'])[i%3]
  return pen('M'+x+' 1l4 '+y,tone[3],1.4)+leaf(x,y*.53,i%2?54:-54,.6,tone[2])+g(x+4,y,.64+r()*.47,mum?all(3,k=>all(11,u=>turn(0,0,u*33+k*16,path('M0 0L-4-7L-2-10L0-8L2-10L4-7Z',[c,'#f5a69d',c][k]).replace('<path','<path transform="scale('+(1-k*.25)+')"')))):dot(0,0,9,c)+pen('M-6-1Q-3-10 4-4Q10 1 2 5Q-5 7-5 0Q-3-5 2-2Q6 1 0 2','#ffc6a3',1.2))
 })))
-if(dad&&!trio&&!openSea&&terrain15!=="city"&&terrain15!=="river"){
+if(dad&&!trio&&![1,5,39,41].includes(region)&&!openSea&&terrain15!=="city"&&terrain15!=="river"){
  const person=(x,y,z,c)=>g(x,y,z,pen('M-6 0L-4 17M7 0L10 17',tone[4],7)+path('M-13 0L-11-24Q0-33 12-24L14 0Z',c)+dot(0,-34,9,'#c48e68')+path('M-9-32Q-12-48 5-44L11-39L8-31L3-28H-6Z','#303337')+pen('M-7-26L0-20L6-26','#f4dcc1',2))
  out+=g(city?C+69:C-80,Y+59,1,el(6,19,57,6,'#12232155')+rect(-41,0,85,6,'#704333')+rect(-35,4,5,15,tone[4])+rect(32,4,5,15,tone[4])+person(-10,0,1.14,'#375369')+person(17,0,.76,'#df9760')+pen('M0-23L20-16','#365267',6)+rect(-41,-12,85,6,'#8c5d41')+pen('M-40-12H43','#e8ab77',1))
 }
 if(boat){
  out+=rect(0,Y+18,W,70,pale?'#499694':'#245763')+all(W/3,i=>el(r()*W,Y+19+r()*70,r()*15,.4+r()*.5,i%3?'#b4e5ca77':'#17384a66'))
- const dragon=(x,y,z)=>g(x,y,z,el(15,2,107,7,'#152f3659')+path('M-88-29Q-36-5 67-19L103-32L78-7Q2 8-81-13Z','#ab3c2a')+pen('M-83-24Q-11-4 82-20',gold,3)+all(14,i=>dot(-70+11*i,-14+5*Math.sin(i*.2),2.1,gold))+all(7,i=>g(i*18-53,-19,1,rect(-4,-9,9,12,i%2?'#df873f':red)+dot(0,-13,4.6,'#513427')+path('M-7-14L1-20L7-14Z',gold)+pen('M-4-6L11 23',milk,2)+pen('M8 17L12 24',gold,4)))+path('M-72-12L-83-33L-106-30L-110-39L-91-47L-92-59L-80-49L-64-52L-73-39L-62-23Z','#227259')+pen('M-110-39L-92-46L-86-43L-72-52M-91-31L-82-21',gold,3)+dot(-89,-41,3,milk)+dot(-90,-41,1.4,red)+pen('M-112-1Q-66 7-32 4M7 7h63M-89 10h44',milk,1))
+ out+=rect(0,Y+9,W,14,tone[3])+pen(all(Math.ceil(W/20),j=>'M'+(j*20)+' '+(Y+10)+'v7h20v6'),'#d6c6ac6e',.9)+rect(0,Y+8,W,2,'#ddccb0')+rect(0,Y+22,W,1,'#f9e3bc8f')
+ if(region===24)out+=all(2,j=>g(C+(j?108:-126),Y+8,.76,all(9,k=>g(k*7,0,1,rect(-3,-8,6,8,k%2?red:gold)+dot(0,-11,3,tone[4])))+pen('M-3 0V-53M61 0V-53',tone[4],2)+path('M-3-53l20 5-20 7M61-53l21 5-21 7',red)))
+ const dragon=(x,y,z)=>g(x,y,z,el(15,2,107,7,'#152f3659')+path('M-88-29Q-36-5 67-19L103-32L78-7Q2 8-81-13Z','#ab3c2a')+pen('M-83-24Q-11-4 82-20',gold,3)+all(14,i=>dot(-70+11*i,-14+5*Math.sin(i*.2),2.1,gold))+all(7,i=>g(i*18-53,-19,1,rect(-4,-9,9,12,i%2?'#df873f':red)+dot(0,-13,4.6,'#513427')+path('M-7-14L1-20L7-14Z',gold)+pen('M-4-6L11 23',milk,2)+pen('M8 17L12 24',gold,4)))+path('M-72-12L-83-33L-106-30L-110-39L-91-47L-92-59L-80-49L-64-52L-73-39L-62-23Z','#227259')+pen('M-110-39L-92-46L-86-43L-72-52M-91-31L-82-21',gold,3)+el(-63,-27,8,7,red)+pen('M-71-30H-55M-69-24H-56M-78-37L-61-29',gold,2)+all(11,j=>pen('M'+(-60+j*12)+'-9q3 5 7 0',gold,1))+dot(-89,-41,3,milk)+dot(-90,-41,1.4,red)+pen('M-112-1Q-66 7-32 4M7 7h63M-89 10h44',milk,1))
  out+=dragon(C+114,Y+39,.42)+dragon(trio?C+26:C-24,Y+69,trio?.76:.88)+all(2,j=>side(j,all(9,i=>leaf(i*4,4,i*9-33,1+r(),tone[i%3+1]))))
 }
 if(flag){
@@ -3386,16 +3388,14 @@ if(stars||eve)out+=all(W/4,i=>spark(r()*W,Y+6+r()*23,.44+r()*.59))
   }
   const tools={i,p,l,b,o,e,g,N,T,r,ref,def,tree,lamp,promenade,band,range,cottage,ink,fir,fern,jade,warm,light,cream,glass,brick,roof,line,shadow,hue,night,pale,phone,wet,fog,glow,grad,span,L,R,D,terrain,house,pine,bush,dim}
   const draw=landscape12.paints[pack15(i)]
-  let detail=draw?draw(tools):range(44,x=>tree(x,6,.6+r()*.5)+house(x+22,8,.64))
+  let detail=local==='pingxi'&&landscape12.paints.festival?'':draw?draw(tools):range(44,x=>tree(x,6,.6+r()*.5)+house(x+22,8,.64))
   if(fog)detail+=band(-95,112,pale?'#e9efef49':'#aacdd728')
-  if(terrain==='port'||terrain==='isles'||terrain==='coast'||terrain==='river'||i===5||i===1){
-    if([4,12,18].includes(id))detail+=g(-81/z,66/z,1,p('M-83 3Q-55-13 15-12L79 2L91 35H-94Z',fir)+l('M-66 0Q-22-9 44-3',jade,2))
-  }
+
   return '<g data-land="'+terrain+'" data-plate="'+i+'">'+g(C,Y+8,z,base+detail)+'</g>'
  }
 
 
- const extra=feast&&landscape12.paints.festival?.({id,local:bsk?'bsk':local,spring:stage,W,H,Y,C,phone,minutes,night,pale,wet,storm,tone,terrain15,region,code,g,pen,el,dot,rect,path,grad,turn,all,flower,light135})
+ const extra=feast&&landscape12.paints.festival?.({county,id,local:bsk?'bsk':local,spring:stage,W,H,Y,C,phone,minutes,night,pale,wet,storm,tone,terrain15,region,code,g,pen,el,dot,rect,path,grad,turn,all,flower,light135})
  if(extra)out+=extra.front
  function family12(){
   const ink='#382e2e',skin='#ffd4ad',warm='#eaac80',milk='#fff2d6',p=path,l=pen
@@ -3673,7 +3673,7 @@ function town15({i,p,l,b,o,e,g,N,T,r,ref,def,tree,lamp,promenade,band,range,cott
  return a
 }
 
-function festival15({id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,tone,terrain15,region,code,g,pen:l,el:e,dot:o,rect:b,path:p,grad,turn:t,all:n,flower,light135}){
+function festival15({county,id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,tone,terrain15,region,code,g,pen:l,el:e,dot:o,rect:b,path:p,grad,turn:t,all:n,flower,light135}){
  const lit=minutes>=960||minutes<300,late=minutes>=1260||minutes<300,ink=tone[4],gold=pale?'#dda34d':'#ffc572',wine=pale?'#aa493b':'#92382f',milk='#fff0cd',jade=pale?'#527c66':'#315954',shade='#14223059'
  const sea=['coast','port','isles','river'].includes(terrain15),city=['city','street'].includes(terrain15),trio=region===22||region===23
  const use=(id,x,y,z=1)=>g(x,y,z,'<use href="#'+id+'"/>')
@@ -3685,12 +3685,93 @@ function festival15({id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,
  let front='',prop='',defs=grad('silk16',lit?['#d88b3e','#ffe581','#fff3ac','#ffc254','#cc692b']:['#cc904d','#f2c466','#fbe19b','#dfad56'])+
  '<radialGradient id="amber16"><stop stop-color="#ffbb58" stop-opacity="'+(late?.28:.49)+'"/><stop offset="1" stop-color="#ffba65" stop-opacity="0"/></radialGradient>'
  function def(id,v){defs+='<g id="'+id+'">'+v+'</g>'}
- const bank=(x,y,z,art)=>g(x,y,z,p('M-105 36L-88 3Q-32-9 55-3L83 30Z',city?'#70675a':jade)+l('M-78 3Q-5-5 48-1','#ffe9b65e',1.5)+e(-8,0,47,4,shade)+art)
+ const bank=(x,y,z,art)=>coast||lanes?g(x,H-12,z,art):g(x,y,z,p('M-105 36L-88 3Q-32-9 55-3L83 30Z',city?'#70675a':jade)+l('M-78 3Q-5-5 48-1','#ffe9b65e',1.5)+e(-8,0,47,4,shade)+art)
  const table=b(-23,-18,46,4,'#a56542')+l('M-18-14L-19 0M18-14L19 0','#643c31',3)+l('M-21-17H21','#ffc77f',.8)
  const cup=p('M-6-27H6Q7-18 0-18T-6-27',milk)+e(0,-27,6,1.4,'#99522f')+l('M6-25q7-1 0 5M-2-31q-3-2 0-6M2-33q3-3 0-6','#ffedc5ab',1.1)
  const bouquet=l('M0 1L-5-12M1 1L3-11M0 0L7-8',jade,1.4)+p('M-7-7L8-5L2 4H-1Z','#f3c6a6')+flower(-4,-11,.92,'#db6360')+flower(4,-10,.8,'#ef8d8c')+flower(0,-14,.84,'#ffdbb9')
  const parcel=b(-8,-12,16,12,wine)+b(-9,-13,18,3,'#c95a44')+b(-1,-13,2,13,gold)+l('M0-13q-9-6-6-6t6 6q4-10 6-5t-6 5',gold,1.4)
  const hand=(s)=>g(11,-24,1,s)
+ // Each county has a colour and a silhouette. Keep figures on a real foreground surface.
+ const coast=sea||[1,5,39,41].includes(region)
+ const red17=['#bb7050','#cd8b46','#ab4555','#d8bfa0','#b54730','#a77854','#ca9347','#b94e3b','#df9965','#c46848','#c3aaa0','#659eac','#b78957','#8bbabb','#bc7b4f','#c59762','#d58b61','#b87254','#cca971','#b95237','#ab836b','#bc6243'][county]||wine
+ const lamp17=lit?'#ffda93':pale?'#f2daae':'#d1ac73',rim=night?'#b89165':'#e4cda2',wood=night?'#614234':'#975d43',skyline=night?'#132c37':'#355254'
+ const bridge=local==='pingxi',port=region===12||region===16,lanes=terrain15==='city'
+ const cord=(x,y,w,no=10)=>g(x,y,1,l('M0 0q'+w/2+' 14 '+w+' 0',skyline,.9)+n(no+1,j=>g(w*j/no,28*j/no*(1-j/no),1,o(0,1,lit?3:1.6,'#ffd28225')+o(0,1,j%3?1.05:1.45,j%4?lamp17:red17))))
+ const reflect=(x,y,len,c)=>l(n(21,j=>'M'+(x+Math.sin(6.94*j)*j*.42-j*.29)+' '+(y+j*len/21)+'h'+(3+j%6+j*.46)),c,1.26)
+ const shade17=(x,y,z,shirt,child=false)=>g(x,y,z,e(1,0,9,1.2,shade)+l('M-2-11L-4-1M2-11L5-1',ink,3.3)+l('M-6-1h4M4-1h4',rim,1.1)+p('M-6-10L-5-20Q0-24 5-20L6-10Z',shirt)+o(0,-25,4.8,'#d7a17e')+p('M-5-24Q-7-32 2-30Q6-29 5-24L2-26L-4-23Z','#302a30')+l('M-5-18L-9-13M5-18L9-13',shirt,3)+l('M-4-20Q0-17 4-20',lamp17,1.4)+(wet?l('M8-13V-35',ink,1)+p('M-12-32Q6-49 21-32Z',red17):'')+(id===6&&child?g(10,-8,.57,lamp('福')):id===0||id===1?g(10,-3,.57,parcel):id===10?g(9,-14,.74,bouquet):id===3?o(9,-8,4,'#dd7b35'):''))
+ const lights17=id===0||id===1||id===6||id===15
+ const quai=(x,y,z,art)=>g(x,y,z,p('M-119-2H49L90 22H-157Z',wood)+l('M-118-2H49M-126 3H57M-134 9H68M-150 17H80',rim,.9)+l(n(7,j=>'M'+(-107+j*25)+' -2l'+(j*5-17)+' 24'),shade,1)+l('M-99-3V-26M-58-3V-26M-18-3V-26M24-3V-26M-120-25H32M-120-17H32',skyline,2.4)+l('M-120-26H32',rim,1)+(lights17?cord(-95,-25,118):'')+art)
+ const oldTown=(x,y,z,j)=>g(x,y,z,b(-23,-35,46,35,j%2?wood:skyline)+p('M-28-32L-20-43H20L28-32Z',ink)+l('M-26-32H26M-22-37H22M-18-41H18',rim,.84)+b(-17,-25,34,21,lit?'#d19352':'#89614e')+l('M-11-25V-3M0-25V-3M11-25V-3M-17-19H17',ink,2)+b(-23,-29,46,4,red17)+g(-17,-21,.49,lamp('福')))
+ const z17=phone?.84:1
+ if(bridge){
+   front+=b(0,Y-6,W,97,skyline)+n(2,j=>g(C,Y+3,1,p('M-530 0V-115L-250-94L-190-124L-108-88L-51-90L20-46L126-86L215-65L540-137V0Z',j?tone[3]:tone[2]).replace('<path','<path transform="translate(0 '+(j?18:-5)+')"')))+
+   n(Math.ceil(W/40)+1,j=>g(j*41,Y+6,1,(j%3?b(-19,-46,38,34,j%2?skyline:wood)+b(-21,-48,42,3,ink)+n(3,u=>b(-15+11*u,-44,7,8,(j+u)%3?'#ce935c':ink)):'')+oldTown(0,0,[.84,.96,1.05,.92][j%4],j)))+
+   p('M0 '+(Y+15)+'H'+W+'V'+H+'H0Z',night?'#443d3a':'#89715a')+
+   g(C,Y+9,1,n(10,j=>l('M'+(-6-j*j*1.15)+' '+(.85*j*j)+'h'+(14+j*j*1.8),wood,2+j*.48))+l('M-2 0L-79 82M4 0L52 82',rim,2.4)+l('M-106 8L-118 80M99 10L137 80',shade,1)+l(n(6,j=>'M-550 '+(15+j*j*2.4)+'h1100'),shade,.8)+l(n(48,j=>'M'+((j*53)%320-160)+' '+((j*7)%75)+'l3 1'),rim,.5))+
+   n(2,j=>g(C+(j?121:-115),Y+41,1.48,oldTown(0,0,1,j)+b(-14,-37,28,7,wood)+word(j?'茶　行':'平　溪',0,-31,6,milk)+l('M-24 1H24M-27 3H27',rim,1.2)+g(19,-16,.58,lamp('福'))))+
+   n(2,j=>g(C+(j?168:-166),Y+56,1,l('M0 0V-108M-13-94H13M-11-87H11',ink,3)+l('M1-106V-2',rim,.65)+l('M-10-91q-50 15-145-5M10-91q65 18 164 1',skyline,1)))+
+   n(2,j=>g(C+(j?125:-130),Y+77,1,b(-23,-12,46,12,wood)+n(8,k=>e(k*6-21,-11,5,4,k%2?red17:jade))))+cord(C-118,Y-42,240,19)+shade17(C+56,Y+55,1.04,ink)+shade17(C+74,Y+56,.77,wine,true)
+ }
+ if(local==='yanshui'){
+   front+=g(C,Y+54,z17,e(0,0,77,8,shade)+b(-39,-46,78,44,wine)+l(n(8,j=>'M-38 '+(-44+j*5.4)+'h76'),gold,1)+l(n(12,j=>'M'+(-35+6.4*j)+'-46v42'),ink,1.3)+b(-43,-48,86,6,wood)+b(-28,-62,56,16,red17)+word('鹽 水',0,-50,12,milk)+l('M-36-42V0M36-42V0',ink,4)+
+     (lit&&!storm?n(2,j=>g(0,-19,1,n(27,u=>{let x=(j?1:-1)*(58+(u*37)%86),y=-66+(u*57)%91;return l('M'+(j?36:-36)+' '+(-u%17)+'Q'+x*.79+' '+(y-5)+' '+x+' '+y,u%3?'#ffa353ad':'#fff0bd',.6)+o(x,y,1.34,milk)})+e(j?56:-56,-10,69,26,'#f4ac632b'))):''))
+   front+=l('M0 '+(H-14)+'h'+W,ink,4)+n(Math.ceil(W/32),j=>b(j*32,H-16,4,17,ink))
+ }
+ if(!trio&&!bridge&&local!=='yanshui'){
+   const x=county%2?W-52:48,y=H-9
+   const merry=id===0
+   const size17=[0,1,2,3,4,7,9,10,12,13,15,17,18].includes(id)
+   const stand=shade17(0,0,.94,night?'#3d5664':skyline)+(id===10||id===12||id===6||id===3?shade17(14,0,.64,red17,true):[2,7,13,15].includes(id)?shade17(16,0,.92,red17):'')
+   if(lanes&&[1,2,3,4,7,9,11,17,18].includes(id))front+=g(0,H,1,p('M0-48H73L124 0H0Z',skyline)+l('M0-49H73L126 0',rim,2)+l('M5-47V-72M70-47V-72M0-68H70',wood,2))
+   if(coast&&id!==11){
+     if(id===2&&night&&!wet)front+=reflect(C-36,Y+12,37,'#fce8ba91')
+     if(lights17||size17||id===6)front+=quai(55,H-12,.9,(merry||id===6?g(13,-34,1,l('M0 34V-30H-16',ink,2)+g(-13,-18,1,lamp('福'))):'')+(id===6?shade17(-18,0,.94,red17,true):''))
+     if(![2,4,7,9,17,18].includes(id)&&size17)front+=g(78,H-10,.79,stand)
+   }else if(lanes&&size17){
+     front+=b(0,H-19,W,19,night?'#444951':'#a79b88')+b(0,H-20,W,2,rim)+l(n(Math.ceil(W/32),j=>'M'+j*32+' '+(H-18)+'l-5 19'),shade,1)+g(W-61,y,.85,stand)
+   }else if(!coast&&size17&&id!==12){
+     front+=g(W-41,y,.92,e(0,0,44,6,shade)+stand)
+   }
+   if([1,6,0].includes(id)&&!coast&&!lanes&&!merry){
+     front+=g(x,Y+40,.9,l('M0 0V-75L23-75M0-61L14-75',ink,2.6)+g(18,-59,1.28,lamp('春福'[+(id===6)]))+pool(18,-3,24,6))
+   }
+   if(lights17&&lanes)front+=cord(C-125,Y-23,69,9)+cord(C+65,Y-20,75,10)
+   if([0,1,6,15].includes(id)&&[14,19,24,34,35,20,21].includes(region))front+=g(C,Y+9,z17,n(4,j=>g([-63,-35,35,63][j],-23,.58,lamp(id===1?'春':'福'))))
+   if(merry&&!coast&&region!==7){
+     front+=g(30,H-12,.9,p('M-3 0V-16H3V0Z',wood)+n(5,j=>g(0,-79+j*13,.6+j*.24,p('M0-19L-21 10Q-8 8 0 13Q7 8 21 10Z',j%2?jade:skyline)+cord(-14,3,28,5)))+p('M0-104L2-99L8-99L3-95L5-89L0-92L-5-89L-3-95L-8-99L-2-99Z',lamp17))
+   }
+   if(merry&&region===7){
+     front+=g(C,Y+8,z17,cord(-20,-22,69,8)+cord(51,-22,69,8)+g(-90,-7,.9,o(0,0,8,jade)+o(0,0,5,ink)+n(7,j=>o(7*Math.sin(j*.9),7*Math.cos(j*.9),1.4,lamp17))+p('M0 4l6 6-6-1-6 1Z',wine)))+oldTown(C-(phone?135:184),Y+34,1.05,1)
+   }
+   if(merry&&region===18)front+=g(C,Y+14,z17,l('M-110-50Q-56-87 0-52Q52-20 108-63',lamp17,1.6)+e(0,14,81,8,'#c1b49090')+n(6,j=>e(j*26-65,14,6,4,'#fff2c490')))
+   if(merry&&port)front+=g(C,Y+8,z17,cord(-12,-17,123,14)+l('M-12-17V13M111-17V14',ink,1.3))
+   if(lights17&&region===8)front+=g(0,Y,1,l('M'+(W-89)+' 80V-35M'+(W-4)+' 80V-35',ink,2)+cord(W-89,-35,85,11))
+   if(id===2&&region===5)front+=g(C+4,Y+12,1,l('M-17 12Q0 17 21 10L15 17H-13Z',rim,2)+l('M3 11L21 22',wood,1.5))
+   if([1,6,11].includes(id)&&!coast&&region<15&&region!==7){
+     front+=oldTown(W-32,Y+53,.95,1)
+   }
+   // Small, site-specific props. Reuse the existing foreground, pier or building.
+   if(lights17||id===2){
+     const lightPost=(x,y)=>g(x,y,1,l('M0 0V-42l10-4',skyline,2)+pool(10,-40,13,14)+o(10,-40,3.2,lamp17))
+     if(region===0)front+=g(C+64,Y+32,.69,p('M-24-5H19L13 2H-18Z',wood)+l('M-13-6V-27L13-6',skyline,1.5)+cord(-13,-25,28,5)+reflect(0,4,12,'#ffe1a65c'))
+     if(region===1)front+=n(5,j=>g(C-79+j*28,Y+43+j%2*10,.73,e(0,3,11,2,shade)+p('M-12-3L0 0L12-3L6 4H-6Z',red17)+o(0,-5,4,lamp17)+pool(0,-5,14,10)))
+     if([2,3,4,6].includes(region)){
+       const rural=['#d7a06b','#f2e1b7','#faf0d6','#e5bc62'][[2,3,4,6].indexOf(region)]
+       front+=g(C+81,Y+31,.87,b(-19,-21,38,21,wood)+p('M-25-20L-11-33H12L26-20Z',skyline)+b(-14,-16,11,13,lamp17)+b(3,-16,11,13,lamp17)+l('M-8-16v13m17 0v-13',wood,1)+cord(-22,-21,44,7)+n(10,j=>g(j*6-30,j%3*3,.6,region===6?l('M0 0q-1-14 5-17m-2 3l-3-3',rural,2):flower(0,0,1,rural))))
+     }
+     if(region===9)front+=g(W-82,H-10,1,l('M-24 0V-35H24V0',wood,2)+cord(-24,-35,48,6)+p('M-30-35L0-54L30-35Z',red17)+b(-20,-16,40,15,wood)+b(-21,-18,42,3,rim))
+     if(region===10)front+=g(8,H-13,1,l('M0 0V-66H8L13-59',skyline,3)+o(13,-57,3,lamp17)+pool(13,-57,16,19))
+     if(region===13||region===36)front+=g(12,H-9,.94,l('M0 0V-74',ink,2)+p('M0-73L32-65L0-58Z',red17)+p('M1-57L22-51L1-47Z',gold))
+     if(region===14)front+=g(C,Y+9,z17,cord(-66,-33,132,22)+l('M-66-33V0M66-33V0',ink,2))
+     if(region===17)front+=g(C,Y+8,z17,cord(-144,-5,114,13)+cord(-30,-5,166,19))
+     if(region===19)front+=g(C,Y+8,z17,n(7,j=>g(j*16-48,-31,.54,lamp(id===1?'春':'福'))))
+     if(region===20||region===21)front+=lightPost(6,H-10)+g(C-20,Y+7,z17,cord(-61,-15,43,8)+cord(28,-15,57,9))
+   }
+   if(merry&&coast)front+=g(25,H-18,.7,parcel)+g(67,H-37,.7,n(12,j=>o(11*Math.sin(.524*j),11*Math.cos(.524*j),3.4,j%2?jade:'#508073'))+p('M0 8l-8 7h16Z',wine))
+   if(lights17&&port)front+=reflect(C+52,Y+42,21,'#ffcc8077')
+ }
+
+
  if(id===6){
    def('rice16',lamp('福'))
    if(local==='bsk'){
@@ -3718,13 +3799,14 @@ function festival15({id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,
      if(lit)front+=n(14,j=>e(ax+Math.sin(j*6.9)*26,ay+9+j*2.8,3+j%6,.75,'#fac4787a'))
      if(!wet&&night)front+=o(C+112,Y-109,20,'url(#moon)')+pool(C+112,Y-109,48,48)
    }
-   if(local==='pingxi')front+=n(8,j=>g(18+j*(W-40)/8,Y-62-46*Math.sin(j*8),.5+j%3*.2,pool(0,0,24,24)+p('M-9-13Q0-18 9-13L6 0L3 6H-3L-6 0Z','url(#silk16)')+b(-3,5,6,2,wine)))
+   if(local==='pingxi'&&!storm)front+=n(8,j=>g(18+j*(W-40)/8,Y-62-46*Math.sin(j*8),.5+j%3*.2,pool(0,0,24,24)+p('M-9-13Q0-18 9-13L6 0L3 6H-3L-6 0Z','url(#silk16)')+b(-3,5,6,2,wine)))
    if(local==='bagua')front+=n(3,j=>use('rice16',C-87+j*36,Y-14,.69))
    prop=hand(l('M0 0L-2 6',ink,1)+use('rice16',-2,11,.71))
  }
 
  if(id===0){
-   front+=pool(32,Y+42,65,18)+bank(36,H-11,.94,parcel+g(16,1,.68,parcel))+n(9,i=>o(23+15*Math.cos(i*4),Y-54+i*10,2,i%2?wine:gold))
+   if(trio)front+=pool(32,Y+42,65,18)+bank(36,H-11,.94,parcel+g(16,1,.68,parcel))+n(9,i=>o(23+15*Math.cos(i*4),Y-54+i*10,2,i%2?wine:gold))
+   if(!trio&&!coast)front+=g(20,H-8,.78,parcel)
    prop=g(0,-10,.69,parcel)+l('M17-44Q21-39 29-43L32-36',wine,3)
  }
  if(id===1){
@@ -3752,11 +3834,12 @@ function festival15({id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,
    front+=n(local?32:8,j=>g(j%2?W-9-j*2.4:6+j*2.4,H-2-j%3,1,l('M0 0l5 -22',jade,1.3)+e(1,-10,6,2.5,jade)+use('petal16',5,-20-j%4,.5+.7*Math.sin(j*7)**2)))
  }
  if(id===5)front+=n(8,j=>g(W-5-j*6,Y+87,1,l('M0 0Q-1-19 8-39',gold,1.2)+n(5,k=>e(7-k,-39+3*k,2,3,'#f2d89e'))))
- if(id===11&&region!==24&&!sea){
+ if(id===11&&region!==24&&!coast){
    const sachet=g(0,0,1,l('M0-12V-4M0 5V12',gold,1)+p('M-6 0L0-6L6 0L0 6Z',wine)+o(0,0,2,milk))
    front+=g(W-20,H-12,1,l('M0 0V-71H-31',ink,3)+l('M0-56L-15-71',ink,1.5)+n(5,j=>t(-13,-68,j*12-18,p('M0 0Q-12 19 1 34Q4 11 0 0',j%2?jade:'#748e4a')))+g(-26,-53,1.2,sachet))
  }
  if(id===11){
+   if(coast)front+=quai(28,H-9,.62,'')
    const dumpling=p('M-13 0L0-20L13 0Z','#648344')+p('M-13 0L0-20L2 0Z','#39583d')+l('M-8-8L7-8M1-18L3 0','#f4dc97',1.4)
    front+=bank(27,H-7,1,n(8,j=>t(0,-10,j*12-40,p('M0 0Q-12-28 2-51Q6-31 0 0',j%2?jade:'#759151')))+dumpling+g(17,-1,.72,dumpling)+l('M-16-4Q9 0 28-5','#c19048',6))
    prop=l('M-5-25L0-18L6-25',gold,.9)+p('M0-20l4 4-4 5-4-5Z',wine)+l('M0-12v4',gold,1)
@@ -3768,10 +3851,10 @@ function festival15({id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,
  if(local==='grape')front+=n(3,j=>g(16+j*31,Y+48+j*6,.85,l('M0-29V0',ink,2)+p('M0-10l-18-4 3-14 11 4 4 11 9-11 10 5-6 10',jade)+n(4,k=>n(4-k,i=>o((i-(3-k)/2)*7,k*6-4,4.2,i%2?'#644d6f':'#504365')))))
  if(local==='balloon')front+=n(3,j=>g(C-112+j*39,Y-101+j%2*21,.62,pool(0,0,36,38)+e(0,0,21,25,wine)+e(0,0,13,25,milk)+e(0,0,6,25,gold)+l('M-10 21L-4 34H4L10 21',ink,1.3)+b(-5,33,10,6,ink)))
  if(local==='bay')front+=g(C,Y-3,phone?.8:1.35,l('M-166 0H166M-132 0Q0-83 132 0',gold,2)+n(25,j=>l('M'+(j*10-120)+' 0v'+(-41*(1-((j-12)/13)**2)),'#dcb383',1)))
- if((local==='bay'||local==='yanshui'||id===14||id===15||id===1&&spring<2)&&minutes>=1080&&!storm){
-   front+=n(3,j=>g(j===1?W-55:44+j*40,Y-101-j%2*18,[1,.76,.48][j],pool(0,0,62,62)+n(16,i=>t(0,0,i*22.5,l('M0-6q-4-17 0-30m0-3v-2',j%2?'#f7bba1':gold,.9)+o(0,-38,.95,milk)))))
+ if((local==='bay'||id===14||id===15||id===1&&spring<2)&&minutes>=1080&&!storm){
+   front+=n(3,j=>g(j===1?W-55-county%4*12:38+county%4*9+j*40,Y-97-j%2*18-county%3*6,[1,.76,.48][j],pool(0,0,62,62)+n(16,i=>t(0,0,i*22.5,l('M0-6q-4-17 0-30m0-3v-2',j%2?'#f7bba1':gold,.9)+o(0,-38,.95,milk)))))
    if(sea)front+=n(22,j=>e(43+17*Math.cos(j*3.4),Y+10+3*j,3+j%7,.7,'#f2ba7799'))
-   if(local==='tower')front+=g(C,Y-102,1,n(7,j=>t(0,0,j*24-72,l('M0 0Q-7-25 3-38',gold,1))))
+   if(local==='tower')front+=g(C+28*z17,Y+8+6*z17,z17*(phone?.83:1.06),n(4,q=>g(0,-36-q*19,1,n(2,h=>n(7,j=>t(h?10:-10,0,(h?1:-1)*(27+j*11),l('M0 0q-3-12 0-'+(17+q*4+j%3*2),j%2?gold:milk,.92)+o(0,-20-q*4-j%3*2,1,milk))))))+pool(0,-82,64,75))
  }
  if([2,15].includes(id))prop=l('M-36-22q-5-4-6-13','#ffcb9c',3.1)+o(-42,-35,2.1,'#ffcb9c')+l('M-42-35l-3-3','#ffcb9c',1.4)
  return {front:'<g data-edition="'+(local||id)+'"><defs>'+defs+'</defs>'+front+'</g>',prop}
@@ -4057,7 +4140,7 @@ function pair70(k,temp,t,station,weather=''){
  const foot=document.createElement('small');foot.textContent=(same?hm(cur.t):hm(cur.t)+' ／ '+hm(val.t))+' · 鄰近測站實測';
  const hour=new Date(now+8*H).getUTCHours(),commute=prefs.commute80!==false&&hour>=16&&hour<21&&prefs.roles?.[k]?.includes(roles[2])&&prefs.roles?.[n]?.includes(roles[0]);
  const note=prefs.voice==='warm'&&Math.abs(d)>=2?(prefs.alias[n]||places[n][1])+'比'+(prefs.alias[k]||places[k][1])+(d<0?'涼':'暖')+Math.abs(d).toFixed(1)+'°。'+(d<0&&val.temp<22?'往那裡去，帶件外套。':'出門前，看看兩邊的氣溫。'):Math.abs(d)>=1?places[n][1]+(d<0?'涼':'暖')+'了 '+Math.abs(d).toFixed(1)+'°。':Math.max(cur.temp,val.temp)<18?'兩地都涼，出門多帶件外套。':Math.min(cur.temp,val.temp)>=30?'兩地都熱，路上記得補水。':'兩地氣溫相近。';
- el.append(line,document.createElement('br'),prefs.voice==='warm'&&(val.rain||cur.rain)?(prefs.alias[val.rain?n:k]||places[val.rain?n:k][1])+'近站有雨，出門記得帶傘。':prefs.voice==='warm'&&route80(n)&&hour<11?'上班前，'+(val.temp<18?'帶件外套再出門。':val.temp>=30?'水壺裝滿再出門。':'留點時間吃早餐。'):prefs.voice==='warm'&&commute?'下班回家，'+(val.temp<18?'記得把外套穿暖。':'路上慢慢走。'):note,foot);
+ el.append(line,document.createElement('br'),prefs.voice==='warm'&&(val.rain||cur.rain)?(prefs.alias[val.rain?n:k]||places[val.rain?n:k][1])+'近站有雨，出門記得帶傘。':prefs.voice==='warm'&&route80(n)&&hour<11?'上班前，'+(val.temp<18?'帶件外套再出門。':val.temp>=30?'水壺裝滿再出門。':'早餐吃了嗎？'):prefs.voice==='warm'&&commute?'下班回家，'+(val.temp<18?'記得把外套穿暖。':'路上慢慢走。'):note,foot);
 }
 $('commute80').checked=prefs.commute80!==false;
 $('commute80').onchange=e=>{prefs.commute80=e.target.checked;store();pair70(active)};
@@ -4079,25 +4162,22 @@ function restPlan10(d){
  const day=Math.floor(+d/86400000),week=d.getUTCDay(),now=breaks10.get(day),next=breaks10.get(day+1),h=d.getUTCHours();
  const weekend=week===0||week===6;
  let cue='';
- if(next?.i===0)cue=next.len>=3?'明天開始連休'+'〇一二三四五六七八九'[next.len]+'天，'+(h<12?'想到就開心。':h<17?'手邊的事慢慢收尾。':'今晚鬧鐘可以先關了。'):'明天'+next.title+'放一天，'+(h<17?'留點時間給自己吧。':'今晚可以慢慢來。');
+ if(next?.i===0)cue=next.len>=3?'明天開始連休'+'〇一二三四五六七八九'[next.len]+'天，'+(h<12?'想到就開心。':h<17?'快放假啦！':'今晚鬧鐘可以先關了。'):'明天'+next.title+'放一天，'+(h<17?'明早想睡到幾點？':'今晚想看哪一部？');
  else if((now||weekend)&&h>=19&&!next&&week!==5&&week!==6&&d.getUTCFullYear()<=2027)cue='明天要上班了，鬧鐘設好就早點睡吧。';
  return {cue,weekend,now,week};
 }
-const rest10=[
- ['今天是週日，想賴床就再躺一下。','今天這頓飯，慢慢吃就好。','泡杯茶吧，坐著發呆也很好。','晚餐簡單吃，留點時間給自己。','今晚留給自己，舒服地看場電影吧。'],
- ['難得週六，不用急著起床。','睡飽了嗎，慢慢吃頓早午餐吧。','這週辛苦了，想睡就瞇一下吧。','今天就到這裡吧，放首喜歡的歌。','把手機放一旁，舒服地躺一會吧。']
-];
+
 const notes10={
 '元旦':'新年第一天，睡飽再起床吧。|新年第一餐，吃點喜歡的。|新年走春去，找條小路散步吧。|今年第一個傍晚，一起看天色吧。|新年第一晚，好好睡一覺。',
 '春節':'新年快樂，先抓把糖吃吧。|過年圍一桌，慢慢吃慢慢聊。|走春走累了，剝顆橘子歇歇。|聞到年菜香了嗎，回家吃飯囉。|過年難得聚在一起，再聊一會吧。',
 '元宵節':'早安，今天想吃哪種湯圓？|元宵吃飽了，留點肚子給湯圓。|下午先歇歇，晚上再去看花燈。|天快暗了，一起去看花燈吧。|花燈看完了嗎，來碗熱湯圓吧。',
-'情人節':'情人節早安，一起吃早餐吧。|今天約個午餐，兩個人慢慢吃。|路過花店，挑一朵喜歡的吧。|情人節的晚餐，吃巷口那家也好。|今晚多走一站，牽著手慢慢走。',
-'清明節':'清明這天，出門別太趕。|清明聚在一起，聊聊從前的事。|泡杯茶吧，想念的人慢慢想。|清明回程，路上慢慢來。|想起誰了嗎，今晚留點時間想他。',
+'情人節':'情人節早安，一起吃早餐吧。|今天約個午餐，兩個人慢慢吃。|今天花店是不是特別熱鬧？|情人節的晚餐，吃巷口那家也好。|今晚多走一站，牽著手慢慢走。',
+'清明節':'清明這天，出門別太趕。|清明節，你家午餐有潤餅嗎？|清明午後，來杯茶嗎？|清明回程，路上慢慢來。|清明回來，晚餐吃了嗎？',
 '勞動節':'勞動節放假，睡到自然醒吧。|難得放假，早午餐慢慢吃。|放假的午後，睡個午覺也好。|假日的傍晚，去巷口買點好吃的。|辛苦了，今晚窩在沙發看部電影吧。',
-'母親節':'母親節早安，今天換我們買早餐。|和媽媽吃頓飯，多聊一會兒。|買份媽媽愛吃的，陪她喝下午茶。|今天的碗，換我們來洗吧。|想跟媽媽說的話，今晚就說吧。',
+'母親節':'母親節早安，今天換我們買早餐。|和媽媽吃頓飯，多聊一會兒。|買份媽媽愛吃的，陪她喝下午茶。|今天的碗，換我們來洗吧。|母親節的蛋糕還有剩嗎？',
 '端午節':'端午早安，粽子蒸好了嗎？|端午正中午，要不要試試立蛋？|粽子吃飽了，起來走走吧。|晚餐的粽子，想配哪一碗湯？|端午的夜裡，留顆粽子明早吃。',
-'父親節':'爸爸喜歡的早餐，今天換你買。|父親節吃飯，點道爸爸愛吃的。|陪爸爸泡壺茶，聽他聊聊近況。|父親節晚餐，陪爸爸多坐一會。|有空打通電話，跟爸說聲節日快樂。',
-'七夕':'七夕早安，傳句早安給想念的人。|七夕的午餐，一起分份甜點吧。|七夕午後，買兩杯喜歡的飲料。|七夕一起吃晚餐，去哪裡都好。|七夕的晚上，陪我走一小段吧。',
+'父親節':'爸爸喜歡的早餐，今天換你買。|父親節吃飯，點道爸爸愛吃的。|陪爸爸泡壺茶，聽他聊聊近況。|父親節晚餐，陪爸爸多坐一會。|今天有聽到爸爸的冷笑話嗎？',
+'七夕':'七夕早安，早餐一起吃嗎？|七夕的午餐，一起分份甜點吧。|七夕午後，買兩杯喜歡的飲料。|七夕一起吃晚餐，去哪裡都好。|七夕的晚上，陪我走一小段吧。',
 '國慶日':'雙十放假，今天慢慢起床。|國慶假日，找間小店吃午餐吧。|雙十午後，想去哪裡走走？|國慶的傍晚，找個地方等煙火吧。|國慶煙火，在家一起看也好。',
 '中秋節':'中秋早安，切塊月餅配杯茶。|中秋聚一桌，記得留點肚子。|中秋午後，剝顆柚子分著吃。|忙著烤肉，也記得坐下來吃幾口。|中秋夜，找個人一起看月亮吧。',
 '萬聖節':'萬聖節早安，口袋放顆糖吧。|午餐後來顆糖，今天萬聖節嘛。|今晚要扮什麼，想好了嗎？|天快黑囉，討糖的小鬼要來了。|不給糖就搗蛋，你拿到幾顆了？',
@@ -4137,52 +4217,46 @@ function holidays10(d){
  holidayCache10={day,names,stage};return names;
 }
 const work12=[
- ['週一睡不飽吧，先吃點早餐再出發。','今天事情多嗎？先做一件就好。','早餐吃了沒？今天也幫你加油。','上班路上慢慢來，別急著趕。','再忙一天就週末了，早餐吃好一點。','新的一週，先把咖啡喝完再忙。','今天也陪你上班，一件一件慢慢來。','一週過一半了，今天也要吃早餐喔。','快到週末了，今天也一起加油吧。','星期五啦，帶點好心情去上班吧。','週一慢慢暖身，先從好上手的做起。','手邊的事排好就好，別給自己太多壓力。','週三了，給自己買杯喜歡的吧。','今天有點累也沒關係，慢慢做就好。','週五早安，今天也祝你順順的。'],
- ['忙一個早上了，先去吃飯吧。','午餐想吃什麼，今天換點口味吧。','工作先放一下，趁熱把飯吃完。','吃飽了嗎，還有空就瞇一下。','週五午餐，找同事一起吃點好的。','再忙也要吃飯喔，別只喝咖啡。','早上辛苦了，午休好好歇一下。','訊息晚點再回，先吃口熱的。','午餐慢慢吃，下午再一起加油。','這週忙很久了吧，午餐加顆蛋吧。'],
- ['週一下午容易睏，喝口水再繼續吧。','卡住了嗎？起來晃晃再想。','這週過一半啦，吃塊餅乾歇一下。','今天已經做了不少，喘口氣再忙。','快到週末了，手邊的事慢慢收尾。','事情多就慢慢排，先顧好自己。','肩膀放鬆一下，別一直盯著螢幕。','今天也辛苦了，喝口茶再繼續吧。','再忙也歇一下，我幫你加油。','週五下午啦，晚餐想吃什麼？','一件一件來，我知道你很努力了。','忙到忘了喝水嗎，現在喝兩口吧。','剩下的慢慢做，先伸個懶腰。','再一下就下班了，今天辛苦啦。','這週辛苦你了，晚上好好吃一頓。'],
- ['週一辛苦了，晚餐吃點熱的吧。','準備下班了嗎，回家路上慢慢來。','忙完了就收工吧，今天做得很好了。','天色慢慢暗了，騎車小心喔。','這週辛苦了，下班就好好放鬆吧。','下班別急著趕，平安回家最重要。','還在忙嗎，記得留點時間吃飯。','工作先告一段落，回家歇一歇吧。','撐到下班了，今天真的辛苦了。','星期五下班啦，今晚想怎麼過？'],
- ['週一過完啦，今晚早點睡吧。','到家了嗎，先洗個熱水澡吧。','一週過一半了，今晚好好睡。','工作明天再想，先讓自己休息。','今晚不用趕了，挑部電影慢慢看。','今天過得還好嗎，累了就早點躺。','把鞋子脫掉，坐下來放鬆一下吧。','今天辛苦啦，晚餐有好好吃嗎？','明天的事明天說，今晚先睡飽。','又忙完一週了，明早多睡一點吧。']
+ ['週一早安，今天上班加油！','早安，今天也是咖啡開場嗎？','星期三了，這週過一半啦。','早安，再兩天就週末了。','星期五早安，快放假啦！','新的一週，早餐想吃什麼？','早安，今天上班一起加油！','早安，早餐店今天排得長嗎？','星期四早安，今天也加油！','星期五啦，週末有安排嗎？'],
+ ['星期一的午餐，吃麵還是吃飯？','到午休啦，便當打開了嗎？','午安，今天有人揪團訂飲料嗎？','中午了，附近有新開的店嗎？','週五午休啦，下午再加把勁！','午安，今天便當有加蛋嗎？','中午啦，今天吃哪一家？','今天的午休，想瞇一下嗎？','午餐時間到，有人一起吃嗎？','午安，這週最後一個上班日啦。'],
+ ['週一下午啦，咖啡還有嗎？','下午茶要鹹的還是甜的？','星期三下午，過半啦！','下午了，還有一點就下班囉。','再一個下午就放假了！','下午容易睏，咖啡派還是茶派？','下午好，今天工作還順嗎？','這個時間，剛好有點嘴饞。','今天下午有訂飲料嗎？','星期五下午了，週末快到啦。'],
+ ['星期一快過完了，晚餐吃什麼？','傍晚了，等等要去買晚餐嗎？','週三下班囉，今晚吃麵嗎？','快下班了，今天還順利嗎？','週五傍晚啦，今晚想吃哪一家？','傍晚了，快到家了嗎？','今天辛苦啦，晚餐有著落了嗎？','星期三啦，晚餐想加菜嗎？','明天就星期五啦。','週末到了，今晚不用看鬧鐘啦。'],
+ ['晚安，星期一過完啦。','晚餐吃得怎麼樣？','今天也辛苦啦，晚安。','明天就是星期五了。','今晚想看哪一部？','週一晚上，家裡的沙發特別舒服。','今天過得怎麼樣？','週三晚上啦，週末想睡多晚？','晚安，明早有想吃的早餐嗎？','星期五晚上，連宵夜都好吃。']
 ]
 const quiet12=[
- ['睡飽了嗎？還想睡就再躺一下。','今天不用趕，早餐慢慢吃。','被窩還很舒服吧，再躺五分鐘。','鬧鐘也放假了，今天睡到飽吧。'],
- ['早午餐想吃什麼，今天慢慢挑。','難得有空，坐下來慢慢吃。','吃飽再泡杯茶，不急著收拾。','肚子餓了嗎，煮碗麵加顆蛋吧。'],
- ['想睡就瞇一下，醒了再說。','泡杯茶吧，坐著發呆也很好。','今天不排行程，窩著也很舒服。','下午茶想吃什麼，留一口給我吧。'],
- ['晚餐簡單吃，留點時間給自己。','傍晚的風很舒服，靠窗坐一會吧。','今天休息夠了嗎，再偷懶一下吧。','天快黑了，晚餐想好沒？'],
- ['窩進沙發吧，今晚想看什麼？','今天過得開心嗎，晚安啦。','睡前聽首喜歡的歌，慢慢放鬆吧。','枕頭拍鬆一點，今晚好好睡。']
+ ['睡飽了嗎？','放假啦，早餐和午餐要一起吃嗎？','週末早安，被窩還舒服嗎？','今天的鬧鐘也放假了。'],
+ ['今天這餐算早餐，還是午餐？','午安，今天想吃家裡的還是外帶？','週末的午餐，吃飽就有點睏。','假日午餐，煮麵加顆蛋也不錯。'],
+ ['這個時間，剛好適合睡個午覺。','下午的沙發有點吸引人。','今天沒排行程，在家也舒服。','午覺睡到現在嗎？'],
+ ['晚餐簡單吃，想叫外送嗎？','天快黑了，晚餐想好沒？','週末傍晚，冰箱還有什麼菜？','晚餐想吃熱炒還是小火鍋？'],
+ ['沙發、零食，今晚看哪一部？','今天過得開心嗎？','晚安，今晚要開冷氣嗎？','這麼晚了，還有點想吃宵夜。']
 ]
+
+
 const holiday12={
 元旦:'新年早安，第一杯熱茶慢慢喝。|新年第一頓午餐，加點愛吃的吧。|新年的第一個下午，賴在沙發也好。|新年第一個傍晚，一起吃頓飯吧。|新年第一晚，祝你睡個好覺。',
 春節:'新年好，今天先吃塊年糕吧。|過年這一桌，想吃的都夾一點。|走春回來了嗎，坐下吃顆橘子。|年菜快上桌囉，洗手吃飯啦。|過年聚在一起，笑得開心就好。',
 元宵節:'元宵節到了，今天吃花生還芝麻？|中午吃飽了嗎，留點肚子吃湯圓。|晚點看花燈，先把湯圓煮起來。|花燈亮了，等我一起看喔。|湯圓剛煮好，小心燙嘴。',
 情人節:'情人節早安，早餐想吃哪一家？|今天午餐，想和你分一塊蛋糕。|情人節下午，幫你帶杯喜歡的。|今天約個晚餐，吃什麼都好。|情人節快樂，今天有你真好。',
-清明節:'清明回家，慢慢來就好。|難得坐在一起，聊聊小時候吧。|清明的午後，想起誰就聊聊他。|回程累了就歇歇，路上別趕。|今天想起的那些事，慢慢說給我聽吧。',
+清明節:'清明回家，慢慢來就好。|難得坐在一起，聊聊小時候吧。|下午了，潤餅還有剩嗎？|回程累了就歇歇，路上別趕。|今天回程還順利嗎？',
 勞動節:'今天放假，鬧鐘關了再睡吧。|難得不用趕，慢慢吃頓午餐吧。|勞動節的下午，好好補個眠吧。|放假的傍晚，晚餐簡單吃就好。|平常辛苦了，今晚就好好歇著。',
 母親節:'母親節早安，買份媽媽愛吃的吧。|今天陪媽媽，慢慢吃頓飯。|切塊蛋糕，陪媽媽聊一會吧。|今天換我們，準備媽媽愛吃的菜。|跟媽媽聊聊吧，說說今天的事。',
 端午節:'端午到了，早餐吃顆粽子吧。|粽子熱好了，趁熱吃喔。|粽子吃飽了，泡壺茶慢慢喝。|今天的粽子，是不是家裡的最香？|端午的晚上，一起收拾碗筷吧。',
-父親節:'父親節到了，爸的早餐你還記得嗎？|今天換你，夾道爸爸愛吃的菜。|陪爸坐一下，聽他說說最近的事。|父親節晚餐，慢慢吃慢慢聊。|爸還沒睡的話，跟他聊兩句吧。',
+父親節:'父親節到了，爸的早餐你還記得嗎？|父親節午餐，爸爸點哪一道？|陪爸坐一下，聽他說說最近的事。|父親節晚餐，慢慢吃慢慢聊。|爸還沒睡的話，跟他聊兩句吧。',
 七夕:'七夕早安，今天也想先跟你說聲嗨。|七夕的午餐，想和你一起吃。|下午想喝什麼，七夕我請客。|七夕的傍晚，等你一起吃飯。|今晚一起看星星，找不到也沒關係。',
-中秋節:'中秋早安，月餅切一半分你。|中秋聚餐，坐下來一起吃吧。|來顆柚子吧，我剝給你吃。|中秋烤肉，先留兩串給自己。|中秋快樂，來窗邊看看月亮吧。',
-國慶日:'雙十放假，今天睡飽再起床。|國慶日的午餐，吃點喜歡的吧。|雙十午後，泡杯茶歇一會。|國慶晚餐，早點吃完等煙火。|國慶煙火，窩在沙發一起看吧。',
+中秋節:'中秋早安，月餅切一半分你。|中秋聚餐，坐下來一起吃吧。|來顆柚子吧，我剝給你吃。|你家烤肉有配吐司嗎？|中秋快樂，來窗邊看看月亮吧。',
+國慶日:'雙十放假，今天睡飽再起床。|國慶日的午餐，吃點喜歡的吧。|雙十午後，泡杯茶歇一會。|雙十晚餐，你家今天加菜嗎？|國慶煙火，窩在沙發一起看吧。',
 萬聖節:'萬聖節早安，今天帶顆糖吧。|午餐吃完，來顆萬聖節的糖吧。|要扮小鬼嗎，先練個鬼臉吧。|南瓜燈亮了，糖果準備好了嗎？|今天討到糖了嗎，留一顆給我吧。',
 聖誕節:'聖誕快樂，今天早餐加杯熱可可。|聖誕午餐，一起加點甜的吧。|聖誕節的下午，來塊餅乾吧。|聖誕樹亮了，一起看一會吧。|聖誕快樂，今晚想和你待在家。',
-跨年夜:'今年最後一天，早餐慢慢吃。|今年最後一頓午餐，想吃哪一家？|今年就快過完了，你辛苦啦。|跨年晚餐，吃飽再等倒數吧。|快十二點了，明年也要一起喔。'
+跨年夜:'今年最後一天，早餐慢慢吃。|今年最後一頓午餐，想吃哪一家？|今年就快過完了，你辛苦啦。|跨年晚餐，吃飽再等倒數吧。|今晚等倒數，還是先睡？'
 }
-// Five weekday groups per time slot keep the rotation stable for a whole day.
-;[
- ['早安，早餐吃了再忙吧。','出門前喝口水，今天也一起加油。','忙到週三了，早上先吃點喜歡的。','今天也陪你，慢慢把事情做好。','星期五啦，早餐加顆蛋吧。'],
- ['午休囉，放下手機好好吃飯。','今天想吃什麼？挑你喜歡的吧。','上午辛苦了，吃完飯瞇一下吧。','先去吃飯吧，工作等一下再忙。','這週快忙完了，午餐吃頓好的。'],
- ['下午了，起來伸個懶腰吧。','忙到現在，水杯還有水嗎？','下午茶時間，留塊餅乾給自己。','再忙也歇一下，肩膀放鬆一點。','星期五下午了，喝口茶再收尾吧。'],
- ['今天辛苦了，回家慢慢吃晚餐。','下班路上別趕，平安到家就好。','今天忙夠了，回家歇歇吧。','忙了一整天，晚餐吃點熱的。','這星期辛苦啦，今晚好好放鬆。'],
- ['今天已經做很多了，早點休息吧。','洗個熱水澡，今天就忙到這裡。','忙了一整天，給自己留點時間。','先把工作放一邊，今晚好好睡。','終於到晚上了，今晚慢慢過。']
-].forEach((lines,i)=>work12[i].push(...lines))
-;['早上不用趕，再賴一下床吧。','今天慢慢吃，飯後再睡個午覺。','下午沒安排也好，讓自己歇一下。','晚餐簡單吃，今晚多陪陪家人。','今晚把時間留給自己，舒服就好。'].forEach((line,i)=>quiet12[i].push(line))
+
 function warm12(name,slot,day,round,wx){
  const pick=a=>a[round%a.length]
  if(/雨/.test(wx)){
  const wetPick=a=>a[(round+day)%a.length]
  if(holiday12[name])return name+'，'+pick(['雨傘記得帶著喔。','下雨了，路上慢慢走。','雨天在家也很舒服。'])
  if(name!=='日常')return wetPick(['雨聲正好，窩著休息一下吧。','外面在下雨，再躺一下也好。','雨天不趕行程，慢慢喝杯茶吧。'])
- return wetPick([['下雨了，上班路上慢慢來。','雨傘帶了嗎？騎車小心喔。','早上就下雨了，鞋子別弄濕囉。','慢慢騎喔，到了再回訊息就好。','今天帶把大傘吧，別淋濕了。','聽到雨聲了嗎？包包放條小毛巾。'],['午休出去買飯，別忘了帶傘。','外頭還在下雨，午餐吃點熱的吧。','午休還在下雨，揪同事一起訂飯吧。','先把傘晾好，午餐趁熱吃。','雨天吃碗湯麵，暖暖胃吧。','午休這場雨，剛好陪你瞇一下。'],['雨天容易想睡，起來喝口水吧。','雨還沒停，先喝杯熱茶吧。','窗外下著雨，下午茶想吃什麼？','雨天的下午，想喝杯熱拿鐵嗎？','今天忙到現在，聽聽雨聲歇一下。','先把手邊的忙完，雨大就晚點走。'],['下班遇到雨，慢慢騎就好。','回家路上有雨，鞋子濕了記得換。','還在下雨嗎？等小一點再走。','下班了，別把傘留在公司喔。','路有點滑，慢慢走就好。','雨這麼大，晚餐在附近吃吧。'],['外頭有雨，回到家就洗個熱水澡吧。','雨聲陪你，今晚好好睡。','到家了嗎？濕衣服先換下來。','今晚還有雨，窗戶記得關好。','外頭下著雨，窩在家裡真舒服。','淋到雨了嗎？快把頭髮擦乾。']][slot])
+ return wetPick([['下雨了，上班路上慢慢來。','雨傘帶了嗎？騎車小心喔。','早上就下雨了，鞋子別弄濕囉。','慢慢騎喔，到了再回訊息就好。','今天帶把大傘吧，別淋濕了。','聽到雨聲了嗎？包包放條小毛巾。'],['午休出去買飯，別忘了帶傘。','外頭還在下雨，午餐吃點熱的吧。','午休還在下雨，揪同事一起訂飯吧。','外面有雨，午餐有叫外送嗎？','雨天吃碗湯麵，暖暖胃吧。','午休這場雨，剛好陪你瞇一下。'],['雨天容易想睡，起來喝口水吧。','雨還沒停，先喝杯熱茶吧。','窗外下著雨，下午茶想吃什麼？','雨天的下午，想喝杯熱拿鐵嗎？','今天忙到現在，聽聽雨聲歇一下。','先把手邊的忙完，雨大就晚點走。'],['下班遇到雨，慢慢騎就好。','回家路上有雨，鞋子濕了記得換。','還在下雨嗎？等小一點再走。','下班了，別把傘留在公司喔。','路有點滑，慢慢走就好。','雨這麼大，晚餐在附近吃吧。'],['外頭有雨，回到家就洗個熱水澡吧。','雨聲陪你，今晚好好睡。','到家了嗎？濕衣服先換下來。','今晚還有雨，窗戶記得關好。','外頭下著雨，窩在家裡真舒服。','淋到雨了嗎？快把頭髮擦乾。']][slot])
 }
  if(name==='日常'){const a=work12[slot];return a[day+5*(round%(a.length/5))]}
  if(holiday12[name])return (round%2?holiday12:notes10)[name].split('|')[slot]
@@ -4221,24 +4295,74 @@ function edition16(k,d=new Date(Date.now()+8*H)){
  }
  const spring=holiday==='春節'?holidayCache10.stage||0:0
  if(holiday==='春節')name=['除夕','初一','初二','初三','初四','初五'][spring]+'・春節'
- return {local,name,en,spring,date,art:local&&['bloom','balloon','bay'].includes(local)?16:id}
+ return {local,name,en,spring,date,county:places[k]?.[0],place:places[k]?.[1]||'',art:local&&['bloom','balloon','bay'].includes(local)?16:id}
 }
 function greeting16(ed,slot,wx,round){
- const {local,spring}=ed
- if(local==='bsk'){
-   if(/雨/.test(wx))return slot===4?'雨夜裡，和家人吃碗熱湯圓吧。':'白沙坑的元宵，傘和小花燈都帶著喔。'
-   return [['元宵早安，還記得小時候看的燈排嗎？','白沙坑過元宵，早餐留點肚子吃湯圓。'],['中午吃飽了嗎？今晚想吃哪種湯圓？','午休聊聊，誰還記得第一次看燈排？'],['下午忙完，給家裡留點時間吧。','小花燈找到了嗎？今天是元宵喔。'],['天快暗了，想起白沙坑那一排排燈。','燈排一亮，就有了家鄉的味道。'],['白沙坑的燈，照著一家人平安回家。','看過好多花燈，還是想念家鄉的燈排。']][slot][round%2]
+ const {local,spring,county,art}=ed
+ const pair=a=>a[(round+slot)%a.length]
+ if(/雨/.test(wx))return local==='bsk'?slot===4?'元宵夜有雨，熱湯圓剛好。':'白沙坑今天有雨，傘帶了嗎？':''
+ if(local==='bsk')return [['元宵早安，還記得小時候看的燈排嗎？','元宵早安，今天想吃什麼湯圓？'],['今晚湯圓要花生還是芝麻？','午安，你第一次看燈排是幾歲？'],['小花燈找到了沒？','今年想跟誰一起看燈排？'],['天快暗了，還記得攑燈排的樣子嗎？','在花壇過元宵，最期待看燈排了。'],['元宵夜，白沙坑的燈排最熱鬧。','元宵快樂，湯圓吃了幾顆？']][slot][round%2]
+ if(ed.name.endsWith('春節'))return pair([
+ ['除夕啦，年夜飯哪一道最搶手？','今天圍爐，火鍋要加什麼料？'],
+ ['新年快樂，紅包都包好了嗎？','初一啦，家裡的糖果盒滿了嗎？'],
+ ['今天初二，家裡熱鬧嗎？','大年初二，今天幾個人吃飯？'],
+ ['初三啦，這幾天有睡飽嗎？','初三，年糕喜歡煎的還是炸的？'],
+ ['初四，冰箱還有多少年菜？','初四啦，瓜子還剩多少？'],
+ ['初五啦，今天有吃水餃嗎？','初五了，年假怎麼過這麼快？']][spring])
+ const localLines={
+ bagua:['彰化的元宵，湯圓吃甜的還是鹹的？','元宵快樂，今年想看哪盞花燈？'],
+ pingxi:['平溪過元宵，天燈上想寫什麼？','元宵快樂，你喜歡哪種顏色的天燈？'],
+ yanshui:['提到鹽水元宵，第一個想到蜂炮。','元宵快樂，今天想來碗鹽水意麵嗎？'],
+ lukang:['鹿港過端午，你家粽子會加花生粉嗎？','今天端午，還記得龍舟的鼓聲嗎？'],
+ tower:slot<3?['今年最後一天啦，晚上想怎麼跨年？','跨年夜，今晚要等一〇一的倒數嗎？']:['今晚等一〇一倒數，還是先睡？','台北跨年，在家看轉播也很舒服。'],
+ bay:['澎湖的花火，最喜歡哪一種顏色？','看花火的照片，哪張拍得最好？']
  }
- if(/雨/.test(wx))return ''
- if(ed.name.endsWith('春節'))return ['年夜飯慢慢吃，今晚多聊一會兒。','新年好，第一聲祝福留給家裡。','初二了，和想念的人聊聊近況吧。','初三，今天多睡一會兒也很好。','初四，泡壺茶陪家人坐坐吧。','初五，祝你新的一年事事順心。'][spring]
- return ({bagua:'八卦山下過元宵，記得留碗湯圓喔。',pingxi:'元宵快樂，想許的願，一起寫下來吧。',yanshui:'鹽水過元宵，熱鬧過後平安到家。',lukang:'鹿港過端午，家裡的粽子最對味。',tower:'今年辛苦啦，一起等新年的第一聲祝福。',bay:'給自己一點時間，看看海，吹吹風。'})[local]||''
+ if(localLines[local])return pair(localLines[local])
+ const cityLines={15:['台北跨年，今晚打算撐到幾點？','今年倒數，台北還是家裡的沙發？'],16:['高雄跨年，晚上吃海鮮嗎？','高雄的跨年夜，宵夜想好沒？'],18:['台中過聖誕，想吃哪家的蛋糕？','聖誕快樂，今天咖啡配塊蛋糕嗎？'],7:['聖誕小火車，想坐靠窗那排嗎？','聖誕節，山裡的熱茶特別香。'],5:['日月潭過中秋，月餅配紅茶剛好。','中秋快樂，你的月餅配什麼茶？'],4:['中秋快樂，今晚烤肉還是吃火鍋？','彰化過中秋，你家烤肉會配吐司嗎？']}
+ if(({15:15,16:15,18:0,7:0,5:2,4:2})[county]===art)return pair(cityLines[county])
+ if(art===2&&slot===4&&county!=null){
+   const p=['宜蘭','桃園','新竹','苗栗','彰化','南投','雲林','嘉義','屏東','台東','花蓮','澎湖','基隆','新竹','嘉義','台北','高雄','新北','台中','台南','馬祖','金門'][county]
+   return pair([p+'的中秋夜，今晚吃烤肉嗎？','中秋快樂，你那邊看得到月亮嗎？'])
+ }
+ return ''
 }
+
+
 function seal16(ed,c){
  const icons=['M0-39L-22-10H-12L-31 15H-4V26H4V15H31L12-10H22Z','M-19-30H19M0-40V-30M-19 22H19M0 22V33M0-30C-42-30-42 22 0 22C42 22 42-30 0-30M0-30C-17-30-17 22 0 22C17 22 17-30 0-30','M9-32A28 28 0 1 0 27 12Q-6 10 9-32M-12 20q-2-12 9-13q-13-26-1-18L4 4Q17-21 14 0L10 8Q23 11 19 21Z','M0-17Q-38-32-32 5Q-29 30 0 22Q35 31 32-6Q30-29 0-17L6-35M-19 1l6-9 5 9ZM8 1l5-9 6 9ZM-12 10Q0 21 12 10','','M-33 3H33M-21 3A21 21 0 0 1 21 3M0-25V-34M-21-17L-28-24M21-17L28-24M-19 13H19M-9 21H9','','M0 23L-24-2C-44-27-8-38 0-16C8-38 44-27 24-2Z','M-30 19Q-22-22 24-28Q14 11-30 19L8-14M-10 4V-11M-1-1H11','M-21-13H17V0Q16 19-2 19T-21 0ZM17-9Q42-10 17 7M-26 24H27M-10-21Q-14-28-9-33M5-21Q0-27 5-33','','M-36-6Q0 11 36-6L21 12H-20ZM-24-2L-34-19L-26-15L-20-23L-8-16L-20-11M-20 21Q-12 14-4 21T12 21T28 21M2-20L-6 10M20-20L12 10','M-31 20L-15-14L0 13L12-23L31 20ZM-21-3L-15 1L-10-3','M0-32L6-8L28-3L6 4L0 26L-6 4L-28-3L-6-8Z','M-23 26V-31L27-20L-23-4','M0 22V-13M-10-5L-27-18M10-5L27-18M-14 4H-33M14 4H33M0-24V-34M-9-17L-17-30M9-17L17-30']
  const flower=Array.from({length:6},(_,i)=>'<ellipse transform="rotate('+i*60+')" cy="-15" rx="8" ry="15"/>').join('')
  const rack=Array.from({length:5},(_,j)=>Array.from({length:j?4:2},(_,i)=>'<ellipse cx="'+((i-(j?1.5:.5))*12)+'" cy="'+(j*12-26)+'" rx="4.2" ry="5"/>').join('')).join('')
- const icon=ed.local==='bsk'?rack+'<path d="M0-39V32"/>':'<path d="'+(icons[ed.art===6?1:ed.art]||'')+'"/>'+(!icons[ed.art]&&ed.art!==6?flower:'')
- return '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="-90 -90 180 180"><g stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round"><circle r="85"/><circle r="79" stroke-width="1"/>'+icon+'</g><g font-family="serif" fill="'+c+'" text-anchor="middle"><text y="-45" font-size="13">'+ed.name+'</text><text y="47" font-size="'+(ed.en.length>17?8:10)+'">'+ed.en+'</text><text y="61" font-size="9">'+ed.date.replaceAll('-','.')+'</text></g></svg>'
+// Engraved silhouettes use one compound path per stamp.
+ const motifs17=[
+ 'M-32 10Q-21-17-9-7Q-1-24 17-9L32 10ZM-29 17h59m-46 7h28',
+ 'M-30 1L-5-6L-16-27L-9-27L5-7L30-4L34 0L4 4L-9 25L-15 25L-5 5L-30 1Z',
+ 'M-31 21Q-8-20 32 3M-29 28Q-6-13 29 12M0 0Q-29-7-19-27Q-1-27 0 0Q4-28 23-23Q23-2 0 0',
+ 'M-23 24Q-7-4 13-16M-5 5Q-21 8-25-4Q-13-8-5 5M8-7Q-12-27 7-25Q14-39 19-24Q40-21 23-12Q24 6 11-5Z',
+ 'M-34 22H34L22 14H-19ZM-26 12Q-24-8 0-8Q24-8 26 12M-8 13Q0-10 8 13M-6-8V-28H6V-8',
+ 'M-28 12H26M-17 21H11M-3 0V-30M-17-18H11L-3-27ZM-19-9H13L-3-18ZM-22 1H16L-3-9Z',
+ 'M-6 27Q-8-5 15-25M-5 12Q-30 2-25-10Q-7-6-5 12M0 2l17-11M6-9l-1-12M-1 5L24 0',
+ 'M-29 9H30L24 0H-23V-17H-13V0H3V-25H23V0M9-19H18V-8H9ZM-19 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0',
+ 'M-30 19H29M-12 19L-7-16H7L12 19M-10-16H10V-25H-10ZM-15-20L-32-15M16-20L32-15M-8 1H8',
+ 'M-6 17Q-40-27 0-30Q40-27 6 17ZM-4 16Q-14-29 0-30Q14-29 4 16M-5 22H5V29H-5Z',
+ 'M-32 20L-14-27L0-15L13 14L27 20M-24 7L-8-6L-2-15M-33 26H28M-2 19H9',
+ 'M-35 7H35M-33 6Q0-32 33 6M0-12V6M-13-8V6M13-8V6M-26 15H25M-12 21H8',
+ 'M-33 3H32L21 15H-22ZM-20 1V-14H16V1M-9-14V-23H7V-14M-33 22Q-26 15-17 22T0 22T17 22T34 22',
+ 'M-3 25L0-4L4 25M0-4L-23 3L-24 9ZM0-4L-4-31L-9-28ZM0-4L23 10L26 5Z',
+ 'M-31 18H31M-27 18V-6L-16-18H16L27-6V18M-9 16V-6H9V16M-12-18L0-28L12-18M-28-4H-11M11-4H28',
+ 'M0-33V-20M-8 24L-5 12L-10 0H10L5 12L8 24M-7 0L-11-10H11L7 0M-7-10L-9-20H9L7-10M-27 24H27M-23-20v12m-6-6h12m38-1v12m-6-6h12',
+ 'M0-27V8M-7-15H7M-24-1Q-19 19 0 23Q19 19 24-1L15 3M-24-1L-15 3M0-29a4 4 0 1 0 .1 0',
+ 'M-34 12H34M-6 12V-29L-31 12M-6-29L31 12M-6-20L16 12M-6-20L-22 12M-25 20H26',
+ 'M-30 19V-12Q-18-26 0-13Q17-1 30-15V19ZM-21 18Q-11 8-20-4Q-1 0-9 18M2 18Q11 8 2-2Q23-2 15 18',
+ 'M-29 18H29V-5H-29ZM-33-18Q-22-8-15-20H15Q22-8 33-18L27-6H-27ZM-8 19V9A8 8 0 0 1 8 9V19M-24 1H-14M14 1H24',
+ 'M-30 20V-6L-8-22L14-6V20ZM14-8L23-13L34-2V20H14M-22 6H-12V-3H-22ZM-3 20V2H7V20M-29 12H-8',
+ 'M-33-20Q-25-11-18-12H18Q24-11 33-20L27-1H-27ZM-23 0V20H23V0M-7 20V6H7V20M-31 20H31'
+ ]
+ const localMark={bagua:'M-22 20H22M-27 25H27M-19 17Q-31 7-15 4L-12-11Q0-3 12-11L15 4Q31 7 19 17ZM-8-21A8 9 0 1 0 8-21A8 9 0 1 0-8-21M-7 6H8',pingxi:'M-18-22Q0-31 18-22L11 5L6 13H-6L-11 5ZM-5-24L-3 9M6-24L3 9M-33 25L-17 13L0 23L18 15L33 25',lukang:icons[11],yanshui:icons[15],tower:motifs17[15],bay:motifs17[11],balloon:motifs17[9],grape:'M0-17Q-16-35-21-19Q-14-10 0-17L9-28M-19-5a6 6 0 1 1 12 0a6 6 0 1 1-12 0M-6-5a6 6 0 1 1 12 0a6 6 0 1 1-12 0M7-5a6 6 0 1 1 12 0a6 6 0 1 1-12 0M-12 6a6 6 0 1 1 12 0a6 6 0 1 1-12 0M0 6a6 6 0 1 1 12 0a6 6 0 1 1-12 0M-6 17a6 6 0 1 1 12 0a6 6 0 1 1-12 0'}
+ const motif=localMark[ed.local]||(ed.place==='彰化市'?localMark.bagua:motifs17[ed.county])
+ const icon=ed.local==='bsk'?rack+'<path d="M0-39V32"/>':['bloom','garden','jasmine'].includes(ed.local)?flower:'<path d="'+(motif||icons[ed.art]||icons[6])+'"/>'
+
+
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="-90 -90 180 180"><g stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round"><circle r="85"/><circle r="79" stroke-width="1"/>'+icon+'</g><g font-family="serif" fill="'+c+'" text-anchor="middle"><text y="-44" font-size="11" textLength="108" lengthAdjust="spacingAndGlyphs">'+(ed.local?ed.name:ed.place+'・'+ed.name)+'</text><text y="47" font-size="'+(ed.en.length>17?8:10)+'">'+ed.en+'</text><text y="61" font-size="9">'+ed.date.replaceAll('-','.')+'</text></g></svg>'
 }
 let rotation12
 function order12(){
@@ -4251,21 +4375,23 @@ function order12(){
 // Rotate within the selected relationship only. Store a short history of indices, not names.
 const notes135={
  '我們的家':[
- ['早安，早餐趁熱吃喔。','天亮了，先給自己倒杯水。','慢慢來，鑰匙記得帶喔。'],
- ['午餐吃了嗎？坐下來慢慢吃吧。','中午了，留點時間給自己。','午飯後，靠著沙發瞇一下吧。'],
- ['下午了，泡杯茶歇歇吧。','忙到現在，吃點水果吧。','今天的點心，挑個喜歡的吧。'],
- ['天快暗了，回家路上別趕。','傍晚了，今晚想吃點什麼？','忙完了嗎？回家好好吃頓飯。'],
- ['今天辛苦了，洗個熱水澡吧。','今晚早點睡，明天再忙就好。','今天就到這裡，好好歇一歇。']],
+ ['早安，早餐想吃蛋餅嗎？','早安，昨晚睡得好嗎？','早安，今天誰先起床？'],
+ ['中午啦，家裡有煮嗎？','午餐吃飽了沒？','午安，今天吃什麼菜？'],
+ ['下午了，冰箱還有水果嗎？','下午想喝什麼？','家裡還有餅乾嗎？'],
+ ['天快暗了，要回家吃嗎？','傍晚啦，今晚吃什麼？','到家了嗎？'],
+ ['今天過得怎麼樣？','今晚想看什麼？','晚安，明早想吃什麼？']],
  '工作地點':[
- ['早安，上班路上慢慢來。','今天也一起加油，早餐別省了。','先喝口水，再開始忙吧。'],
- ['午休啦，先去吃飯吧。','忙了一上午，好好吃頓午餐。','吃完飯了嗎？趴著休息一下吧。'],
- ['下午了，肩膀放鬆一下吧。','先讓眼睛休息，看看窗外吧。','忙到現在，水杯還有水嗎？'],
- ['今天辛苦了，下班慢慢騎喔。','準備下班了嗎？別忘了拿水壺。','忙完就回家吧，晚餐等著你。'],
- ['今天忙夠了，早點休息吧。','工作告一段落，換你歇一歇。','今天也辛苦了，晚安。']],
- '娘家':[['早安，想家就問聲早吧。','今早想起了家裡的早餐嗎？','早安，想念的味道有時很簡單。'],['中午了，想吃家裡哪道菜？','說到午餐，還是家裡的菜最香。','今天吃什麼？問問家裡也好。'],['有空打個電話，聊聊家常吧。','下午了，傳張照片給家人吧。','想念家裡的聲音嗎？聊兩句吧。'],['晚餐時間，想起家裡的菜了嗎？','有空時，約家人吃頓飯吧。','回家吃頓飯，聊聊最近的事吧。'],['晚上了，跟家人說聲晚安吧。','今天過得如何？跟家裡聊聊吧。','想家的時候，聽聽熟悉的聲音。']],
- '旅行目的地':['行李慢慢收，證件記得帶。','旅途也要留點空，吃頓好飯。','累了就停下來，喝杯喜歡的飲料。','天色漸暗，回程留點時間喔。','旅途辛苦了，今晚好好睡。'],
- '牽掛的人':['早安，跟惦記的人打聲招呼吧。','午休了，問問對方吃飯了沒。','想到誰了嗎？傳句問候吧。','天色暗了，到家報個平安。','晚安，也送給心裡惦記的人。']
+ ['早安，今天上班加油！','早安，早餐買好了嗎？','今天也一起加油。'],
+ ['午休啦，便當來了嗎？','午餐吃什麼？','中午啦，今天有空瞇一下嗎？'],
+ ['下午好，今天工作還順嗎？','下午茶時間，想喝點什麼？','再一下就下班啦，加油！'],
+ ['今天辛苦了，準備下班了嗎？','快下班了，晚餐要外帶嗎？','傍晚了，回家路上塞車嗎？'],
+ ['下班了嗎？','晚餐吃了嗎？','今天也辛苦了，晚安。']],
+ '娘家':[['早安，今天家裡誰最早起？','早安，還記得家附近的早餐店嗎？','早安，今天想吃家裡的早餐嗎？'],['中午啦，家裡今天煮哪道菜？','午餐吃了嗎？','今天最想吃家裡哪道菜？'],['下午了，想吃點家裡的水果嗎？','下午茶時間，家裡有泡茶嗎？','午覺睡得好嗎？'],['今晚回家吃飯嗎？','晚餐時間，想吃家裡的菜嗎？','家裡這時候大概在準備晚餐了。'],['晚安，今天跟家裡聊到什麼？','今天過得怎麼樣？','晚上啦，家裡還熱鬧嗎？']],
+ '旅行目的地':['早安，行李收好了嗎？','午餐想試試哪家小吃？','下午想喝杯冰的嗎？','傍晚了，附近有夜市嗎？','今晚住的地方舒服嗎？'],
+ '牽掛的人':['早安，昨晚睡得好嗎？','午休了，吃飯了沒？','下午茶，還是老樣子嗎？','天快暗了，到家了嗎？','今天也辛苦了，晚安。']
 }
+
+
 function personal135(k,n,slot,work){
  const tags=Array.isArray(prefs.roles?.[k])?prefs.roles[k]:[]
  const role=(work&&tags.includes('工作地點')&&slot<4)?'工作地點':tags.find(x=>Object.hasOwn(notes135,x)&&(x!=='工作地點'||work))
@@ -4294,11 +4420,11 @@ function split14(s,br){
  return i>=2&&s.length-i>3&&s.length-i<15?s.slice(0,i+1)+br+s.slice(i+1):s
 }
 const daily14=[
- ['早安，今天也一起加油。','睡得好嗎？今天慢慢開始吧。','早餐想吃什麼？上班前留點時間給自己。','早安，今天先忙最要緊的就好。','星期五了，這週你辛苦啦。'],
- ['午餐吃了嗎？先把工作放一邊吧。','忙了一早，這頓飯好好吃。','今天想吃什麼？午休是你的時間。','上午辛苦啦，吃飽瞇一下吧。','午餐挑個愛吃的，快放假啦。'],
- ['下午啦，先伸個懶腰吧。','忙到現在，給自己泡杯茶吧。','下午茶想吃什麼？','累了嗎？靠著椅背歇一會。','再忙一會兒，就能好好放假啦。'],
- ['今天也辛苦了，回家路上慢慢來。','忙完了嗎？晚餐吃點喜歡的吧。','傍晚了，今天已經做得很好了。','晚餐想吃什麼？一起想想吧。','這星期辛苦了，晚上輕鬆過吧。'],
- ['今天就忙到這裡吧，剩下的明天再說。','回到家了嗎？換件舒服的衣服吧。','一天過完了，今晚想怎麼放鬆？','忙了一天，留點時間給自己。','這週辛苦啦，今晚不用趕時間了。']
+ ['早安，今天也一起加油。','今天早上還想賴床嗎？','今天早餐，蛋餅還是飯糰？','星期四啦，今天也加油！','星期五了，這週你辛苦啦。'],
+ ['午休啦，今天吃什麼？','午餐吃了嗎？','午餐想吃什麼？','上午辛苦啦，吃飽瞇一下吧。','午餐挑個愛吃的，快放假啦。'],
+ ['下午啦，先伸個懶腰吧。','下午好，茶還是咖啡？','下午茶想吃什麼？','累了嗎？靠著椅背歇一會。','再忙一會兒，就能好好放假啦。'],
+ ['今天也辛苦了，回家路上慢慢來。','忙完了嗎？晚餐吃點喜歡的吧。','傍晚了，現在路上塞嗎？','晚餐想吃什麼？一起想想吧。','這星期辛苦了，晚上輕鬆過吧。'],
+ ['晚安，今天過得怎麼樣？','回到家了嗎？換件舒服的衣服吧。','一天過完了，今晚想怎麼放鬆？','今晚有想追的劇嗎？','這週辛苦啦，今晚不用趕時間了。']
 ]
 function note10(k,wx='',warn=false,temp=null){
  if(prefs.voice!=='warm')return ''
@@ -4307,21 +4433,21 @@ function note10(k,wx='',warn=false,temp=null){
  const n=Math.floor(+d/86400000),week=Math.floor((n+3)/7)+order12()
  const risk=String(warn||'')+wx
  const care=a=>choose14(a[0],n,slot,a,n+slot+order12())
- if(!/颱風|豪雨|大雷雨|強風|大風/.test(risk)){
+ if(!/颱風|豪雨|大雨|雷雨|強風|大風|低溫|高溫/.test(risk)){
    const special=greeting16(edition16(k,d),slot,wx,order12()+d.getUTCFullYear())
    if(special)return special
  }
- if(holiday&&!/颱風|豪雨|大雷雨/.test(risk))return warm12(holiday,slot,0,d.getUTCFullYear()+order12()+(holiday==='春節'?plan.now?.i||0:0),wx)
- if(/颱風/.test(risk))return care(['風雨大的時候，待在屋裡安心些。','颱風天，先照顧好自己和家人。','有事等風雨過後，平安最重要。'])
+ if(holiday&&!/颱風|豪雨|大雨|雷雨|強風|大風|低溫|高溫/.test(risk))return warm12(holiday,slot,0,d.getUTCFullYear()+order12()+(holiday==='春節'?plan.now?.i||0:0),wx)
+ if(/颱風/.test(risk))return care(['風雨大的時候，待在屋裡安心些。','颱風天，先照顧好自己和家人。','颱風天，外頭風雨大。'])
  if(/強風|大風/.test(risk)&&slot===4)return care(['風大，睡前把窗戶關好喔。','外頭風大，回到家就好好歇著。','今晚風大，衣服記得收進來喔。'])
  if(/強風|大風/.test(risk)&&id!==16&&!holiday)return care(['外面風大，今天在家慢慢過吧。','風吹得有點急，窗戶記得關好。','今天風大，窩在家休息也很好。'])
  if(/強風|大風/.test(risk)&&slot===1)return care(['午休出去買飯，風大慢慢走喔。','今天風大，午餐就近吃吧。','中午風大，找個避風的地方吃飯吧。'])
  if(/強風|大風/.test(risk))return care(['今天風比較大，騎車慢慢來喔。','風大的時候，別急著趕路。','外頭風大，窗戶順手關一下喔。','風有點強，回家路上慢慢來。'])
- if(/豪雨|大雨|雷雨/.test(risk))return care(['雨大就先躲一下，晚點再走也好。','外頭雨大，先待在屋裡歇一會吧。','雨還沒小，別急著出門喔。','有地方避雨嗎？慢慢來就好。'])
+ if(/豪雨|大雨|雷雨/.test(risk))return care(['雨大就先躲一下，晚點再走也好。','外頭雨大，先待在屋裡歇一會吧。','雨還沒小，別急著出門喔。','雨還很大，有地方避雨嗎？'])
  if(/低溫/.test(risk))return care(['外頭冷，多穿一件再出門喔。','今天有點冷，喝口熱的暖暖手。','冷了就加件外套，別凍著了。'])
  if(/高溫/.test(risk))return care(['今天熱，水壺裝滿再出門喔。','外頭曬，找個陰涼的地方歇歇。','口渴了嗎？喝點水再忙吧。'])
- if(warn&&!holiday)return care(['今天別把時間排太滿，慢慢來就好。','要是累了，就先歇一會吧。','手邊的事先放一下，喝口水吧。','路上不用趕，平安到家就好。'])
- if(m<270)return ['還沒睡呀，累了就先躺一下。','這麼晚了，早點休息喔。','夜深了，剩下的明天再忙吧。'][n%3]
+ if(warn&&!holiday)return care(['今天有氣象提醒，出門前看一下喔。','今天的氣象提醒更新了嗎？','出門前看看今天的氣象提醒喔。','路上小心，今天有氣象提醒。'])
+ if(m<270)return ['還沒睡呀，累了就先躺一下。','這麼晚了，早點休息喔。','夜深了，還醒著啊？'][n%3]
 
  if(plan.cue)return plan.cue.includes('上班')?['明天要上班了，鬧鐘設好就早點睡吧。','明早要上班，東西放好就歇著吧。','明天上班要帶的，睡前放門口就好。'][week%3]:plan.cue
  if(plan.now&&plan.now.i<plan.now.len-1&&m>=1140)return ['明天還放假，今晚慢慢來就好。','明早還能睡晚一點，今晚輕鬆過。'][n%2]
@@ -4334,10 +4460,10 @@ function note10(k,wx='',warn=false,temp=null){
    return choose14('rest',n,slot,quiet12[slot],week+plan.week+(plan.now?.i||0))
  }
  if(!/雨/.test(wx)&&temp!=null&&n%2===0&&m<1290){
-  if(temp<=15)return ['上班多穿一件喔，別冷到了。','天冷，午餐來碗熱湯吧。','下午有點冷，手邊放杯熱的吧。','下班風涼，外套拉鍊拉好喔。','天冷早點鑽被窩，今天辛苦了。'][slot]
-  if(temp>=32)return ['上班帶瓶水，路上找陰涼的走。','外頭熱，午餐就近吃吧。','再忙也喝口水，今天好熱呀。','下班了，買杯涼的犒賞自己吧。','晚上還這麼熱，先沖個澡吧。'][slot]
+  if(temp<=15)return ['天冷，上班外套帶著喔。','天冷，午餐來碗熱湯吧。','下午有點冷，手邊放杯熱的吧。','下班風涼，外套拉鍊拉好喔。','天冷早點鑽被窩，今天辛苦了。'][slot]
+  if(temp>=32)return ['上班帶瓶水，路上找陰涼的走。','外頭熱，午餐就近吃吧。','再忙也喝口水，今天好熱呀。','天氣還很熱，想喝點冰的嗎？','晚上還這麼熱，先沖個澡吧。'][slot]
  }
- if(m>=1290)return ['忙了一天，洗個澡好好睡吧。','今天就忙到這裡，晚安啦。','晚了，手機放下來歇一會吧。'][n%3]
+ if(m>=1290)return ['忙了一天，洗個澡好好睡吧。','今晚有看什麼好看的嗎？','這麼晚了，還沒睡呀？'][n%3]
  const weekday=(plan.week+6)%7
  if(!/雨/.test(wx)&&weekday<5){
    const pool=work12[slot].filter((_,i)=>i%5===weekday).concat(daily14[slot][weekday])
@@ -4416,14 +4542,14 @@ function refresh12(wx,detail){
 function occasion70(now){
  const h=now.getUTCHours(),d=now.getUTCDay(),md=now.toISOString().slice(5,10);
  const days=holidays10(now);
- if(days.includes('中秋節'))return '中秋安好，遠近共一輪月。';
- if(days.includes('春節'))return '新年好，願你一路有暖陽。';
- if(md==='01-01')return '新的一年，從這片天空開始。';
- if(d===1&&h<11)return '新的一週，慢慢找回步調。';
+ if(days.includes('中秋節'))return '中秋快樂，月餅切了嗎？';
+ if(days.includes('春節'))return '新年快樂，今天吃年糕嗎？';
+ if(md==='01-01')return '元旦快樂，今天幾點起床？';
+ if(d===1&&h<11)return '週一早安，今天上班加油！';
  if(d===3&&h>=12&&h<17)return '一週走到一半，喝口茶吧。';
- if(d===5&&h>=17)return '這一週辛苦了，今晚留給自己。';
+ if(d===5&&h>=17)return '週末啦，今晚想看哪一部？';
  if(d===6&&h>=6&&h<11)return '週六的早晨，慢慢吃早餐。';
- if(d===0&&h>=18)return '明天的事放一放，今晚安心睡。';
+ if(d===0&&h>=18)return '週日晚上，明早的鬧鐘設了嗎？';
  return '';
 }
 function plans70(s,rain,now,m,temp){
@@ -4438,13 +4564,13 @@ function plans70(s,rain,now,m,temp){
 function rotate65(k,base,wx){
  if(prefs.voice!=='warm'||!base)return base;
  const now=new Date(Date.now()+8*H),h=now.getUTCHours(),night=h>=18||h<5,rain=/雨/.test(wx),rolesHere=prefs.roles[k]||[];
- const variants=h<4&&!rain?['夜深了，明天的事明天再想。','窗外靜了，今晚睡個好覺。']:rain?['雨落在屋簷，出門帶上傘。','窗外有雨，路上慢慢走。']:
- rolesHere.includes(roles[1])&&[0,6].includes(now.getUTCDay())?['熟悉的街口，轉個彎就是家。','有空回家坐坐，聊聊這一週。']:
- rolesHere.includes(roles[2])&&h>=16&&h<21?['今天辛苦了，回家路上慢慢走。','收起今天的忙，晚餐好好吃。']:
- rolesHere.includes(roles[2])&&h>=6&&h<11?['出門前吃點早餐，今天也順心。','早晨留一點時間，從容出門。']:
+ const variants=h<4&&!rain?['這麼晚了，還醒著呀？','窗外靜了，今晚睡個好覺。']:rain?['雨落在屋簷，出門帶上傘。','窗外有雨，路上慢慢走。']:
+ rolesHere.includes(roles[1])&&[0,6].includes(now.getUTCDay())?['熟悉的街口，轉個彎就是家。','今天回家吃飯嗎？']:
+ rolesHere.includes(roles[2])&&h>=16&&h<21?['今天辛苦了，回家路上慢慢走。','今天晚餐想吃什麼？']:
+ rolesHere.includes(roles[2])&&h>=6&&h<11?['出門前吃點早餐，今天也順心。','今天上班也加油！']:
  k===home?(night?['田野安靜了，家裡的燈還亮著。','晚風走過田埂，窗裡亮著燈。','磚窯靜了，田邊還有風。']:['田埂轉個彎，遇見一片天。','花田邊的風，輕輕吹過來。']):
  k==='10007010'?(night?['牌樓下燈亮了，街上有飯菜香。','八卦山下，燈火一盞盞亮起。']:['山風吹過牌樓，老街慢慢醒來。','從八卦山望去，城市在腳下。']):
- night?['窗外的燈亮了，慢慢歇一會。','夜色落在屋簷，今天辛苦了。','把今天的忙，留在門外吧。']:['抬頭看看雲，留點時間給自己。','沿路的風景，也值得慢慢看。'];
+ night?['窗外的燈亮了，慢慢歇一會。','夜色落在屋簷，今天辛苦了。','到家了嗎？']:['今天的雲看起來像什麼？','今天路上還順嗎？'];
  const date=now.toISOString().slice(0,10),slot=rain?'rain':night?'night':h<11?'am':'pm';
  const key='notes65.'+k,history=get(key,[]),options=[!rain&&!rolesHere.length&&occasion70(now),base,...variants].filter(Boolean);
  const existing=history.find(v=>v.date===date&&v.slot===slot&&options.includes(v.line));
@@ -4457,28 +4583,28 @@ function personal(){
  if(!set.length||prefs.voice!=='warm')return '';
  const hour=new Date(Date.now()+8*H),m=hour.getUTCHours(),weekend=[0,6].includes(hour.getUTCDay());
  const has=n=>set.includes(roles[n]);
- if(weekend&&has(1))return '週末留點時間，回家坐坐也好。';
+ if(weekend&&has(1))return '週末有回家吃飯嗎？';
  if(!weekend&&has(2)){
   if(m>=16&&m<21)return '今天辛苦了，回家路上慢慢來。';
   if(m>=6&&m<11)return '出門前喝口水，祝你今天順心。';
-  if(m>=11&&m<14)return '忙了半天，記得好好吃飯。';
+  if(m>=11&&m<14)return '午餐吃飽了嗎？';
  }
- if(has(0))return m>=18||m<5?'窗邊的燈亮了，今晚好好歇一歇。':'從熟悉的屋簷下，慢慢開始今天。';
- if(has(1))return '想念家裡的聲音，就打通電話吧。';
- if(has(3))return '把行程留點空白，沿路慢慢看。';
- if(has(4))return '看一眼那裡的天，捎句問候吧。';
+ if(has(0))return m>=18||m<5?'窗邊的燈亮了，今晚好好歇一歇。':'從熟悉的屋簷下，今天幾點出門？';
+ if(has(1))return '家裡今天煮什麼呢？';
+ if(has(3))return '今天最想吃哪家小吃？';
+ if(has(4))return '那邊的天氣跟這裡一樣嗎？';
  return ''
 }
 const date61=()=>{let d=new Date(Date.now()+8*H);
  queueMicrotask(restyle13);
  const {holiday,plan,id}=day12(d)
  const ed=edition16(active,d)
- const line=ed.name|| (holiday?(holiday==='跨年夜'?'今年的最後一封信':holiday):plan.cue&&!plan.cue.includes('上班')?'明天放假了':id===17?'悠閒假期':id===18?'週末・好好休息':id===4?'週末・慢慢來':plan.week===1?'新的一週':plan.week===5?'這週辛苦了':'今日來信')
+ const line=ed.name|| (holiday?(holiday==='跨年夜'?'今年的最後一封信':holiday):plan.cue&&!plan.cue.includes('上班')?'明天放假了':id===17?'悠閒假期':id===18?'週末・休息日':id===4?'週末・放假啦':plan.week===1?'新的一週':plan.week===5?'這週辛苦了':'今日來信')
  const label=$('date61')
  if(label.dataset.sub!==ed.en)label.dataset.sub=ed.en
  const stamp=document.querySelector('.stamp')
  if(stamp){
-   const key=ed.name+ed.date+document.documentElement.dataset.theme
+   const key=ed.place+ed.name+ed.date+document.documentElement.dataset.theme
    if(stamp.dataset.edition!==key){
      if(!stamp.dataset.original)stamp.dataset.original=stamp.src
      stamp.src=ed.name?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(seal16(ed,document.documentElement.dataset.theme==='white'?'#874532':'#e4bd83')):stamp.dataset.original
@@ -4643,9 +4769,9 @@ function bands61(items){
    if(/雨/.test(wx))return i===12?'雨落在港邊，今晚早點回家歇歇。':'雨落在窗邊，帶把傘再出門。';
    let local='龜山島浮在海上 埤塘映著天光 茶香繞過丘陵 桐花小徑轉了個彎 八卦山下稻浪輕輕 湖面收起遠山 田埂留著風的腳印 小火車穿過山林 燈塔望向海的那端 縱谷把天空拉得好寬 太平洋在山腳等你 潮聲繞過石滬 港邊的船慢慢靠岸 海風轉動風車 木窗邊有一封信 一〇一望著遠山 海港映著整座城 河面留住橋的影子 樹影落在綠園道 老城的磚牆還暖著 石屋守著小小海灣 燕尾屋簷托住天空 田埂飄來茉莉香'.split(' ')[i];
    if(night)local=['遠處的燈亮了','夜色落在屋簷','晚風走過巷口','月色靜靜靠岸'][(new Date().getDate()+i)%4];
-   const tail=night?['今天辛苦了。','回家喝杯熱茶吧。','今晚好好休息。']:m<650?['早晨留一點給自己。','慢慢開始今天。','願你出門一路順心。']:['讓腳步慢一點。','給忙碌留一點空白。','記得歇一會兒。'];
+   const tail=night?['今天辛苦了。','回家喝杯熱茶吧。','今晚好好休息。']:m<650?['早餐吃了嗎？','今天幾點出門？','早安，今天也加油！']:['午餐想吃什麼？','下午茶有著落嗎？','今天還順嗎？'];
    if(k==='10007010')local=night?'八卦山下萬家燈火':'晨光走過八卦山'.replace('晨光',m<690?'晨光':'微風');
-   if(k==='10007010'&&prefs.voice==='warm'&&night)return ['八卦山下燈火亮了，回家路上慢慢走。','晚風穿過牌樓，吹散一天的忙。','山下亮起萬家燈火，有一盞在等你。'][Math.floor((Date.now()+8*H)/(24*H))%3];
+   if(k==='10007010'&&prefs.voice==='warm'&&night)return ['八卦山下燈火亮了，回家路上慢慢走。','今天有經過八卦山牌樓嗎？','彰化市的夜景，從山上看很漂亮。'][Math.floor((Date.now()+8*H)/(24*H))%3];
    if(night&&prefs.voice==='poet')local=view+'入夜了';return local+'，'+(prefs.voice==='poet'?(night?'寄一盞燈給遠方。':'風把光寫進信裡。'):tail[(Math.floor((Date.now()+8*H)/(24*H))+i)%3])
  }
 
@@ -4854,15 +4980,15 @@ function bands61(items){
  function closing62(k,m,rise,setAt,wx,lo,hi,e,sourceTime,now){
    const town=places[k][1],local=k==='10007010',night=m>=setAt||m<rise;
    const when=night?'夜裡':m<720?'早晨':'午後';
-   const mood=local?(night?'沿著牌樓下的燈，慢慢走回家。':m<720?'晨光先到八卦山，再走進街巷。':'經過牌樓時，抬頭看看山。'):
-     night?'留一點安靜，給忙了一天的自己。':m<720?'把早晨留一小段，慢慢吃早餐。':'忙到這裡，給自己倒杯水吧。';
-   const text=/雨/.test(wx)?(local?'雨落在八卦山，屋簷下等一等。':'聽一會兒雨，讓腳步慢下來。'):night&&m>=setAt&&new Date(now+8*H).getUTCDay()===5?'這一週辛苦了，晚餐慢慢吃。':mood;
+   const mood=local?(night?'沿著牌樓下的燈，慢慢走回家。':m<720?'晨光先到八卦山，再走進街巷。':'今天看得到八卦山嗎？'):
+     night?'晚安，今天過得怎麼樣？':m<720?'早餐想吃什麼？':'下午了，想喝點什麼？';
+   const text=/雨/.test(wx)?(local?'雨落在八卦山，屋簷下等一等。':'窗外有雨，傘帶了嗎？'):night&&m>=setAt&&new Date(now+8*H).getUTCDay()===5?'這一週辛苦了，晚餐慢慢吃。':mood;
    const rain=valid(e?.Now?.Precipitation,0,3000),freshDay=e&&day(Date.parse(sourceTime)).slice(0,10)===day(now).slice(0,10);
    const facts=freshDay?[lo!=null&&hi!=null&&hi>=lo?'實測 '+lo+'° – '+hi+'°':'',rain!=null?'累積雨量 '+rain+' mm':''].filter(Boolean):[];
    return '<div class="end62"><svg viewBox="0 0 220 54" aria-hidden="true"><circle cx="113" cy="17" r="11" fill="currentColor" opacity=".18"/><path d="M3 42 Q33 38 48 30 T84 31 Q111 39 135 25 T177 31 T217 42 M26 45 Q49 33 77 39 T138 35 T197 45" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="113" cy="17" r="7" fill="currentColor"/>'+(local?'<path fill="none" stroke="currentColor" d="M66 32V21H85V31M64 21L76 16L87 21ZM75 22V30M80 22V30"/>':seal85(k))+' </svg><div class="place62">'+esc(town)+'的'+when+'</div>'+
     (facts.length?'<div class="facts62">'+facts.join('　')+' · 截至 '+hm(Date.parse(sourceTime))+'</div>':'')+
     (['warm','poet'].includes(prefs.voice)?'<p>'+esc(text).replace('，','，<wbr>')+'</p>':'')+
-    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 16.0　·　'+esc(town)+'</div></div>';
+    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 17.0　·　'+esc(town)+'</div></div>';
  }
  function weekday62(d,now){
    const days=Array.from({length:8},(_,j)=>now+j*24*H);
@@ -5296,11 +5422,11 @@ function bands61(items){
     if(x.sky?.includes('雨'))return '窗外有雨，出門把傘帶上。';
     if(x.wind>=8)return '風正穿過田野，路上慢些走。';
     if(x.temp>=30)return '天氣還熱，喝口水再走吧。';
-    if(x.temp<=16)return m>=rise-50&&m<660?'晨風有點涼，帶件外套再出門。':'天氣微涼，留點暖意給自己。';
+    if(x.temp<=16)return m>=rise-50&&m<660?'晨風有點涼，帶件外套再出門。':'有點涼，薄外套用得上。';
     if(x.rh>=90)return '空氣裡帶著水氣，衣裳留在簷下吧。';
     if(m>=sunset+60||m<rise-50)return '夜色落在花壇，今天也辛苦了。';
     if(m>=sunset-50)return '暮色漫過田埂，慢慢走回家吧。';
-    return m<660?'早晨的風很輕，讓今天慢慢開始。':'午後的花壇，留一點時間給自己。';
+    return m<660?'早安，今天幾點出門？':'午後的花壇，今天想來杯什麼茶？';
   }
   function drawLive(now){
     const x=liveSnapshot?.current, panel=one('#livePanel');
@@ -5450,18 +5576,18 @@ if(WL.isAway()||WL.waiting()||document.hidden)return;
     const seasonal={春:'春光很輕，落在新綠的田邊。',夏:'風過花田，想起茉莉的香。',秋:'秋色漸深，田野多了一筆金。',冬:'冬日的山影，有一層淡淡的藍。'}[info.season]||normal;
     const local=['沿著田埂，目光走到山腳。','遠山疊著遠山，磚紅藏在樹裡。','一條田間小路，拐進了花壇。','屋瓦和遠山，隔著一片田。'];
     const dark=info.dark==='yes';
-    const choices=dark?['夜深了，把今天輕輕放下。','遠山入夢，燈火也漸漸稀了。','夜色落在田埂，家裡的燈很暖。','一盞燈亮起來，山就退遠了。','窗外已靜，今晚好好休息。']:[normal,seasonal,...local];
-    if(warn)choices.unshift(info.sky==='wind'?'風掠過田野，屋裡留著暖意。':'天氣有些變化，行程慢慢安排。',normal);
+    const choices=dark?['這麼晚了，還沒睡呀？','遠山入夢，燈火也漸漸稀了。','夜色落在田埂，家裡的燈很暖。','一盞燈亮起來，山就退遠了。','窗外已靜，今晚好好休息。']:[normal,seasonal,...local];
+    if(warn)choices.unshift(info.sky==='wind'?'花壇風比較大，留意側風喔。':'天氣有變化，出門前看一下預報。',normal);
     else if(info.blue==='yes')choices.unshift('天還留著一點藍，回家的燈亮了。');
-    else if(dow===5&&slot>=5)choices.unshift('這一週辛苦了，今晚留點時間給自己。');
+    else if(dow===5&&slot>=5)choices.unshift('星期五啦，晚上吃什麼？');
     else if(!dark&&one('.compare')?.textContent.includes('明顯轉涼'))choices.unshift('昨天的暖意退了，今天多帶一件。');
-    else if(dow===1&&slot<3&&!dark)choices.unshift('新的一週，從容地開始吧。');
+    else if(dow===1&&slot<3&&!dark)choices.unshift('週一早安，上班加油！');
     else if(!dark&&info.wet==='1')choices.unshift('今天的雲，把山藏起來了一半。','雨傘擱在門邊，等一段雨歇。');
-    else if(!dark&&(dow===6||!dow)&&info.overcast==='0')choices.unshift('週末的陽光，留一點給自己。');
+    else if(!dark&&(dow===6||!dow)&&info.overcast==='0')choices.unshift('週末有太陽，曬衣服剛好。');
     else if(slot===5&&!dark)choices.unshift('日暮沿著山稜，慢慢走進田野。');
     else if(!dark)choices.unshift([normal,local[day%4],seasonal,normal,local[(day+1)%4]][day%5]);
-    if(warn&&!dark)choices.splice(2,choices.length,'風雨有時，平安回家就好。','今天的天空，隔著窗也能看。');
-    if(info.day.endsWith('12-31')&&!warn)choices.unshift('今年最後一頁，留給花壇的天空。');
+    if(warn&&!dark)choices.splice(2,choices.length,'有風有雨，回家路上小心喔。','今天的天空，隔著窗也能看。');
+    if(info.day.endsWith('12-31')&&!warn)choices.unshift('今年最後一天啦，今晚要倒數嗎？');
     const id=info.day+'-'+slot+'-'+info.sky+'-'+warn;
     try{
       const past=JSON.parse(localStorage.getItem(recentKey)||'[]');
@@ -5485,7 +5611,7 @@ if(WL.isAway()||WL.waiting()||document.hidden)return;
     });
     const best=candidates.filter(s=>s.at>m&&s.at<sunset&&s.at>rise&&s.rain<=25&&!s.gust&&s.temp>=16&&s.temp<=30).sort((a,b)=>a.rain-b.rain)[0];
     const aqi=typeof airIndex==='number'?airIndex:Number(one('.reading').textContent.match(/AQI\s*(\d+)/)?.[1]);
-    let at=m<sunset?clock(sunset)+' 日落前後':'今晚',line=m<sunset?'在窗邊留幾分鐘，看天色從山邊慢慢淡去。':'泡杯熱茶，挑一張今天想留下的照片。';
+    let at=m<sunset?clock(sunset)+' 日落前後':'今晚',line=m<sunset?'從窗邊看得到夕陽嗎？':'泡杯熱茶，挑一張今天想留下的照片。';
     if(warn)line=m<sunset?'今天就靠著窗，慢慢喝杯茶吧。':'今晚在家聽首喜歡的歌吧。';
     else if(best&&aqi<=100){at=clock(best.at);line='預報 '+best.temp+'°、降雨 '+best.rain+'%。若天氣合適，去附近散步，看看田邊的光。'}
     const t=document.createElement('time');t.textContent=at;
@@ -5532,7 +5658,7 @@ if(WL.isAway()||WL.waiting()||document.hidden)return;
       const phrase=liveVerse(m)||verse(now,slot);
       const [a,...rest]=phrase.split('，');
       if(rest.length)words.replaceChildren(a+'，',document.createElement('br'),rest.join('，'));
-      const message=quiet?'把明天要帶的東西放在門邊，安心休息。':slot===6&&now.getUTCDay()===5?'這一週辛苦了，今晚留點時間給自己。':initial;
+      const message=quiet?'把明天要帶的東西放在門邊，安心休息。':slot===6&&now.getUTCDay()===5?'星期五啦，晚上吃什麼？':initial;
       const comma=message.indexOf('，');
       if(comma>0)one('.tip').replaceChildren(message.slice(0,comma+1),document.createElement('br'),message.slice(comma+1));
       else one('.tip').textContent=message;
@@ -5635,23 +5761,23 @@ if(WL.isAway()||WL.waiting()||document.hidden)return;
     const t=one('#little time');
     const toClock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     const head=one('#little b');
-    head.textContent=m<rise?'今天的第一道光':late?'明天的第一道光':night?'今晚，慢一點':m>=sunset-60?'今天最後一抹陽光':m>=780?'留給自己的一段時間':'今天值得期待的一刻';
+    head.textContent=m<rise?'今天的第一道光':late?'明天的第一道光':night?'今晚的天氣':m>=sunset-60?'今天最後一抹陽光':m>=780?'今天的小休息':'今天的日照';
     if(t&&(night||m<rise)){
       const upcoming=m<rise||late;
       t.textContent=upcoming?(m<rise?toClock(rise):info.next10)+' 日出':toClock(sunset)+' 日落';
       const until=m<rise?rise-m:1440-m+Number(info.min10);
       t.dataset.wait=upcoming?'約 '+Math.floor(until/60)+' 小時 '+until%60+' 分鐘後':'明晨日出約 '+info.next10;
-      t.parentElement.replaceChildren(t,unverified?'天氣有些變化，行程留點彈性喔。':warn?'今天就窩在家，聽首喜歡的歌吧。':m<rise?'等天色慢慢亮起來，再開始今天。':late?'今天辛苦了，剩下的事明天再說。':'泡杯茶，讓一天慢慢收尾。');
+      t.parentElement.replaceChildren(t,unverified?'天氣有變化，出門前看一下預報喔。':warn?'今天就窩在家，聽首喜歡的歌吧。':m<rise?'天快亮了，今天起得早喔。':late?'下班了嗎？今天辛苦啦。':'晚上想喝杯熱茶嗎？');
     }
     const x=liveSnapshot?.current,usable=x&&Date.now()-x.t<40*60000;
     const temp=usable?x.temp:null;
     one('.moment h2').textContent=night?'今晚的生活提案':m<660?'早晨的生活提案':'接下來的生活提案';
     const caution=unverified?'最新警特報待確認，出門前請查看氣象署。':windWarning?'今天風大，陽台的東西收好，騎車也留意側風喔。':warn?'請先確認警示範圍，行程留些彈性。':'';
-    one('#nowCare').textContent=caution||(usable&&x.sky?.includes('雨')?'外面有雨，出門帶把傘。':night?'天色暗了，回家路上留意照明。':m<660?'出門前看看接下來幾小時的天氣。':'午後的行程，留一點空白給自己。');
+    one('#nowCare').textContent=caution||(usable&&x.sky?.includes('雨')?'外面有雨，出門帶把傘。':night?'天色暗了，回家路上留意照明。':m<660?'出門前看看接下來幾小時的天氣。':'下午有空喝杯茶嗎？');
     one('#nowTip').textContent=(airIndex>100?'空品較差，留意戶外活動安排。':temp!=null&&temp<=16?(night?'夜裡偏冷，晚點出門帶件防風外套。':'今天偏涼，出門多帶一件。'):temp>=30?'天氣熱，出門記得補水。':night?'留幾分鐘，看看窗外的燈火。':'找個舒服的地方，歇一會兒。');
     const y=liveSnapshot?.yesterday;
-    one('#yester5').textContent=usable&&Number.isFinite(y)&&Math.abs(temp-y)>=1?'比昨天同時'+(temp>y?'暖':'涼')+'了 '+Math.abs(temp-y).toFixed(1)+'°。'+(temp<y?'別忘了添衣。':'今天也照自己的步調走。'):'';
-    if(warn)words.textContent=windWarning?'風掠過田野，屋裡留著暖意。':unverified?'天色在變，留意最新消息。':'平安回家，便是好風景。';
+    one('#yester5').textContent=usable&&Number.isFinite(y)&&Math.abs(temp-y)>=1?'比昨天同時'+(temp>y?'暖':'涼')+'了 '+Math.abs(temp-y).toFixed(1)+'°。'+(temp<y?'別忘了添衣。':'今天工作還順嗎？'):'';
+    if(warn)words.textContent=windWarning?'花壇風比較大，留意側風喔。':unverified?'天色在變，留意最新消息。':'回家路上小心喔。';
     if(words.textContent.includes('，')&&words.childElementCount===0){const [a,...r]=words.textContent.split('，');words.replaceChildren(a+'，',document.createElement('br'),r.join('，'))}
     const color=m-sunset;
     b.style.setProperty('--bluehour',Math.max(0,1-Math.abs(color-24)/42)*.48);
@@ -5828,7 +5954,7 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
   };
   function greeting6(defaultText){
     const voice=one('#tone5').value;
-    const text=one('#message6').value.trim()||({friend:'想把這片天空，寄給遠方的你。',family:'有空回家吃飯，留一盞燈等你。',self:'留一點時間，給努力的自己。',love:WL.active()==='10007010'?'八卦山下的風很輕，想和你一起走回家。':WL.active()===WL.home?'把花壇的晚風，和想念一起寄給你。':'有些牽掛，每天都一樣。',far:'隔著不同的天空，願你那裡也有好風景。',morning:'早安，願今天有好事發生。',night:'晚安，今天也辛苦了。',none:''}[voice]??defaultText);
+    const text=one('#message6').value.trim()||({friend:'想把這片天空，寄給遠方的你。',family:'這週末要不要回家吃飯？',self:'今天想吃點什麼？',love:WL.active()==='10007010'?'八卦山下的風很輕，想和你一起走回家。':WL.active()===WL.home?'把花壇的晚風，和想念一起寄給你。':'今天有點想你。',far:'你那邊今天也這個天氣嗎？',morning:'早安，昨晚睡得好嗎？',night:'晚安，今天也辛苦了。',none:''}[voice]??defaultText);
     const chars=Array.from(text.replaceAll('\n',' ')),n=chars.length;
     if(n<=13&&!text.includes('，'))return [text];
     let mid=chars.indexOf('，')+1;if(mid<2||mid>16||n-mid>16)mid=Math.ceil(n/2);
@@ -5897,7 +6023,7 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
       ctx.save();ctx.translate(w-141,120);ctx.rotate(-.16);ctx.drawImage(seal,-96,-96,192,192);ctx.restore()
     }
     const y=dual?1350:postal?1230:lock?1950:mode===1920?1480:1080;
-    greeting6(dual?'不同的天空，同一份牽掛。':(ed.name&&WL.note10(k,own.wx))||WL.poem(k,own.wx,own.temp)||'把今天的天空，寄給你。').forEach((line,i)=>text(line,mid,y+i*84,lock?65:54,color));
+    greeting6(dual?'你那邊的天氣，跟我這裡一樣嗎？':(ed.name&&WL.note10(k,own.wx))||WL.poem(k,own.wx,own.temp)||'把今天的天空，寄給你。').forEach((line,i)=>text(line,mid,y+i*84,lock?65:54,color));
     text(one('#sign6').value.trim()||'W E A T H E R   L E T T E R S',mid,y+201,34,postal?'#904937':gold)
   }
 
@@ -6175,7 +6301,7 @@ label('天 氣 來 信',38,social?338:145,gold);label('W E A T H E R   L E T T E
           label(condition+'   ·   '+cardStamp,39,social?667:443,'#fffdf4');
           ctx.shadowBlur=0;
         }
-        const greeting=liveVerse((new Date(Date.now()+28800000).getUTCHours()*60))||(warn?'風大的日子，願你一路平安。':info.wet==='1'?'今天的花壇有雨，記得帶傘。':'捎一片花壇的天空，給今天的你。');
+        const greeting=liveVerse((new Date(Date.now()+28800000).getUTCHours()*60))||(warn?'外頭風大，騎車留意側風。':info.wet==='1'?'今天的花壇有雨，記得帶傘。':'今天花壇的天氣，你那邊呢？');
 const lines=greeting6(social?greeting:phrase);
 
 

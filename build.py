@@ -217,14 +217,14 @@ def render_week(week: list[dict[str, Any]]) -> str:
 
 # ===== 氛圍版（2026-12-26）：今日一句／生活陪伴／一週溫度金線 =====
 MOOD_LINES = {
-    "wind": ["風大的一天，把步調放慢一點。", "風在趕路，你不用跟著趕。", "今天的風有點急，人可以穩一點。"],
-    "rain": ["雨天適合把行程留一點空白。", "下雨的日子，慢慢來也很好。", "帶著傘出門，心裡比較踏實。"],
-    "cold": ["天冷的時候，先把自己照顧暖。", "清晨偏冷，出門前多加一件。", "冷空氣來了，熱飲和外套都別省。"],
-    "swing": ["早晚像兩個季節，記得帶外套。", "溫差大的一天，洋蔥式穿法最安心。", "白天暖、清晨涼，別被中午騙了。"],
-    "hot": ["太陽很認真，你記得補水休息。", "熱天慢慢走，陰涼處多停一下。", "今天適合把步調放涼一點。"],
-    "sun": ["有陽光的日子，心情也亮一點。", "好天氣，適合出門走走。", "陽光正好，把今天過得明亮些。"],
-    "aqi": ["空氣不太好，今天對自己溫柔一點。", "空品偏差，戶外活動量力而為。", "今天少一點奔波，多一點休息。"],
-    "calm": ["平穩的一天，適合把日子過好。", "天氣安靜，心也可以安靜。", "不冷不熱，正好慢慢來。"],
+    "wind": ["風大，騎車留意側風。", "外頭風大，陽台的衣服夾好了嗎？", "今天風大，帽子容易飛。", "陣風明顯，雨傘要拿穩。", "風有點大，窗戶關好了嗎？"],
+    "rain": ["今天有雨，傘帶了嗎？", "雨天鞋子容易濕。", "雨衣放車廂了嗎？", "下雨天，騎車慢一點。", "今天有雨，曬衣服要留意喔。"],
+    "cold": ["天氣偏冷，外套帶著喔。", "冷天來碗熱湯剛好。", "今天冷，早餐想喝熱豆漿嗎？", "冷風吹起來，耳朵最有感。", "今天騎車，手套派得上用場。"],
+    "hot": ["今天熱，水壺裝滿了嗎？", "天氣熱，冰茶特別好喝。", "今天有點熱，遮陽傘用得上。", "天氣熱，午餐來碗涼麵嗎？", "今天適合吃冰。"],
+    "sun": ["有太陽，曬衣服方便多了。", "今天有陽光，太陽眼鏡用得上。", "陽光照進來，窗邊暖暖的。", "有陽光，拍照不用開燈。", "今天有太陽，帽子帶了嗎？"],
+    "aqi": ["空品較差，今天適合在室內活動。", "空品欠佳，今天適合室內運動。", "空氣不太好，戶外別待太久。", "空品偏差，運動前看看指標。", "今天空品較差，敏感族群多留意。"],
+    "swing": ["早晚溫差大，外套帶著走。", "今天溫差明顯，薄外套用得上。", "早晚涼，中午可能穿不住外套。", "早晚溫差大，短袖配外套剛好。", "今天溫差大，晚上可能要加件衣服。"],
+    "calm": ["今天花壇的天氣變化不大。", "今天的天氣還算穩定。", "今天這樣穿，舒服嗎？", "窗外的天色跟昨天像嗎？", "今天看得到八卦山嗎？"],
 }
 
 
@@ -260,7 +260,7 @@ def mood_kind(data: dict[str, Any]) -> str:
 
 
 def mood_sentence(data: dict[str, Any], kind: str) -> str:
-    lines = MOOD_LINES[kind]
+    lines = MOOD_LINES[kind][:3]
     seed = sum(ord(c) for c in str(data.get("report_date", "")))
     return lines[seed % len(lines)]
 
@@ -292,7 +292,7 @@ def render_care(data: dict[str, Any], kind: str) -> str:
     elif hi is not None and hi >= 26:
         parts.append("穿得透氣一點，記得補水")
     else:
-        parts.append("照平常的步調出門就好")
+        parts.append("今天穿平常那套就好")
     if kind == "wind":
         parts.append("騎車注意側風，陽台物品先固定")
     if rain_med >= 40:
@@ -561,41 +561,33 @@ def journal(data, kind):
     season = day.month%12//3
     verses = {
         "立春":"風還涼，田埂已悄悄換上新綠。", "雨水":"雨滴把窗外的綠，洗深了一點。",
-        "驚蟄":"春雷喚醒泥土裡的小住客。", "春分":"晝夜平分，一半留給花，一半留給夢。",
+        "驚蟄":"春雷喚醒泥土裡的小住客。", "春分":"白天和夜晚差不多長。",
         "清明":"沿著山腳的小路，想起一起走過的人。", "穀雨":"田裡盛著水，也盛著一片天。",
-        "立夏":"把竹椅搬到簷下，等第一陣晚風。", "小滿":"穀粒慢慢飽滿，日子也留一點空白。",
+        "立夏":"把竹椅搬到簷下，等第一陣晚風。", "小滿":"田裡的穀粒漸漸飽滿了。",
         "芒種":"風吹過稻田，一波一波都是夏天。", "夏至":"長長的白日，把影子收在腳邊。",
         "小暑":"一朵茉莉，替傍晚留住清香。", "大暑":"冰塊碰著杯沿，是盛夏的聲音。",
         "立秋":"暑氣還在，日光已慢慢往回走。", "處暑":"等一陣風，把午後的熱帶走。",
         "白露":"草葉上的露水，藏著清晨的光。", "秋分":"白晝與黑夜，在秋天又碰了一次面。",
-        "寒露":"晨起的涼意，值得多一件薄衫。", "霜降":"八卦山的輪廓，在暮色裡一層層展開。",
+        "寒露":"早晚多了點涼意。", "霜降":"八卦山的輪廓，在暮色裡一層層展開。",
         "立冬":"把熱湯端上桌，冬天就有了香氣。", "小雪":"花壇的冬意，從袖口的一陣風開始。",
         "大雪":"山色沉靜，窗裡的燈慢慢亮起。", "冬至":"白日漸長，光一點一點回來了。",
-        "小寒":"用雙手捧住杯子，留一點暖。", "大寒":"走到冬天深處，春天也近了。",
+        "小寒":"這時候喝熱茶剛好。", "大寒":"走到冬天深處，春天也近了。",
     }
     ritual = render_ritual(data)
     verse = next((v for k,v in verses.items() if k in ritual), "今天，也看看花壇的天空。")
-    tips = {
-        "wind":("挑一張喜歡的唱片，讓屋裡有自己的節奏。","把椅子挪到窗邊，看看樹梢怎麼寫風。"),
-        "rain":("把傘放在門邊，回來時換上乾爽的襪子。","留一頁書，配著屋簷下的雨聲讀。"),
-        "cold":("把常用的杯子溫一溫，再泡一壺茶。","讓一碗熱湯，替今天收尾。"),
-        "hot":("切一盤冰涼的水果，留給午後。","出門前，先把水壺裝滿。"),
-        "aqi":("今天就在屋裡，聽完一張專輯。","把想看的電影找出來，留給今晚。"),
-        "sun":("把床單洗一洗，收一點陽光回家。","替窗台的綠葉拂一拂灰。"),
-        "swing":("把薄外套掛在門邊，留給晚歸的自己。","替傍晚留一件披肩。"),
-        "calm":("挑一張近照，捎給想念的人。","整理一小角桌面，留給喜歡的花。")}
+    tips = {key: values[3:] for key, values in MOOD_LINES.items()}
     severe = any(any(w in a.get("title","") for w in ("颱風","豪雨","高溫","大雨","雷雨","低溫")) for a in data.get("alerts") or [])
     choice = "aqi" if (aq.get("aqi") or 0)>=101 else kind
     tip = tips[choice][day.toordinal()%2]
     if not data.get("alerts") and choice=="calm" and day.weekday()>=5:
-        tip = "週末，留一頓不用看時鐘的早餐。"
+        tip = "週末啦，早餐吃到幾點？"
     if day.weekday()==4 and choice=="calm":
-        tip = "這一週辛苦了，今晚留給自己喜歡的事。"
+        tip = "星期五了，今晚有想看的節目嗎？"
     if severe:
         tip = "請先查看氣象署最新警特報，再決定行程。"
-    closing = dict(wind="風再大，也願你一路平安。",rain="願回家的路上，有一把好傘。",cold="夜裡，記得替自己添一床被。",hot="願晚風帶來一點清涼。").get(choice,"願今天有一刻，剛好屬於你。")
+    closing = dict(wind="今天風大，回家路上小心喔。",rain="今天有雨，傘別忘在外面喔。",cold="晚上有點冷，被子夠暖嗎？",hot="今天熱，冰箱有涼的嗎？").get(choice,"今天晚餐吃什麼？")
     if severe:
-        closing = "願你和家人都平安。"
+        closing = "今天有氣象提醒，請留意最新消息。"
     return {
         "{{DAY}}":day.isoformat(), "{{SEASON}}":"冬春夏秋"[season],
         "{{NEXT_RISE}}":clock(sunlight(day+timedelta(days=1))[0]), "{{NEXT_MIN}}":str(sunlight(day+timedelta(days=1))[0]), "{{RISE}}":str(rise), "{{SET}}":str(setting),
@@ -666,39 +658,21 @@ def edition(data, path, kind):
 def daily_words(data, kind):
     from datetime import date
     day = date.fromisoformat(data["report_date"][:10])
-    lines = {
-        "wind":"風在趕路，腳步留給自己。|風拂樹梢，聽見了嗎？|風掠過田埂，山還在原地。|風有些急，出門多留幾分鐘。|風從窗邊過，屋裡自有節奏。",
-        "cold":"天涼了，讓掌心先暖起來。|冷空氣來了，記得添衣。|天氣偏冷，適合熱湯。|早晚有涼意，別忘了外套。|風裡有些冷，杯裡有些暖。",
-        "rain":"今天有雨意，傘就放在門邊。|天色柔了，給行程留點空白。|雲影低垂，聽一聽屋簷。|出門帶把傘，腳步更從容。|雲裡藏著雨，別忘了帶傘。",
-        "hot":"熱意漸濃，記得補水。|日頭有勁，樹蔭格外可愛。|天氣熱了，把水壺裝滿。|暑氣裡，留一口清涼。|避開暑氣，給身體歇一歇。",
-        "aqi":"空品欠佳，行程留點彈性。|空氣有些沉，今天少些奔波。|空品要留心，運動放輕些。|留意空品，先看看監測值。|空品偏差，減少戶外久留。",
-        "sun":"日光入窗，今天多了一點亮。|光落在田間，風景有了顏色。|天光明朗，抬頭看看山。|晴光裡，連影子都有輪廓。|有陽光的日子，窗邊正好。",
-        "swing":"早晚溫差大，外套帶著走。|朝夕有涼意，穿搭留點彈性。|白天和夜裡，像兩個季節。|溫度起落間，多備一件衣。|溫差明顯，出門多想一步。",
-        "calm":"花壇的天空，今天慢慢讀。|日子平常，也值得記住。|看看遠山，讓眼睛歇一歇。|平靜的一天，從容一點。|今天，聽聽小鎮的聲音。"
-    }
     n = day.toordinal()
-    lead = lines[kind].split("|")[n%5]
-    if n%3:
-        suffix = {
-            "wind":["風急，腳步放穩些。","腳步可以慢一些。"],
-            "sun":["光影落在窗前。","天色敞亮，心也舒展。"],
-            "hot":["給自己一點清涼。","記得躲一躲暑氣。"],
-            "cold":["有點冷，衣服穿暖。","冷天裡，熱茶剛好。"],
-            "rain":["有雨意，傘別忘了。","給雨留一點時間。"],
-            "calm":["日子有自己的節奏。","小鎮也有安靜時分。"],
-            "swing":["溫差大，記得添衣。","日夜之間，記得保暖。"],
-            "aqi":["空品偏差，多留心。","戶外行程量力而為。"],
-        }[kind][n%3-1]
-        lead = lead.split("，")[0]+"，"+suffix
+    lines = MOOD_LINES[kind]
+    lead = lines[n % len(lines)]
+    tips = {
+        "wind": ("陽台曬的衣服，夾子多夾一個。", "路口的風有時會特別強。"),
+        "rain": ("折傘放包包了嗎？", "鞋底濕了，走磁磚地要小心。"),
+        "cold": ("騎車戴手套會舒服些。", "今天很適合吃小火鍋。"),
+        "hot": ("冰箱裡有冰涼的水果嗎？", "中午太曬，走騎樓比較涼。"),
+        "swing": ("騎車多帶件防風外套。", "早晚跟中午穿的可能不太一樣。"),
+        "aqi": ("運動前可以看看附近的空品。", "外面空氣不太好，室內比較合適。"),
+        "sun": ("中午的太陽比較曬。", "曬被子最喜歡這種天氣。"),
+        "calm": ("週末啦，今天睡到幾點？" if day.weekday()>=5 else "今天上班還順嗎？", "今天早餐吃什麼？"),
+    }
 
-    # Three independent cycles give 30 days of distinct pairings.
-    time = ["留一首歌的時間","空出十分鐘","趁著茶還溫熱","等手邊的事告一段落","找個舒服的角落","在下一次忙碌之前"][n%6]
-    action = ["翻幾頁上回沒讀完的書。","寫下今天想記住的小事。","挑張照片，捎給想念的人。","抬頭看看窗外的天色。","聽一首久違的老歌。"][n%5]
-    if day.weekday()>=5:
-        time = ["週末的空檔","難得的休息日","這個週末","趁著週末","週末留一點時間","給週末一點留白"][n%6]
-    if n%6==0 and n%5==4:
-        time = "找個自在的角落"
-    return lead, time+"，"+action
+    return lead, tips[kind][n%2]
 
 
 def reading_guide(data, kind):
@@ -719,7 +693,7 @@ def reading_guide(data, kind):
             until = f'<small>預計至 {esc(end[5:16].replace("-","/"))}</small>' if len(end)>=16 else ""
             lines.append(f'<span data-until="{esc(end)}"><b>{esc(a.get("title"))}</b> {until}</span>')
         detail = f'本站預估最大陣風 {r(gust)} km/h。' if strong and gust is not None else ""
-        advice = "騎車留意側風，固定陽台物品。" if strong else "出行前請查看最新警特報。"
+        advice = "騎車留意側風，固定陽台物品。" if strong else "出門前，看看氣象署的最新提醒。"
         warning = ('<div class="alert-banner" role="note"><div>彰化縣 · '+ '　'.join(lines)+'</div>'
                    +detail+advice+' <a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">氣象署 ↗</a></div>')
     care = []
@@ -739,7 +713,7 @@ def reading_guide(data, kind):
         care.append("陣風較強，留意側風。")
     pick = -1
     if alerts or strong:
-        note = "今天的安排先看警示，戶外行程留些彈性。" if alerts else "風勢偏強，今天適合安排室內活動。"
+        note = "今天有氣象提醒，出門前看看最新消息。" if alerts else "風勢偏強，今天適合安排室內活動。"
     elif (aqi or 0)>=101 or (uv or 0)>=8:
         note = "留意空品與紫外線，今天不推薦戶外時段。"
     elif aqi is None or uv is None or not (data.get("quality_gate") or {}).get("passed"):
@@ -766,7 +740,7 @@ def reading_guide(data, kind):
     if day.day==1:
         seasonal = "新年第一頁，從花壇的天空開始。" if day.month==1 else f"{day.month} 月，你好。新的一頁，從窗外的天光開始。"
     if (day+timedelta(days=1)).day==1:
-        seasonal = "今年最後一份日報，謝謝你陪花壇走過晴雨。" if day.month==12 else "這個月，有哪一天特別值得記住？"
+        seasonal = "今年最後一份日報，謝謝你陪花壇走過晴雨。" if day.month==12 else "這個月快過完了。"
     return {"{{ALERT_BANNER}}":warning,"{{GUIDE}}":band,
             "{{CARE_HTML}}":'<div class="care">'+"".join(care)+'</div>' if care else "",
             "{{CALENDAR}}":seasonal}
@@ -823,7 +797,7 @@ def build_report(template_path: str, data_path: str, out_html: str, out_md: str,
 
     replacements.update(reading_guide(data,kind))
     if replacements["{{DANGER}}"]=="0" and kind=="wind" and (data.get("alerts") or []):
-        replacements["{{TIP}}"] = "在窗邊坐一會兒，聽聽風走過樹梢。"
+        replacements["{{TIP}}"] = "風比較強，陽台的衣服夾緊一點喔。"
     html_out = tpl
     for k, v in replacements.items():
         html_out = html_out.replace(k, v)

@@ -111,3 +111,33 @@ assert.match(ctx.note10('10007080','晴','颱風'),/風|家|平安|屋/)
 now+=86400000
 assert.equal(ctx.edition16('10007080').local,'')
 console.log('12 local editions, 384 scene variants, lunar dates and midnight checks passed')
+
+// Keep reminders practical even when a holiday and a weather alert overlap.
+const stamps17=new Set()
+for(let county=0;county<22;county++){
+ const key=Object.keys(places).find(k=>places[k][0]===county)
+ const ed=local16(key,'2027-12-25')
+ const seal=ctx.seal16(ed,'#754433')
+ assert.ok(seal.includes(places[key][1]))
+ stamps17.add(seal.split('<text')[0])
+ for(const id of [0,1,2,3,5,6,7,8,9,10,11,12,13,14,15]){
+  for(const white of [true,false]){
+   const svg=scene(key,region(key),id,white,white,white?740:1160,'晴')
+   assert.doesNotMatch(svg,/undefined|NaN|<animate|<script/)
+  }
+ }
+}
+assert.equal(stamps17.size,22)
+const preachy17=/願你|留給自己|步調|你已經|抱抱自己|人生|你值得|努力的自己|今天的忙|留一點空白|手機放下來/
+for(let name of ['template.html','out/report.html','build.py'])assert.ok(!preachy17.test(fs.readFileSync(name,'utf8')),name)
+for(const date of ['01-12','02-20','06-09','08-08','09-15','12-25','12-31']){
+ for(const hour of [7,12,15,18,21]){
+  now=Date.parse('2027-'+date+'T'+String(hour).padStart(2,'0')+':00:00+08:00')
+  for(const key of ['10007080','10007010','63000020','65000240','67000020']){
+   assert.match(ctx.note10(key,'晴','強風'),/風/)
+   assert.match(ctx.note10(key,'大雨'),/雨/)
+   assert.doesNotMatch(ctx.note10(key,'晴'),preachy17)
+  }
+ }
+}
+console.log('22 stamp motifs, 660 holiday layouts and 175 greeting scenarios checked')
