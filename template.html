@@ -2258,6 +2258,7 @@ body.scrolling91 #top .vista *,body.scrolling91 #top .vista:before,body.scrollin
 #picker6 .favLine62{flex-wrap:wrap;gap:2px 8px;padding:8px 0}
 #picker6 .manage92{flex-basis:100%;display:flex;align-items:center;gap:8px}
 #picker6 .manage92 button{font-size:15px;color:inherit;border:1px solid var(--rule61);border-radius:12px;padding:4px 10px}
+#picker6 #order921:not([hidden]){display:block;font-size:13px;margin-top:4px}
 #picker6 .manage92 button:first-child{margin-right:auto}
 #picker6 .manage92 button:disabled{opacity:.48;cursor:default}
 #picker6{overscroll-behavior:contain}
@@ -2297,10 +2298,10 @@ body.scrolling91 #top .vista *,body.scrolling91 #top .vista:before,body.scrollin
 <h2>牽掛的地方</h2><small>WEATHER LETTERS　/　02</small>
 <p>今天，想看看哪裡的天空？</p>
 <input id="search6" type="search" placeholder="搜尋縣市或鄉鎮，台、臺都可以" aria-label="搜尋地區">
-<div id="favorites62"><div class="favTitle62">我的收藏 <span id="count62"></span></div><div id="rows62"></div><div role="status" id="notice62"></div></div>
+<div id="favorites62"><div class="favTitle62">我的收藏 <span id="count62"></span></div><small id="order921">用 ↑ ↓ 調整首頁順序</small><div id="rows62"></div><div role="status" id="notice62"></div></div>
 <button id="geo6">◎ 使用目前位置</button><button id="noGeo6">不定位</button>
 <div id="near6" role="status"></div><small>定位只在本機比對附近地區，不儲存座標。可在齒輪設定開啟方式。</small>
-<div id="manage6"><label class="opt70"><input type="checkbox" id="pairOpt70">兩地小語 · 使用本機近期觀測</label><label class="opt70"><input type="checkbox" id="commute80">通勤提醒 · 依家與工作地點</label><strong id="current6"></strong><button id="link6">分享地區</button><br><button id="default6">設為預設</button>
+<div id="manage6"><label class="opt70"><input type="checkbox" id="pairOpt70">兩地小語 · 使用本機近期觀測</label><label class="opt70"><input type="checkbox" id="commute80">通勤提醒 · 依家與工作地點</label><strong id="current6"></strong><button id="link6">分享地區</button>
 <details id="edit70"><summary>地點暱稱與關係</summary><input id="placeNick6" maxlength="15" placeholder="地區暱稱，如「我們的家」" aria-label="地區暱稱"><details id="relation61"><summary>這裡對我來說…</summary><div id="roles61"></div><small>可複選，僅在這部裝置用於溫暖問候。</small></details></details></div>
 <div id="list6"></div></dialog>
 <div id="dock6"><button id="today6">今日來信</button><button id="all6">牽掛的地方</button><button id="post6">風景郵局</button></div>
@@ -2416,7 +2417,7 @@ body.scrolling91 #top .vista *,body.scrolling91 #top .vista:before,body.scrollin
 
 </aside>
 <footer>
-  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 9.2　·　花壇鄉</small></footer>
+  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 9.2.1　·　花壇鄉</small></footer>
 </div>
 
 
@@ -3014,23 +3015,19 @@ function scene(id,wx='',portrait=false,ratio=0){
 prefs.roles ||= {};
  function settings92(){
    mode92.value=prefs.start||'fixed';
-   if(!base92.options.length)base92.add(new Option(full(prefs.base),prefs.base));
-   if(!Array.from(base92.options).some(o=>o.value===prefs.base))base92.replaceChildren(new Option(full(prefs.base),prefs.base));
-   base92.value=prefs.base;
+   const options=prefs.saved.map(k=>new Option(full(k),k));
+   const listed=prefs.saved.includes(prefs.base);
+   if(!listed){
+     const empty=new Option(options.length?'請從收藏選擇':'請先加入收藏','');
+     empty.disabled=true;options.unshift(empty)
+   }
+   base92.replaceChildren(...options);base92.disabled=!prefs.saved.length;
+   base92.value=listed?prefs.base:'';
    $('label92').textContent=mode92.value==='fixed'?'預設地點':'備用地點';
    hint92.textContent=mode92.value==='near'?'開啟時比對鄰近鄉鎮，不儲存座標。無法定位時顯示備用地點。':mode92.value==='last'?'下次開啟回到上次查看的地點。分享連結不影響設定。':'下次開啟會顯示預設地點，平常切換不會改變設定。'
+   if(!listed)hint92.textContent='目前保留'+full(prefs.base)+'。'+(prefs.saved.length?'可從收藏改選。':'請先點 ⊕ 加入收藏。')
  }
  settings92();
- $('sizes').addEventListener('toggle',()=>{
-   if(!$('sizes').open||base92.options.length>1)return;
-   const groups=new Map();
-   for(const k of ids){
-     const city=cities[places[k][0]];
-     if(!groups.has(city)){const g=document.createElement('optgroup');g.label=city;groups.set(city,g)}
-     groups.get(city).append(new Option(full(k),k))
-   }
-   base92.replaceChildren(...groups.values());base92.value=prefs.base
- });
  function configure92(k,mode){
    if(!ids.includes(k))return;
    const previousMode=prefs.start;prefs.base=k;prefs.start=mode;
@@ -3041,8 +3038,9 @@ prefs.roles ||= {};
    return saved.start===mode&&saved.base===k
  }
  mode92.onchange=()=>configure92(prefs.base,mode92.value);
- base92.onchange=()=>configure92(base92.value,mode92.value);
+ base92.onchange=()=>{if(prefs.saved.includes(base92.value))configure92(base92.value,mode92.value)};
  function default92(k){
+   if(!prefs.saved.includes(k))return;
    const ok=configure92(k,'fixed');list();
    $('notice62').textContent=ok?'下次開啟將顯示'+full(k)+'。':hint92.textContent
  }
@@ -3067,9 +3065,11 @@ prefs.roles ||= {};
    for(const a of [prefs.saved,savedOrder62,favOrder62]){
      const i=a.indexOf(k),j=a.indexOf(next);[a[i],a[j]]=[a[j],a[i]]
    }
-   store();savedRows62();updateTop();
+   store();settings92();savedRows62();updateTop();
    $('notice62').textContent=JSON.stringify(get('prefs',{}).saved)===JSON.stringify(prefs.saved)?places[k][1]+'已移至第 '+(prefs.saved.indexOf(k)+1)+' 位。':'未能儲存排序。';
-   $('rows62').querySelector('[data-move="'+k+'_'+step+'"]:enabled')?.focus({preventScroll:true})
+   const row=$('rows62').querySelector('[data-pin="'+k+'"]').closest('.favLine62');
+   row.scrollIntoView({block:'nearest',behavior:'instant'});
+   if(keyboardPlace)(row.querySelector('[data-move="'+k+'_'+step+'"]:enabled')||row.querySelector('[data-move]:enabled'))?.focus({preventScroll:true})
  }
 const roles=['我們的家','娘家','工作地點','旅行目的地','牽掛的人'];
 function rolesPanel(){
@@ -3192,6 +3192,7 @@ function bands61(items){
  function savedRows62(){
    const rows=$('rows62'),term=findText($('search6').value);
    rows.replaceChildren();
+   $('order921').hidden=prefs.saved.length<2||!!term;
    $('count62').textContent=prefs.saved.length+' / 8';
    for(const k of favOrder62){
      if(term&&!findText(full(k)+(prefs.alias[k]||'')).includes(term))continue;
@@ -3218,7 +3219,7 @@ function bands61(items){
        move.dataset.move=k+'_'+step;move.disabled=!prefs.saved[prefs.saved.indexOf(k)+step];
        move.setAttribute('aria-label',(step<0?'上移 ':'下移 ')+full(k));controls.append(move)
      }
-     line.append(controls);rows.append(line);
+     if(saved)line.append(controls);rows.append(line);
    }
    $('favorites62').hidden=!rows.childElementCount;
  }
@@ -3236,8 +3237,8 @@ function bands61(items){
      prefs.skipPair=(prefs.skipPair||[]).filter(id=>id!==k);
      undone62.delete(k);
    }
-   store();updateTop();savedRows62();
-   const status=index>=0?'已取消收藏'+(k===prefs.base?'，仍保留開啟設定':k===active?'，仍在查看':''):undo?'已復原收藏':'已加入收藏';
+   store();settings92();updateTop();savedRows62();
+   const status=index>=0?'已取消收藏'+(k===prefs.base?'，保留原設定直到改選預設地點':k===active?'，仍在查看':''):undo?'已復原收藏':'已加入收藏';
    $('notice62').textContent=places[k][1]+status+'。';
    if(JSON.stringify(get('prefs',{}).saved)!==JSON.stringify(prefs.saved))$('notice62').textContent='未能儲存變更，重新載入後可能還原。';
    $('rows62').querySelector('[data-place="'+k+'"]')?.focus({preventScroll:true});
@@ -3255,7 +3256,6 @@ function bands61(items){
  function list(){
    const box=$('list6'),term=findText($('search6').value);box.replaceChildren();
    savedRows62();
-   $('default6').textContent=prefs.base===active&&(!prefs.start||prefs.start==='fixed')?'✓ 預設地點':'設為預設';
    const head=t=>{let h=document.createElement('h3');h.textContent=t;box.append(h)};
    const add=(k,parent=box)=>parent.append(button(full(k)+(prefs.alias[k]?' · '+prefs.alias[k]:''),()=>select(k)));
    if(term){ids.filter(k=>findText(full(k)+(prefs.alias[k]||'')).includes(term)).forEach(k=>add(k));if(!box.childElementCount)box.textContent='查無此地，試試縣市或鄉鎮名稱。';return}
@@ -3272,7 +3272,6 @@ function bands61(items){
  }
  $('choose6').onclick=$('all6').onclick=pick;$('search6').oninput=()=>{$('notice62').textContent='';list()};
  $('close6').onclick=()=>$('picker6').close();$('picker6').onclose=()=>gps++;
- $('default6').onclick=()=>default92(active);
  const picker92=$('picker6');
  picker92.addEventListener('keydown',()=>picker92.classList.remove('pointer92'));
  let outside92=false;
@@ -3442,7 +3441,7 @@ function bands61(items){
    return '<div class="end62"><svg viewBox="0 0 220 54" aria-hidden="true"><circle cx="113" cy="17" r="11" fill="currentColor" opacity=".18"/><path d="M3 42 Q33 38 48 30 T84 31 Q111 39 135 25 T177 31 T217 42 M26 45 Q49 33 77 39 T138 35 T197 45" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="113" cy="17" r="7" fill="currentColor"/>'+(local?'<path fill="none" stroke="currentColor" d="M66 32V21H85V31M64 21L76 16L87 21ZM75 22V30M80 22V30"/>':seal85(k))+' </svg><div class="place62">'+esc(town)+'的'+when+'</div>'+
     (facts.length?'<div class="facts62">'+facts.join('　')+' · 截至 '+hm(Date.parse(sourceTime))+'</div>':'')+
     (['warm','poet'].includes(prefs.voice)?'<p>'+esc(text).replace('，','，<wbr>')+'</p>':'')+
-    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 9.2　·　'+esc(town)+'</div></div>';
+    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 9.2.1　·　'+esc(town)+'</div></div>';
  }
  function weekday62(d,now){
    const days=Array.from({length:8},(_,j)=>now+j*24*H);
