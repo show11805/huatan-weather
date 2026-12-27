@@ -166,7 +166,9 @@ page=page[:copy]+"""   const label=q('#copyStatus14'),btn=q('#copy14')
 """+page[stop:]
 from private19.performance20 import tune
 page=tune(page)
-update("  local75.classList.add('wait75');","  local75.classList.add('wait75');setTimeout(()=>{if(local75.classList.contains('wait75'))local75.classList.add('slow21')},650);")
+update('<div id="local6">','<div id="local6" class="wait75">')
+update("  local75.classList.add('wait75');","  const slow22=setTimeout(()=>{if(local75.classList.contains('wait75'))local75.classList.add('slow21')},1800);")
+update("local75.classList.remove('wait75');status75.remove();","clearTimeout(slow22);local75.classList.remove('wait75','slow21');status75.remove();")
 update(' const stamps135=new WeakMap()', (here/'tips21.js').read_text('utf8')+'\n const stamps135=new WeakMap()')
 update(' return {prepareTheme20,quiet175,edition16',' return {tips21,prepareTheme20,quiet175,edition16')
 update("    one('#week .wd')?.classList.toggle('today',!stale);restore18();invalidate20();","    one('#week .wd')?.classList.toggle('today',!stale);if(!WL.isAway())WL.tips21(liveSnapshot);restore18();invalidate20();")
@@ -189,6 +191,8 @@ update('const pulse18=new EventTarget()', (here/'update201.js').read_text('utf8'
 update('if(r.status===401||r.status===403){access20(true);return null}', 'letters201.observe(r);if(r.status===401||r.status===403){access20(true);return null}')
 update('if(r.status===401||r.status===403)access20(true)','letters201.observe(r);if(r.status===401||r.status===403)access20(true)')
 update("      const url=new URL(location.href);url.searchParams.set('daily',today);","      letters201.observe(r);if(letters201.pending())return;const url=new URL(location.href);url.searchParams.set('daily',today);")
+from private19.performance22 import tune22
+page=tune22(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
@@ -200,6 +204,10 @@ index.write_text(html.replace('</body>', '<script>'+ (here/'owner-entry.js').rea
 if '--daily' in sys.argv:
     sys.exit(0)
 for f in ('seasons-21.webp','storm-21.webp'):shutil.copyfile(here/f,out/f)
+for kind in ('cold','warm','range','storm'):
+    for shade in ('light','dark'):
+        f=f'tip-{kind}-{shade}-22.webp'
+        shutil.copyfile(here/f,out/f)
 for f in ('admin.html','join.html','qr.js','admin.ico','admin-180.png'):shutil.copyfile(here/f,out/f)
 for f in ('icon-192.png','icon-512.png','icon.svg','manifest.webmanifest','apple-touch-icon.png','favicon.ico'):shutil.copyfile(repo/f,out/f)
 (out/'widget-map.json').write_text(json.dumps({'version':1140318,'script':widget}),encoding='utf8')
