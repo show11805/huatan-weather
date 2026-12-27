@@ -41,7 +41,7 @@ def export(root, source=Path('out/report.html')):
     if '// Island plates start' in js:
         plates = extract('// Island plates start', '// Island plates end')
         links = {}
-        for label in ('water', 'green', 'town'):
+        for label in ('water', 'green', 'town', 'festival'):
             function = re.search(r'^function '+label+r'15\(.*?^\}', plates, re.M | re.S)
             if not function:
                 raise ValueError('Missing island artwork: '+label)
@@ -80,4 +80,3 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 
 if __name__ == '__main__':
     export(Path(sys.argv[1]))
-

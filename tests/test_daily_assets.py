@@ -26,9 +26,9 @@ class TestDailyAssets(unittest.TestCase):
                 self.assertIn('首頁先看', body)
                 self.assertNotIn('postcards-', body)
                 assets = {p.name: p.read_bytes() for p in target.iterdir() if p.name != 'index.html'}
-                self.assertEqual(len(assets), 8)
+                self.assertEqual(len(assets), 9)
                 main = next(v for k,v in assets.items() if k.startswith('main-'))
-                for kind in ('green','town','water'):
+                for kind in ('green','town','water','festival'):
                     name = next(k for k in assets if k.startswith('island-'+kind+'-'))
                     self.assertNotIn(name, body)
                     self.assertIn(name.encode(), main)
@@ -40,4 +40,3 @@ class TestDailyAssets(unittest.TestCase):
                 if i:
                     self.assertEqual(previous, assets)
                 previous = assets
-

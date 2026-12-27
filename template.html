@@ -498,6 +498,10 @@ header{padding-bottom:20px}
   .slot{padding:16px 6px 15px}
   .sub2{font-size:.74em}
 }
+#body6 #top #bar6 #date61[data-sub]:not([data-sub=""]){display:grid;grid-template-columns:1fr auto;gap:0 12px}
+#body6 #top #bar6 #date61[data-sub]:not([data-sub=""]):before{grid-column:1;grid-row:1;text-align:left;justify-self:start}
+#body6 #top #bar6 #date61[data-sub]:not([data-sub=""]):after{content:attr(data-sub);grid-column:1;grid-row:2;font:italic 12px/1.25 Georgia,serif;letter-spacing:.035em;text-align:left}
+@media(max-width:390px){#body6 #top #bar6 #date61[data-sub]:not([data-sub=""]){gap:0 4px;font-size:12px}}
 </style>
 <style>
 html{background:#101719!important;scroll-padding-top:18px}
@@ -2843,7 +2847,7 @@ html[data-theme=paper] #body6{--paper14:#faf8f4;--deep14:#243f40;--edge14:#dfddc
 
 </aside>
 <footer>
-  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 15.0　·　花壇鄉</small></footer>
+  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 16.0　·　花壇鄉</small></footer>
 </div>
 
 
@@ -3094,7 +3098,10 @@ function rows90(root){
  }
 }
 
-function landscape12(code,region,id,pale,phone,minutes,wx='',rise=360,set=1080,white=pale,ratio=0){
+function landscape12(code,region,id,pale,phone,minutes,wx='',rise=360,set=1080,white=pale,ratio=0,edition={}){
+ const {local='',spring:stage=1}=edition
+ const bsk=region===22&&id===6,waterRace=id===11&&([12,16,17,39].includes(region)||region===24)
+ const feast=id!==16||!!local
  const names=['聖誕節','春節','中秋節','萬聖節','週末'],lines=['聖誕燈亮了，<br>繞點路去看看吧。','聞到年菜香了嗎？<br>回家吃飯囉。','月亮出來了，<br>一起分塊月餅吧。','今晚討到糖了嗎？<br>留一顆給我吧。','這週辛苦了，<br>想睡就瞇一下吧。']
 const more=[["元旦","新年的第一道光，<br>陪你慢慢醒來。","06:45","15","f2bc9a ffeac7 ffc67c","383456 955d60 fac089"],["元宵節","花燈都亮了，<br>湯圓想吃哪一種？","19:10","18","bbc0db f6e0cc f9c282","141b38 593958 dc7750"],["情人節","今天一起吃晚餐，<br>巷口那家也好。","17:20","20","f4c3c4 fce6db f6afa5","37283e 774054 c97975"],["清明節","泡杯茶吧，<br>想念的人慢慢想。","09:20","21","b4c9c6 e7eee6 d3e1d7","213744 395560 799e92"],["勞動節","難得放假，<br>想睡就多睡一會。","14:30","26","b5dace f3f1d0 f1da95","193640 396059 beaa68"],["母親節","買份媽媽愛吃的，<br>陪她喝下午茶吧。","15:10","27","f4d4c8 fff1df f8d0b5","42283d 874c5b d49582"],["端午節","粽子蒸好了，<br>趁熱吃一顆吧。","11:40","29","8ecfd6 e1f6ec c7e3ab","133744 236367 8cb898"],["父親節","陪爸爸坐一會，<br>聽他聊聊最近的事。","17:55","30","edc28d fbe9ca ffad65","263344 665049 d38451"],["七夕","七夕的晚上，<br>陪我走一小段吧。","20:10","27","a0afcf e3dbf2 ebcbdc","111633 2c315f 81658b"],["國慶日","雙十放假，<br>早餐慢慢吃吧。","08:15","24","94c7e2 e8f4fb fce4c4","153451 315b7e 9db8bf"],["跨年夜","一起等倒數吧，<br>明年也一起。","23:55","16","abbad1 e3dfeb d8bfaa","0b172b 202f4c 5a5366"]];names.push(...more.map(v=>v[0]));lines.push(...more.map(v=>v[1]))
 
@@ -3158,7 +3165,8 @@ const more=[["元旦","新年的第一道光，<br>陪你慢慢醒來。","06:45
  }
 const [winter,spring,moon,spooky,rest]=names.map((_,j)=>id===j)
 const sky=pale?[['#bcd6e1','#e4eded','#f4ceab'],['#eabcae','#fff2da','#ffb689'],['#a2b7d0','#dbe5ef','#fce6bd'],['#b9acc6','#f2d8cf','#eca874'],['#acd8df','#e5f3ea','#ffe9b6']]:[['#101f38','#244461','#548786'],['#291e38','#69374c','#ee8756'],['#0d1c38','#263966','#7087a7'],['#1c1632','#4c355e','#c27152'],['#183948','#33616d','#e3b580']]
-const [first,lights,love,qing,labor,mum,boat,dad,stars,flag,eve]=more.map((_,i)=>id===i+5)
+const [first,lights,love,qing,labor,mum,duan,dad,stars,flag,eve]=more.map((_,i)=>id===i+5)
+const boat=waterRace
 if(id>=5&&id<16)sky[id]=more[id-5][pale?4:5].split(' ').map(c=>'#'+c)
 if(id>=16)sky[id]=sky[4]
  // Twilight follows local sunrise and sunset. Leave the holiday palette visible.
@@ -3187,13 +3195,13 @@ let mx=phone?60:C-156,my=phone?Y-99:87,mr=moon?38:spooky?29:20
  }
 const spark=(x,y,z)=>dot(x,y,3*z,glow)+dot(x,y,z*.69,night?'#ffe9b9b0':milk)
 if(night&&!wet&&!over)out+=all(W/5,()=>dot(r()*W,r()*(Y-50),.25+r()*.75,'#fff8de99'))
-if(winter)out+=dot(mx,my,49,'url(#light)');if(first&&minutes<600){my=Y-83;mr=36;out+=all(20,i=>g(mx,my,1,'<g transform="rotate('+i*18+')">'+path("M-3 -26L0 -112L4 -26","#fff4cc44")+"</g>"))}if(!wet&&!over&&!spring&&!winter&&!lights&&!qing&&!stars&&!eve&&!love)out+=dot(mx,my,105,'url(#light)')+dot(mx,my,mr,'url(#moon)')+(moon?all(22,()=>dot(mx+r()*42-21,my+r()*42-21,1+r()*6,'#e2b77519')):'')
+if(winter)out+=dot(mx,my,49,'url(#light)');if(first&&minutes<600){my=Y-83;mr=36;out+=all(20,i=>g(mx,my,1,'<g transform="rotate('+i*18+')">'+path("M-3 -26L0 -112L4 -26","#fff4cc44")+"</g>"))}if(local!=="bay"&&!wet&&!over&&!spring&&!winter&&!lights&&!qing&&!stars&&!eve&&!love)out+=dot(mx,my,105,'url(#light)')+dot(mx,my,mr,'url(#moon)')+(moon?all(22,()=>dot(mx+r()*42-21,my+r()*42-21,1+r()*6,'#e2b77519')):'')
 if(winter)out+=g(mx,my,1,path('M0-11L2-2L10 0L2 2L0 11L-2 2L-10 0L-2-2Z','#fff'))
 const turn=(x,y,a,s)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+s+'</g>'
 const wing=(x,y,z,c)=>g(x,y,z,path('M-15-6Q-4-5 0 0Q5-8 14-7Q5-4 0 3Q-5-2-15-6',c))
 const gem=(x,y,z,c)=>g(x,y,z,path('M0-8Q.5-.7 6 0Q.5.7 0 8Q-.5.7-6 0Q-.5-.7 0-8',c))
 const skyLamp=(x,y,z)=>g(x,y,z,dot(0,1,16,glow)+path('M-8-11Q0-16 8-11L6 4L3 9H-3L-6 4Z','#e98242')+path('M-5-11Q0-13 5-11L2 8H-2Z','#ffc168')+el(0,8,4,1.3,'#fff6c1')+dot(0,4,3,'#fff7cc'))
-if(lights)out+=all(phone?12:29,i=>{const x=phone?(i%2?W-1:0)+(i%2?-1:1)*(14+r()*64):C-208+r()*426;return skyLamp(x,phone?Y-85-r()*110:40+r()*128,.25+r()*.62)})
+if(lights&&local==="pingxi")out+=all(phone?4:8,i=>{const x=phone?(i%2?W-1:0)+(i%2?-1:1)*(14+r()*64):C-208+r()*426;return skyLamp(x,phone?Y-85-r()*110:40+r()*128,.25+r()*.62)})
 if(first||qing||dad||labor)out+=all(6,i=>wing(mx+11+i*10,my-(phone?1:23)+Math.cos(i*.96)*6,.26+r()*.31,tone[3]))
 if(stars){
  const band=phone?'M-25 97C60 311 239 309 399 118':'M257-16Q470 264 757-10'
@@ -3202,10 +3210,6 @@ if(stars){
  out+=all(phone?340:670,i=>{let x=r()*W,h=phone?256-140*((x-C)/C)**2:128-145*((x-C)/245)**2;return dot(x,h+(r()+r()-1)*48,r()*.92+.16,i%3?'#fff3dba8':'#fff')})
  for(let x of [a,b])out+=dot(x,y,32,'url(#light)')+gem(x,y,1.5,milk)
  out+=all(9,i=>wing(a+8+(b-a-16)*i/8,y+54-21*Math.sin(i*.393),.33+i%3*.07,pale?'#393954':'#e2d7ed'))
-}
-if(eve&&minutes>=1080){
- const burst=(x,y,z,color)=>g(x,y,z,dot(0,0,28,color+'10')+all(36,i=>turn(0,0,i*10,pen('M0 -7Q-1 -18 0 -'+(26+r()*14),i%4?color:milk,i%3?.77:1.1)+dot(0,-39-r()*6,.9,milk)+dot(0,-12,1.05,gold)))+gem(0,0,.83,milk))
- out+=burst(phone?62:C-94,phone?218:82,1.22,pale?'#b54e58':'#ffad81')+burst(phone?W-57:C+100,phone?211:101,.98,pale?'#7564ad':'#9ce8fa')+burst(C+14,phone?259:50,.62,'#ffce78')
 }
 if(love){
  const balloon=(x,y,z,c)=>g(x,y,z,pen('M-6-2L-3 10H3L6-2',tone[3],.85)+rect(-3,8,6,5,'#795342')+path('M0 2C-41-21-11-44 0-28C12-44 40-21 0 2',c)+path('M0 2Q-17-26 0-28Q16-26 0 2','#ffdbaf88')+pen('M-15-17q-1-7 5-9','#fff1cd',1.6))
@@ -3254,13 +3258,12 @@ const lantern=(x,y,z)=>g(x,y,z,dot(0,0,23,glow)+pen('M0-18V18',gold,.85)+rect(-5
 const dim=(x,y,z)=>dot(x,y,2.3*z,'#f7c97529')+dot(x,y,z,pale?'#ffdd9edb':'#f4c47cbc')
 const strand=(x,y,w,n)=>pen('M'+x+' '+y+'q'+w/2+' 14 '+w+' 0','#5e493e',.7)+all(n,j=>{let t=j/(n-1);return dim(x+t*w,y+28*t*(1-t),.88)})
 if(qing)out+=all(7,i=>el(r()*W,Y-i*9,W*.52,9,'#e0eee521'))
-if(eve)out+=all(Math.ceil(W/16),i=>{let h=12+r()*30;return g(16*i,Y+7,1,rect(0,-h,14,h,tone[4])+rect(4,-h-5,6,6,tone[3])+all(3,j=>all(Math.floor(h/6),k=>rect(2+j*4,-h+3+k*6,1.7,2,r()>.55?gold:'#abb0c74d'))))})
 if(labor||dad||mum)out+=all(5,i=>g((i%2?W:0)+(i%2?-1:1)*(7+Math.floor(i/2)*23),Y+16,1,pen('M0 0Q-12-45 5-90M-4-39L-25-73M0-51L15-77',tone[4],4)+all(7,j=>bush(-24+r()*48,-58-r()*40,.96+r()*.76,j%2+1))))
 
 if(region<22||region>23){
  out+=island15()
- if(spring||lights||winter){
-   for(let j of [-1,1]){
+ if((spring||lights||winter)&&!openSea){
+   for(let j of [-1]){
      let left=C+j*(phone?98:149)
      out+=pen('M'+left+' '+(Y+12)+'v-37',tone[3],2)
      if(winter)out+=strand(left-25,Y-23,50,11)
@@ -3286,28 +3289,22 @@ let illuminations=''
 for(let side of [-1,1]){
  let x=side<0?0:W
  if(trio) out+=all(Math.ceil((C-124)/18),i=>bush(x-side*(i*18+r()*4),Y+26+r()*11,1.24+r()*1.18,2))
- if(winter)for(let i=0;i<3;i++){
+ if(winter)for(let i=0;i<(side<0?3:1);i++){
   let a=x-side*(18+i*25),b=Y+36-i*11,z=1.55-i*.43
   out+=pine(a,b,z)
   illuminations+=g(a,b,z,all(5,j=>strand(-6-j*3,-61+j*11,12+j*6,3+j))+dim(0,-82,1.48))
  }
  if(spooky)out+=g(x-side*8,Y+39,1,pen('M0 0Q18-65 -4-125M4-42L'+(-side*25)+'-84l0-24M4-71l'+(-side*47)+'-29l'+(-side*8)+'-17M2-94l'+(-side*22)+'-30',tone[4],4)+pen('M0-69l'+(-side*49)+'-20l'+(side*8)+'-13',tone[4],1.1))
 }
-const pumpkin=(x,y,z)=>g(x,y,z,el(1,1,17,4,'#1c162990')+dot(0,-9,27,glow)+pen('M0-16l2-6',tone[4],3)+el(0,-9,14,10,'#9b421c')+el(0,-9,9,10,'#d36c26')+path('M-9-10l3-4 3 5M9-10l-3-4-3 5M-8-7l6 2 3-1 6-1q-7 8-15 0',milk))
-for(let [x,y,z] of [[X-27,Y+14,.44],[X-27,Y+29,.65],[X+42,Y+49,.78],[X+76,Y+78,1.15]]){
- if(spooky)out+=pumpkin(x,y,z)
- if(spring||lights)out+=g(x,y,z,pen('M0 0v-40h13',tone[4],2)+lantern(11,-24,.86)+el(7,-1,25,8,glow))
- if(moon||winter)illuminations+=g(x,y,z,pen('M0 0v-16',tone[4],2)+dim(0,-16,1.8)+el(0,0,15,5,glow))
+if(trio&&!bsk)for(let [x,y,z] of [[X-27,Y+14,.44],[X-27,Y+29,.65],[X+42,Y+49,.78]]){
+ if(spring||lights)out+=g(x,y,z,pen('M0 0v-40h13',tone[4],2)+lantern(11,-24,.86)+el(7,0,12,2,'#64342233'))
+ if(moon||winter)illuminations+=g(x,y,z,pen('M0 0v-16',tone[4],2)+dim(0,-16,1.8))
 }
-
 out+='<defs><g id="bloom14">'+path('M0-3Q-4-8-5-3Q-8-1-4 1Q-5 6 0 4Q5 6 4 1Q8-1 5-3Q4-8 0-3','currentColor')+dot(0,0,1.55,gold)+'</g></defs>'
 const flower=(x,y,z,c)=>g(x,y,z,'<use href="#bloom14" color="'+c+'"/>')
-if(id===18){
+if(id===18&&trio){
  const xx=city?C+80:C-81
  out+=g(xx,Y+72,1,el(0,0,55,8,'#18352d42')+house(-12,-10,1.72)+rect(-27,-35,24,17,'#ffd891')+pen('M-15-35v17m-12-8h24','#734b32',2))
-}
-if(rest){
- out+=g(end,Y+65,1,el(0,3,53,7,'#22403354')+path('M-36-11L29-11L50 3L-47 3Z','#c7805e')+all(7,i=>pen('M'+(-32+10*i)+' -11l'+(i*3-9)+' 14','#ffe3ac99',2))+pen('M-41-4h82','#ffe8ba88',3))
 }
 if(trio&&!boat){
  out+=g(X,Y,1,pen('M-5 0C-100 49 95 43 -4 95',pale?'#fdf0c56b':'#dec4a05e',1.8)+pen('M65 89Q89 62 19 36','#55311920',1.4))
@@ -3328,14 +3325,14 @@ if(trio)out+=all(Math.floor(W/(boat||qing||eve?15:8)),()=>{let x=r()*W,y=Y+24+r(
        flower(0,-6,.87,'#fffdf0')+flower(6,-11,.5,'#f6efce')))
    }
  }
-if(spring||moon||winter)for(let j=0;j<2;j++){
+if(spring||moon||winter)for(let j=0;j<(winter?1:2);j++){
  out+='<g transform="translate('+(j?W:0)+' '+H+') scale('+(j?-1:1)+' 1)">'+pen('M0 0Q25-34 92-36M14-14Q28-33 32-60M34-25L60-47',tone[4],2.8)+all(40,i=>{let x=r()*92,y=-Math.sqrt(x)*4+r()*18-9;return i%3?el(x,y,5,2.4,tone[i%3+1]):winter?dot(x,y,2.6,'#c35343'):flower(x,y,r()*.66+.4,spring?'#ffb5ac':'#ffcb77')})+'</g>'
 }
 const leaf=(x,y,a,z,c)=>turn(x,y,a,g(0,0,z,path('M0 0Q-12-12 1-28Q11-11 0 0',c)+pen('M0-1L1-22','#f7e3ac85',.7)))
 const side=(j,s)=>'<g transform="translate('+(j?W:0)+' '+H+') scale('+(j?-1:1)+' 1)">'+s+'</g>'
 const red='#a83132'
 if(first)out+=all(2,j=>side(j,all(42,i=>{let x=r()*90,h=14+r()*30;return pen('M'+x+' 0q3 -12 -4 -'+h,'#876e3f',.7)+turn(x-4,-h,-29,el(0,0,1.6,7,'#edbe6b')+pen('M0-9V6',milk,.7))})))
-if(lights){
+if(lights&&!bsk){
  const palace=(x,y,z)=>g(x,y,z,pen('M0 0V-74H19',tone[4],2.1)+pen('M0-60L13-74M17-74V-67',tone[4],1.1)+dot(17,-51,39,glow)+g(17,-52,1,path('M-8-14H8L13-7V7L8 14H-8L-13 7V-7Z','url(#lantern)')+rect(-8,-16,16,3,'#734135')+rect(-8,13,16,3,'#734135')+pen('M-8-13V13M8-13V13M-4-13V13M4-13V13M0 13V26M-2 18V25M2 18V25',gold,.74)+flower(0,0,1.14,milk))+el(12,-2,27,7,glow))
  out+=palace(17,H-12,1.17)+palace(W-44,H-22,.93)
 }
@@ -3344,7 +3341,7 @@ if(love||mum)out+=all(2,j=>side(j,all(10,i=>{
  let x=4+i*9,y=-12-r()*48*(1-i/14),c=(mum?['#c44c63','#e38a8a','#ffb8a8']:['#913942','#c3535a','#dc7974'])[i%3]
  return pen('M'+x+' 1l4 '+y,tone[3],1.4)+leaf(x,y*.53,i%2?54:-54,.6,tone[2])+g(x+4,y,.64+r()*.47,mum?all(3,k=>all(11,u=>turn(0,0,u*33+k*16,path('M0 0L-4-7L-2-10L0-8L2-10L4-7Z',[c,'#f5a69d',c][k]).replace('<path','<path transform="scale('+(1-k*.25)+')"')))):dot(0,0,9,c)+pen('M-6-1Q-3-10 4-4Q10 1 2 5Q-5 7-5 0Q-3-5 2-2Q6 1 0 2','#ffc6a3',1.2))
 })))
-if(dad&&!trio){
+if(dad&&!trio&&!openSea&&terrain15!=="city"&&terrain15!=="river"){
  const person=(x,y,z,c)=>g(x,y,z,pen('M-6 0L-4 17M7 0L10 17',tone[4],7)+path('M-13 0L-11-24Q0-33 12-24L14 0Z',c)+dot(0,-34,9,'#c48e68')+path('M-9-32Q-12-48 5-44L11-39L8-31L3-28H-6Z','#303337')+pen('M-7-26L0-20L6-26','#f4dcc1',2))
  out+=g(city?C+69:C-80,Y+59,1,el(6,19,57,6,'#12232155')+rect(-41,0,85,6,'#704333')+rect(-35,4,5,15,tone[4])+rect(32,4,5,15,tone[4])+person(-10,0,1.14,'#375369')+person(17,0,.76,'#df9760')+pen('M0-23L20-16','#365267',6)+rect(-41,-12,85,6,'#8c5d41')+pen('M-40-12H43','#e8ab77',1))
 }
@@ -3398,6 +3395,8 @@ if(stars||eve)out+=all(W/4,i=>spark(r()*W,Y+6+r()*23,.44+r()*.59))
  }
 
 
+ const extra=feast&&landscape12.paints.festival?.({id,local:bsk?'bsk':local,spring:stage,W,H,Y,C,phone,minutes,night,pale,wet,storm,tone,terrain15,region,code,g,pen,el,dot,rect,path,grad,turn,all,flower,light135})
+ if(extra)out+=extra.front
  function family12(){
   const ink='#382e2e',skin='#ffd4ad',warm='#eaac80',milk='#fff2d6',p=path,l=pen
   const season=Math.floor(((new Date(Date.now()+28800000).getUTCMonth()+1)%12)/3)
@@ -3420,7 +3419,7 @@ if(stars||eve)out+=all(W/4,i=>spark(r()*W,Y+6+r()*23,.44+r()*.59))
   l('M-32-26L-28-26M-22-26L-19-26M-35-1H-29M-21-3H-17','#c9d7d765',.73)+
   l('M-33-21l-1 12M-24-22l2 9M-20-30l-4 1M-31-34l2 2','#f2dcc64c',.61)+
   l('M-35-1h7m7-2h6','#e4c695',.53)+
-  turn(-23,-54,[8,16,12][pose],
+  turn(-23,-54,([2,15].includes(id)?-9:[8,16,12][pose]),
   el(0,0,7,7.7,skin)+p('M-6 4Q-11-5-5-8Q-2-10 3-9L7-10L6-8Q11-8 7-4Q3-3 0-5Q-1-2-4-2L-5 4Z',ink)+dot(-5,1,1.6,skin)+
   l('M-5-6Q-1-9 3-7','#c6a38c66',.57)+l('M-4 0L-1 .5M4 .5L5 .5',ink,.53)+'<g stroke="#3f3533" stroke-width=".54">'+el(1.5,.6,2.45,2.25,'none')+el(6.75,.55,1.85,2.12,'none')+'</g>'+el(-1,2.9,1.27,.61,'#f19b7d')+dot(2,.7,.63,ink)+dot(6.4,.7,.53,ink)+l('M2.4 4Q4 5.6 5.5 3.8',ink,.72))+
   p('M17-5L17-2L21-2L21-5ZM29-6L30-4L33-4L33-6Z',skin)+
@@ -3437,7 +3436,7 @@ if(stars||eve)out+=all(W/4,i=>spark(r()*W,Y+6+r()*23,.44+r()*.59))
   l('M18-42L30-27','#805339',.72)+p('M26-29L33-30L34-25Q33-22 27-23Z','#925634')+
   p('M26-29L33-30L33-27Q29-25 26-27Z','#ce8b59')+dot(30,-26.5,.64,milk)+
   (cold?l('M14-32L12-27M34-31L35-26',jacket,4)+l('M19-44Q23-40 28-44L32-40','#d19a78',2.2):'')+
-  turn(22,-50,[-14,-7,-12][pose],el(0,0,7.15,7.25,skin)+p('M-7-1Q-9-9 1-9Q10-9 9 2Q9 7 11 8Q8 11 4 9L4 0Q3-1 2-4L2-1.1Q0-.4-1-1.1L-1.5-3.5L-2-1.1Q-4-.4-5-1L-5-3L-5.6-1Q-7-1-7-2',ink)+l('M7-3Q9 5 7 8','#dba38355',.57)+l('M1-8Q7-7 7-2M5 3Q5 7 7 8','#c9916966',.56)+dot(4,2,1.3,skin)+dot(4,3.5,.8,milk)+el(-5.7,2.8,1.15,.67,'#f49a82')+el(1.45,2.8,1.35,.72,'#f49a82')+dot(-4.7,1.25,.68,ink)+dot(-.25,1.25,.7,ink)+l('M-4 3.55Q-2.5 5.25-.95 3.55',ink,.66))+
+  turn(22,-50,([2,15].includes(id)?7:lights?-18:[-14,-7,-12][pose]),el(0,0,7.15,7.25,skin)+p('M-7-1Q-9-9 1-9Q10-9 9 2Q9 7 11 8Q8 11 4 9L4 0Q3-1 2-4L2-1.1Q0-.4-1-1.1L-1.5-3.5L-2-1.1Q-4-.4-5-1L-5-3L-5.6-1Q-7-1-7-2',ink)+l('M7-3Q9 5 7 8','#dba38355',.57)+l('M1-8Q7-7 7-2M5 3Q5 7 7 8','#c9916966',.56)+dot(4,2,1.3,skin)+dot(4,3.5,.8,milk)+el(-5.7,2.8,1.15,.67,'#f49a82')+el(1.45,2.8,1.35,.72,'#f49a82')+dot(-4.7,1.25,.68,ink)+dot(-.25,1.25,.7,ink)+l('M-4 3.55Q-2.5 5.25-.95 3.55',ink,.66))+
   l('M-3-11L-4-3'+(pose?'M3-11L5-4L5-3':'M3-11L5-7L9-8')+'',cold?blue:skin,4.4)+
   l('M-4-6L-4-2'+(pose?'M5-6L5-3':'M7-7L9-8')+'',milk,4)+
   l((pose?'M-6-1H-1M4-2H9':'M-6-1H-1M9-10L10-7'),'#ec7249',3.1)+l((pose?'M-8 .4H1M2-.6H11M-5-2h1M6-3h1':'M-8 .4H1M10-11L12-6M-5-2h1M-3-2h1'),milk,1.15)+
@@ -3447,12 +3446,12 @@ if(stars||eve)out+=all(W/4,i=>spark(r()*W,Y+6+r()*23,.44+r()*.59))
   l('M-9-24L-7-21M9-24L7-21',milk,1)+
   p('M0-22L1-20L3-20L1.6-18.5L2-16.5L0-17.6L-2-16.5L-1.6-18.5L-3-20H-1Z','#fff8df')+
   (cold?l('M-9-23L-11-25M9-23L11-25',tee,3.4)+l('M-5-24Q0-21 5-24','#f7b650',2):'')+
-  turn(0,-30,[-9,5,0][pose],el(0,0,6.7,7,skin)+p('M-6 2Q-10-7-3-8L-4-9Q-2-8 2-8Q10-8 6 2L4-2Q2 0 1-3Q-1-1-3-1L-2-3Q-4-2-5-2Z',ink)+el(-4.1,2.35,1.15,.64,'#fa9982')+el(4.1,2.35,1.15,.64,'#fa9982')+l('M-4 .8q1-1.6 2 0M2 .8q1-1.6 2 0M-1.8 3Q0 5.3 1.8 3',ink,.82)
-   )+'</g>'
+  turn(0,-30,([2,15].includes(id)?16:lights?-12:id===10?11:id===12?-13:[-9,5,0][pose]),el(0,0,6.7,7,skin)+p('M-6 2Q-10-7-3-8L-4-9Q-2-8 2-8Q10-8 6 2L4-2Q2 0 1-3Q-1-1-3-1L-2-3Q-4-2-5-2Z',ink)+el(-4.1,2.35,1.15,.64,'#fa9982')+el(4.1,2.35,1.15,.64,'#fa9982')+l('M-4 .8q1-1.6 2 0M2 .8q1-1.6 2 0M-1.8 3Q0 5.3 1.8 3',ink,.82)
+   )+(extra?.prop||'')+'</g>'
  }
  if(trio&&boat)out+=el(C-115,Y+93,96,25,tone[2])
  const family=trio?g(boat?C-115:X+54,Y+76,phone?.87:1.07,family12()):''
- const sparkle=illuminations+all(trio?W/36:0,i=>spark(r()*W,Y+25+r()*63,.48+r()*.63))
+ const sparkle=illuminations+all(trio&&!bsk?W/36:0,i=>spark(r()*W,Y+25+r()*63,.48+r()*.63))
  if(wet){
    out+=rect(0,0,W,H,storm?'#36496949':'#657d9a25')
    out+=pen(all(W/(storm?2:4),()=>'M'+Math.round(r()*W)+' '+Math.round(r()*H)+(storm?'l-5 12':'l-2 7')),'#eff8ff66',.74)
@@ -3674,17 +3673,125 @@ function town15({i,p,l,b,o,e,g,N,T,r,ref,def,tree,lamp,promenade,band,range,cott
  return a
 }
 
-landscape12.paints={water:water15,green:green15,town:town15}
+function festival15({id,local,spring,W,H,Y,C,phone,minutes,night,pale,wet,storm,tone,terrain15,region,code,g,pen:l,el:e,dot:o,rect:b,path:p,grad,turn:t,all:n,flower,light135}){
+ const lit=minutes>=960||minutes<300,late=minutes>=1260||minutes<300,ink=tone[4],gold=pale?'#dda34d':'#ffc572',wine=pale?'#aa493b':'#92382f',milk='#fff0cd',jade=pale?'#527c66':'#315954',shade='#14223059'
+ const sea=['coast','port','isles','river'].includes(terrain15),city=['city','street'].includes(terrain15),trio=region===22||region===23
+ const use=(id,x,y,z=1)=>g(x,y,z,'<use href="#'+id+'"/>')
+ const pool=(x,y,w,h)=>lit?e(x,y,w,h,'url(#amber16)'):''
+ const word=(s,x,y,size,c)=>'<text x="'+x+'" y="'+y+'" font-family="serif" font-size="'+size+'" text-anchor="middle" fill="'+c+'">'+s+'</text>'
+ const lamp=(s='')=>pool(0,0,12,13)+b(-3,-8,6,16,'#813924')+e(0,0,6.6,7.1,'url(#silk16)')+
+ l('M-2-6Q-8 0-2 6M2-6Q8 0 2 6M0-7V7','#98502751',.53)+l('M-3-7H3M-3 7H3M0 8V11','#bf7131',1)+word(s,0,2.4,s.length>1?5:6.5,'#a23623')
+ const petals=(c)=>n(6,j=>t(0,0,j*60,e(0,-3,2.6,3.7,c)+l('M0-2V-5','#f5cfa989',.6)))+o(0,0,1.7,gold)
+ let front='',prop='',defs=grad('silk16',lit?['#d88b3e','#ffe581','#fff3ac','#ffc254','#cc692b']:['#cc904d','#f2c466','#fbe19b','#dfad56'])+
+ '<radialGradient id="amber16"><stop stop-color="#ffbb58" stop-opacity="'+(late?.28:.49)+'"/><stop offset="1" stop-color="#ffba65" stop-opacity="0"/></radialGradient>'
+ function def(id,v){defs+='<g id="'+id+'">'+v+'</g>'}
+ const bank=(x,y,z,art)=>g(x,y,z,p('M-105 36L-88 3Q-32-9 55-3L83 30Z',city?'#70675a':jade)+l('M-78 3Q-5-5 48-1','#ffe9b65e',1.5)+e(-8,0,47,4,shade)+art)
+ const table=b(-23,-18,46,4,'#a56542')+l('M-18-14L-19 0M18-14L19 0','#643c31',3)+l('M-21-17H21','#ffc77f',.8)
+ const cup=p('M-6-27H6Q7-18 0-18T-6-27',milk)+e(0,-27,6,1.4,'#99522f')+l('M6-25q7-1 0 5M-2-31q-3-2 0-6M2-33q3-3 0-6','#ffedc5ab',1.1)
+ const bouquet=l('M0 1L-5-12M1 1L3-11M0 0L7-8',jade,1.4)+p('M-7-7L8-5L2 4H-1Z','#f3c6a6')+flower(-4,-11,.92,'#db6360')+flower(4,-10,.8,'#ef8d8c')+flower(0,-14,.84,'#ffdbb9')
+ const parcel=b(-8,-12,16,12,wine)+b(-9,-13,18,3,'#c95a44')+b(-1,-13,2,13,gold)+l('M0-13q-9-6-6-6t6 6q4-10 6-5t-6 5',gold,1.4)
+ const hand=(s)=>g(11,-24,1,s)
+ if(id===6){
+   def('rice16',lamp('福'))
+   if(local==='bsk'){
+     // The front pair are lineage lanterns. Sample characters illustrate the form.
+     const temple=p('M-106 0V-40H106V0Z','#883f32')+b(-88,-37,176,36,'#472e31')+
+       n(7,j=>g(j*27-81,0,1,b(-9,-30,18,28,lit?'#c7753f':'#9c5942')+l('M-6-26H6V-6H-6ZM0-26V-6M-6-16H6','#65352a',1.6)+b(-14,-36,4,36,'#d25d39')+b(-13,-34,1,32,gold)))+
+       n(2,j=>g(0,-34-j*21,j?.65:1,p('M-115-24Q-87-3-59-27H59Q87-3 115-24Q108-10 98 0H-98Z','#2e4a4a')+
+       n(21,k=>l('M'+(k-10)*5.5+'-26l'+(k-10)*2.9+' 24','#88a191',.95))+
+       l('M-114-25Q-89-3-59-28H59Q89-3 114-25M-110-15Q-99 1-83-1H83Q99 1 110-15',gold,2)+
+       n(2,u=>g(u?44:-44,-29,1,p('M-14 0q3-12 9-6l4-6 5 8q8-6 11 4',wine)+l('M-13 0q3-10 9-3l4-7 5 7 7-2',gold,1.7)))))+
+       b(-24,-40,48,14,'#67302a')+word('文 德 宮',0,-29.5,10,milk)+n(4,j=>use('rice16',[-88,-41,41,88][j],-27,.81))+b(-108,-1,216,3,'#bf9472')
+     def('row16',b(-34,-1,68,2.3,'#955533')+l('M-32-1H32',gold,.8)+n(4,i=>g(i*16-24,0,1,l('M0-8V8','#713420',1)+lamp('福德正神'[i]))))
+     def('rack16',l('M0 23V-121','#683c24',4)+l('M1 21V-120','#dfa559',1)+n(4,j=>use('row16',0,-18-j*18))+g(-8,0,1,lamp("平"))+g(8,0,1,lamp("安"))+
+       b(-16,-91,32,2,'#ac643d')+g(-8,-90,1,lamp('陳'))+g(8,-90,1,lamp('穎川'))+g(0,-110,1.18,lamp('福')))
+     const carrier=(x,y,side)=>g(x,y,1,e(1,1,12,2,shade)+l('M-2-13L-5 0M2-13L7-1',ink,4.3)+p('M-6-11L-6-24Q0-29 6-24L7-10Z',wine)+b(-6,-15,12,2,gold)+o(0,-30,4.6,'#d99b76')+p('M-5-30Q-5-39 5-33L7-30Z',ink)+l(side?'M-4-23L-9-29L-11-36':'M5-23L10-31L12-33','#edb986',2.6))
+     const raised=minutes>=1020&&!late,ax=C-(phone?89:134),ay=Y+34
+     front+=b(0,Y-6,W,98,night?'#463839':pale?'#ba9073':'#70514a')+
+       n(6,j=>l('M0 '+(Y+4+j*j*3.4)+'H'+W,'#422b304a',1))+
+       n(11,j=>l('M'+C+' '+(Y-6)+'l'+((j-5)*134)+' 100','#46283230',.9))+
+       n(Math.ceil(W/42),j=>g(j*43,Y,1,g(0,-j%3*5,1,b(0,-35,42,48,j%2?'#844533':'#724139')+p('M-4-34H46L38-43H4Z',ink)+l('M-4-34H46M2-38H41M4-41H39','#e4b08370',.7)+b(6,-25,30,31,lit&&j%3?'#ba754b':'#734638')+l('M17-25V5M26-25V5M6-16H36','#4e3131',2)+p('M3-27H39L43-21H0Z',j%3?wine:jade)+l('M2-21H42',gold,.62))+b(0,-2,43,7,'#715448')+(j%2?use('rice16',4,-18,.58):'')))+
+       g(C+24,Y+5,phone?.83:1,temple)+pool(C+23,Y+13,121,23)
+     if(!late)front+=n(phone?1:3,j=>g(C+(j%2?-360:phone?127:172)+j*57,Y+11,.48,t(0,-22,72,use('rack16',0,0,.72))+carrier(-8,0,false)+carrier(73,0,true)))
+     front+=pool(ax+16,ay+3,84,24)+g(ax,ay,phone?.90:1.07,t(0,-19,raised?-8:76,use('rack16',0,0,1))+carrier(-11,14,false)+carrier(raised?12:112,raised?16:-11,true))
+     front+=n(phone?2:6,j=>g((j%2?W-12:12)+(j%2?-1:1)*Math.floor(j/2)*38,Y+65-j*2,.84,e(0,0,11,2,shade)+p('M-7 0L-6-23Q1-29 6-23L8 0Z',j%3?ink:'#82402e')+o(0,-31,5.7,'#482d2a')+l('M-6-20Q-13-28-7-33',j%3?ink:'#82402e',3)+b(-11,-36,5,7,ink)+b(-10,-35,3,5,'#ffce8b')+l('M-4 0l-1 6M5 0l1 6',ink,4)))
+     if(lit)front+=n(14,j=>e(ax+Math.sin(j*6.9)*26,ay+9+j*2.8,3+j%6,.75,'#fac4787a'))
+     if(!wet&&night)front+=o(C+112,Y-109,20,'url(#moon)')+pool(C+112,Y-109,48,48)
+   }
+   if(local==='pingxi')front+=n(8,j=>g(18+j*(W-40)/8,Y-62-46*Math.sin(j*8),.5+j%3*.2,pool(0,0,24,24)+p('M-9-13Q0-18 9-13L6 0L3 6H-3L-6 0Z','url(#silk16)')+b(-3,5,6,2,wine)))
+   if(local==='bagua')front+=n(3,j=>use('rice16',C-87+j*36,Y-14,.69))
+   prop=hand(l('M0 0L-2 6',ink,1)+use('rice16',-2,11,.71))
+ }
+
+ if(id===0){
+   front+=pool(32,Y+42,65,18)+bank(36,H-11,.94,parcel+g(16,1,.68,parcel))+n(9,i=>o(23+15*Math.cos(i*4),Y-54+i*10,2,i%2?wine:gold))
+   prop=g(0,-10,.69,parcel)+l('M17-44Q21-39 29-43L32-36',wine,3)
+ }
+ if(id===1){
+   const oranges=n(13,j=>g(14*Math.cos(j*4),-24+14*Math.sin(j*4)*.85,1,e(0,0,7,6,jade)+o(1,1,3.3,j%2?gold:'#e67737')+o(0,0,1,'#ffe9a8')))
+   front+=bank(25,H-12,1.2,p('M-11-15H11L8 0H-8Z',wine)+b(-11,-14,22,2,gold)+oranges)+pool(25,H-14,57,15)
+   prop=[g(-36,-10,.9,parcel),hand(b(-4,0,8,12,wine)+o(0,4,2,gold)),g(35,-10,1,parcel),hand(flower(1,0,1.2,'#ffd2c2')),g(-36,-22,.75,g(0,23,1,cup)),hand(o(0,4,4,gold)+b(-2,2,4,4,wine))][spring]
+ }
+ if(id===2){
+   front+=bank(39,H-12,1,table+g(-11,0,1,cup)+e(9,-21,10,3,'#fff1c8')+b(2,-26,14,5,'#ac6426')+e(9,-26,7,2.7,gold)+o(31,-8,9,'#b8bb68')+l('M31-16l4-5',jade,2))
+   if(!wet&&night)front+=l('M0 '+(Y-7)+'q45-5 86 0','#f8e9c56e',1.1)
+   prop=g(11,-22,.7,o(0,4,5,'#d2c962')+l('M0 0l4-4',jade,2))
+ }
+ if(id===3){
+   front+=bank(38,H-9,1,pool(-9,-9,45,30)+n(3,j=>g(j*24-21,0,[.77,1.22,.5][j],l('M0-16l2-6 4-1',jade,3)+n(3,q=>e(q*5-5,-9,5.7,9,['#ad542b','#dc762d','#c85c21'][q]))+p('M-6-10l3-4 2 4M2-10l2-4 2 4M-6-7q6 5 12 0q-6 10-12 0',lit?'#ffdc85':ink))))+
+     g(W-3,Y-62,1,l('M0 0L-30 9M0 0L-16 27M0 0V36M-25 8Q-14 9-13 22Q-4 17 0 31M-14 4Q-7 6-8 13Q-3 11 0 16','#fbeccd77',.75))
+   prop=hand(l('M-4 7Q0-7 4 7',ink,1)+e(0,9,6,5,'#ee852d')+p('M-3 8h2l-1-2M1 8h2l-1-2M-3 10q3 4 6 0',ink))
+ }
+ if(id===4||id===9||id===17||id===18||id===7||id===12&&!trio){
+   const book=p('M-22-25L-11-23L0-27V-20L-11-18L-22-20Z',milk)+l('M-11-23V-18','#ac6846',1)
+   front+=bank(45,H-8,1,table+g(12,0,1,cup)+(id===7?g(-10,-18,1,bouquet):book)+g(-36,0,1,b(-6,-12,12,12,wine)+n(4,j=>t(0,-12,j*29-55,e(0,-9,3,11,jade)))))
+ }
+ if(id===7||id===10)prop=id===7?g(-36,-21,1,bouquet):hand(bouquet)
+ if(id===10||id===7||local==='garden'||local==='bloom'||local==='jasmine'||id===8){
+   def('petal16',petals(local==='jasmine'||id===8?'#fff6e2':id===7?'#b56369':'#ec998b'))
+   front+=n(local?32:8,j=>g(j%2?W-9-j*2.4:6+j*2.4,H-2-j%3,1,l('M0 0l5 -22',jade,1.3)+e(1,-10,6,2.5,jade)+use('petal16',5,-20-j%4,.5+.7*Math.sin(j*7)**2)))
+ }
+ if(id===5)front+=n(8,j=>g(W-5-j*6,Y+87,1,l('M0 0Q-1-19 8-39',gold,1.2)+n(5,k=>e(7-k,-39+3*k,2,3,'#f2d89e'))))
+ if(id===11&&region!==24&&!sea){
+   const sachet=g(0,0,1,l('M0-12V-4M0 5V12',gold,1)+p('M-6 0L0-6L6 0L0 6Z',wine)+o(0,0,2,milk))
+   front+=g(W-20,H-12,1,l('M0 0V-71H-31',ink,3)+l('M0-56L-15-71',ink,1.5)+n(5,j=>t(-13,-68,j*12-18,p('M0 0Q-12 19 1 34Q4 11 0 0',j%2?jade:'#748e4a')))+g(-26,-53,1.2,sachet))
+ }
+ if(id===11){
+   const dumpling=p('M-13 0L0-20L13 0Z','#648344')+p('M-13 0L0-20L2 0Z','#39583d')+l('M-8-8L7-8M1-18L3 0','#f4dc97',1.4)
+   front+=bank(27,H-7,1,n(8,j=>t(0,-10,j*12-40,p('M0 0Q-12-28 2-51Q6-31 0 0',j%2?jade:'#759151')))+dumpling+g(17,-1,.72,dumpling)+l('M-16-4Q9 0 28-5','#c19048',6))
+   prop=l('M-5-25L0-18L6-25',gold,.9)+p('M0-20l4 4-4 5-4-5Z',wine)+l('M0-12v4',gold,1)
+ }
+ if(id===12)prop=g(-11,-24,1,t(0,0,-12,b(-5,-5,11,10,milk)+p('M0 3Q-7-4 0-2Q7-4 0 3',wine)))
+ if(id===13)prop=hand(o(0,0,3,gold)+l('M0 0Q-9-5-12 0',wine,1))
+ if(id===13&&night)front+=n(3,j=>g(C-63+j*55,Y-96-j%2*25,1,p('M0-7L1-1L5 0L1 1L0 7L-1 1L-5 0L-1-1Z','#f4d9b9')))
+ if(id===14)front+=p('M13 '+(Y-58)+'q18-8 54 6v7q-36-15-54-6','#541e202d')
+ if(local==='grape')front+=n(3,j=>g(16+j*31,Y+48+j*6,.85,l('M0-29V0',ink,2)+p('M0-10l-18-4 3-14 11 4 4 11 9-11 10 5-6 10',jade)+n(4,k=>n(4-k,i=>o((i-(3-k)/2)*7,k*6-4,4.2,i%2?'#644d6f':'#504365')))))
+ if(local==='balloon')front+=n(3,j=>g(C-112+j*39,Y-101+j%2*21,.62,pool(0,0,36,38)+e(0,0,21,25,wine)+e(0,0,13,25,milk)+e(0,0,6,25,gold)+l('M-10 21L-4 34H4L10 21',ink,1.3)+b(-5,33,10,6,ink)))
+ if(local==='bay')front+=g(C,Y-3,phone?.8:1.35,l('M-166 0H166M-132 0Q0-83 132 0',gold,2)+n(25,j=>l('M'+(j*10-120)+' 0v'+(-41*(1-((j-12)/13)**2)),'#dcb383',1)))
+ if((local==='bay'||local==='yanshui'||id===14||id===15||id===1&&spring<2)&&minutes>=1080&&!storm){
+   front+=n(3,j=>g(j===1?W-55:44+j*40,Y-101-j%2*18,[1,.76,.48][j],pool(0,0,62,62)+n(16,i=>t(0,0,i*22.5,l('M0-6q-4-17 0-30m0-3v-2',j%2?'#f7bba1':gold,.9)+o(0,-38,.95,milk)))))
+   if(sea)front+=n(22,j=>e(43+17*Math.cos(j*3.4),Y+10+3*j,3+j%7,.7,'#f2ba7799'))
+   if(local==='tower')front+=g(C,Y-102,1,n(7,j=>t(0,0,j*24-72,l('M0 0Q-7-25 3-38',gold,1))))
+ }
+ if([2,15].includes(id))prop=l('M-36-22q-5-4-6-13','#ffcb9c',3.1)+o(-42,-35,2.1,'#ffcb9c')+l('M-42-35l-3-3','#ffcb9c',1.4)
+ return {front:'<g data-edition="'+(local||id)+'"><defs>'+defs+'</defs>'+front+'</g>',prop}
+}
+landscape12.paints={festival:festival15,water:water15,green:green15,town:town15}
 // Island plates end
 
 const pending15=new Map()
-function loadPlate15(k){
- const name=pack15(region12(k))
+function loadPlate15(k,ed=edition16(k)){
+ const plate=loadPiece16(pack15(region12(k)))
+ if(ed.art===16&&!ed.local)return plate
+ const art=loadPiece16('festival')
+ return plate===true&&art===true?true:Promise.all([plate,art]).then(v=>v.every(Boolean))
+}
+function loadPiece16(name){
  if(name==='home'||landscape12.paints[name])return true
  if(!pending15.has(name)){
    const request=import(landscape12.files[name]).then(module=>{
      landscape12.paints[name]=module.default
-     if(!document.hidden&&pack15(region12(active))===name)restyle13()
+     if(!document.hidden&&(name==="festival"||pack15(region12(active))===name))restyle13()
      return true
    }).catch(()=>false).finally(()=>pending15.delete(name))
    pending15.set(name,request)
@@ -3694,7 +3801,8 @@ function loadPlate15(k){
 
 function scene(k,wx='',small=false,ratio=0){
  const [rise,set,m]=sunTimes(k),theme=document.documentElement.dataset.theme
- return landscape12(k,region12(k),day12().id,['white','paper'].includes(theme),small,m,visual14(k,wx),rise,set,theme==='white',ratio)
+ const ed=edition16(k)
+ return landscape12(k,region12(k),ed.art,['white','paper'].includes(theme),small,m,visual14(k,wx),rise,set,theme==='white',ratio,ed)
 }
 
  const full=k=>cities[places[k][0]]+' '+places[k][1],day=t=>new Date(t+28800000).toISOString(),hm=t=>day(t).slice(11,16),md=t=>day(t).slice(5,10).replace('-','/'),H=3600000;
@@ -4017,7 +4125,16 @@ function holidays10(d){
  if(lunar)names.push(lunar);
  }
  }catch{}
- holidayCache10={day,names};return names;
+ // Extend Lunar New Year to New Year's Eve and the fifth day.
+ let stage=0
+ const first={2026:'2026-02-17',2027:'2027-02-06'}[d.getUTCFullYear()]
+ if(first)stage=1+(Date.parse(day)-Date.parse(first))/86400000
+ else try{
+   const cal=occasion70.calendar,md=x=>cal.formatToParts(x).filter(p=>['month','day'].includes(p.type)).map(p=>p.value).join('/')
+   stage=md(new Date(+d+86400000))==='1/1'?0:/^1\/[1-5]$/.test(md(d))?Number(md(d).split('/')[1]):-1
+ }catch{stage=-1}
+ if(stage>=0&&stage<=5&&!names.includes('春節'))names.push('春節')
+ holidayCache10={day,names,stage};return names;
 }
 const work12=[
  ['週一睡不飽吧，先吃點早餐再出發。','今天事情多嗎？先做一件就好。','早餐吃了沒？今天也幫你加油。','上班路上慢慢來，別急著趕。','再忙一天就週末了，早餐吃好一點。','新的一週，先把咖啡喝完再忙。','今天也陪你上班，一件一件慢慢來。','一週過一半了，今天也要吃早餐喔。','快到週末了，今天也一起加油吧。','星期五啦，帶點好心情去上班吧。','週一慢慢暖身，先從好上手的做起。','手邊的事排好就好，別給自己太多壓力。','週三了，給自己買杯喜歡的吧。','今天有點累也沒關係，慢慢做就好。','週五早安，今天也祝你順順的。'],
@@ -4077,6 +4194,51 @@ function day12(d=new Date(Date.now()+8*H)){
  const holiday=hs[m>=810?hs.length-1:0]
  const id=holiday?['聖誕節','春節','中秋節','萬聖節','週六','元旦','元宵節','情人節','清明節','勞動節','母親節','端午節','父親節','七夕','國慶日','跨年夜'].indexOf(holiday):plan.now?(plan.now.len>=3?17:18):plan.week===0?18:plan.week===6?4:16
  return {id,holiday,plan,m}
+}
+// Taiwan civil date throughout. Moving events use dated entries only.
+function edition16(k,d=new Date(Date.now()+8*H)){
+ const {id,holiday}=day12(d),date=d.toISOString().slice(0,10),month=d.getUTCMonth()+1
+ let local='',name=holiday||'',en=['Christmas','Lunar New Year','Mid-Autumn','Halloween','','New Year','Lantern Festival','Valentine’s Day','Qingming','Labour Day','Mother’s Day','Dragon Boat','Father’s Day','Qixi','National Day','New Year’s Eve'][id]||''
+ const title=(a,b,c)=>{local=a;name=b;en=c}
+ if(id===6){
+   if(k==='10007080')title('bsk','白沙坑迎燈排','Huatan · Lantern Festival')
+   if(k==='10007010')title('bagua','八卦山元宵','Bagua · Lanterns')
+   if(k==='65000240')title('pingxi','平溪天燈','Pingxi · Sky Lanterns')
+   if(k==='67000020')title('yanshui','鹽水蜂炮','Yanshui · Fireworks')
+ }
+ if(id===11&&k==='10007020')title('lukang','鹿港慶端陽','Lukang · Dragon Boats')
+ if(id===15&&k==='63000020')title('tower','信義跨年夜','Taipei · Midnight')
+ // Published 2026 programmes. Never infer the following year's dates.
+ if(k==='10016010'&&((date>='2026-05-04'&&date<='2026-06-25'&&[1,4].includes(d.getUTCDay()))||(date>='2026-06-30'&&date<='2026-08-25'&&d.getUTCDay()===2)))title('bay','澎湖海上花火','Penghu · Fireworks')
+ if(!holiday){
+   if(k==='10014050'&&date>='2026-07-04'&&date<='2026-08-20')title('balloon','鹿野熱氣球','Luye · Balloons')
+   if(k==='66000190'&&date>='2026-10-31'&&date<='2026-11-22')title('bloom','新社花海','Xinshe · Flowers')
+   if(id===16){
+     if(k==='10007080'&&month>=5&&month<=9)title('jasmine','花壇茉莉','Huatan · Jasmine')
+     if(k==='10007130'&&[6,7,12].includes(month))title('grape','大村葡萄','Dacun · Grapes')
+     if(k==='10007210'&&[1,2,12].includes(month))title('garden','田尾花田','Tianwei · Garden')
+   }
+ }
+ const spring=holiday==='春節'?holidayCache10.stage||0:0
+ if(holiday==='春節')name=['除夕','初一','初二','初三','初四','初五'][spring]+'・春節'
+ return {local,name,en,spring,date,art:local&&['bloom','balloon','bay'].includes(local)?16:id}
+}
+function greeting16(ed,slot,wx,round){
+ const {local,spring}=ed
+ if(local==='bsk'){
+   if(/雨/.test(wx))return slot===4?'雨夜裡，和家人吃碗熱湯圓吧。':'白沙坑的元宵，傘和小花燈都帶著喔。'
+   return [['元宵早安，還記得小時候看的燈排嗎？','白沙坑過元宵，早餐留點肚子吃湯圓。'],['中午吃飽了嗎？今晚想吃哪種湯圓？','午休聊聊，誰還記得第一次看燈排？'],['下午忙完，給家裡留點時間吧。','小花燈找到了嗎？今天是元宵喔。'],['天快暗了，想起白沙坑那一排排燈。','燈排一亮，就有了家鄉的味道。'],['白沙坑的燈，照著一家人平安回家。','看過好多花燈，還是想念家鄉的燈排。']][slot][round%2]
+ }
+ if(/雨/.test(wx))return ''
+ if(ed.name.endsWith('春節'))return ['年夜飯慢慢吃，今晚多聊一會兒。','新年好，第一聲祝福留給家裡。','初二了，和想念的人聊聊近況吧。','初三，今天多睡一會兒也很好。','初四，泡壺茶陪家人坐坐吧。','初五，祝你新的一年事事順心。'][spring]
+ return ({bagua:'八卦山下過元宵，記得留碗湯圓喔。',pingxi:'元宵快樂，想許的願，一起寫下來吧。',yanshui:'鹽水過元宵，熱鬧過後平安到家。',lukang:'鹿港過端午，家裡的粽子最對味。',tower:'今年辛苦啦，一起等新年的第一聲祝福。',bay:'給自己一點時間，看看海，吹吹風。'})[local]||''
+}
+function seal16(ed,c){
+ const icons=['M0-39L-22-10H-12L-31 15H-4V26H4V15H31L12-10H22Z','M-19-30H19M0-40V-30M-19 22H19M0 22V33M0-30C-42-30-42 22 0 22C42 22 42-30 0-30M0-30C-17-30-17 22 0 22C17 22 17-30 0-30','M9-32A28 28 0 1 0 27 12Q-6 10 9-32M-12 20q-2-12 9-13q-13-26-1-18L4 4Q17-21 14 0L10 8Q23 11 19 21Z','M0-17Q-38-32-32 5Q-29 30 0 22Q35 31 32-6Q30-29 0-17L6-35M-19 1l6-9 5 9ZM8 1l5-9 6 9ZM-12 10Q0 21 12 10','','M-33 3H33M-21 3A21 21 0 0 1 21 3M0-25V-34M-21-17L-28-24M21-17L28-24M-19 13H19M-9 21H9','','M0 23L-24-2C-44-27-8-38 0-16C8-38 44-27 24-2Z','M-30 19Q-22-22 24-28Q14 11-30 19L8-14M-10 4V-11M-1-1H11','M-21-13H17V0Q16 19-2 19T-21 0ZM17-9Q42-10 17 7M-26 24H27M-10-21Q-14-28-9-33M5-21Q0-27 5-33','','M-36-6Q0 11 36-6L21 12H-20ZM-24-2L-34-19L-26-15L-20-23L-8-16L-20-11M-20 21Q-12 14-4 21T12 21T28 21M2-20L-6 10M20-20L12 10','M-31 20L-15-14L0 13L12-23L31 20ZM-21-3L-15 1L-10-3','M0-32L6-8L28-3L6 4L0 26L-6 4L-28-3L-6-8Z','M-23 26V-31L27-20L-23-4','M0 22V-13M-10-5L-27-18M10-5L27-18M-14 4H-33M14 4H33M0-24V-34M-9-17L-17-30M9-17L17-30']
+ const flower=Array.from({length:6},(_,i)=>'<ellipse transform="rotate('+i*60+')" cy="-15" rx="8" ry="15"/>').join('')
+ const rack=Array.from({length:5},(_,j)=>Array.from({length:j?4:2},(_,i)=>'<ellipse cx="'+((i-(j?1.5:.5))*12)+'" cy="'+(j*12-26)+'" rx="4.2" ry="5"/>').join('')).join('')
+ const icon=ed.local==='bsk'?rack+'<path d="M0-39V32"/>':'<path d="'+(icons[ed.art===6?1:ed.art]||'')+'"/>'+(!icons[ed.art]&&ed.art!==6?flower:'')
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="-90 -90 180 180"><g stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round"><circle r="85"/><circle r="79" stroke-width="1"/>'+icon+'</g><g font-family="serif" fill="'+c+'" text-anchor="middle"><text y="-45" font-size="13">'+ed.name+'</text><text y="47" font-size="'+(ed.en.length>17?8:10)+'">'+ed.en+'</text><text y="61" font-size="9">'+ed.date.replaceAll('-','.')+'</text></g></svg>'
 }
 let rotation12
 function order12(){
@@ -4145,6 +4307,10 @@ function note10(k,wx='',warn=false,temp=null){
  const n=Math.floor(+d/86400000),week=Math.floor((n+3)/7)+order12()
  const risk=String(warn||'')+wx
  const care=a=>choose14(a[0],n,slot,a,n+slot+order12())
+ if(!/颱風|豪雨|大雷雨|強風|大風/.test(risk)){
+   const special=greeting16(edition16(k,d),slot,wx,order12()+d.getUTCFullYear())
+   if(special)return special
+ }
  if(holiday&&!/颱風|豪雨|大雷雨/.test(risk))return warm12(holiday,slot,0,d.getUTCFullYear()+order12()+(holiday==='春節'?plan.now?.i||0:0),wx)
  if(/颱風/.test(risk))return care(['風雨大的時候，待在屋裡安心些。','颱風天，先照顧好自己和家人。','有事等風雨過後，平安最重要。'])
  if(/強風|大風/.test(risk)&&slot===4)return care(['風大，睡前把窗戶關好喔。','外頭風大，回到家就好好歇著。','今晚風大，衣服記得收進來喔。'])
@@ -4188,21 +4354,22 @@ const drawings12=new Map()
    return (wx||'')+(latest.temp!=null&&latest.temp<=12?'寒流':'')+(latest.e?.WindSpeed>=10?'強風':'')
  }
 function art13(k,wx,small){
- const [rise,set,m]=sunTimes(k),{id}=day12(),theme=document.documentElement.dataset.theme
+ const ed=edition16(k),id=ed.art
+ const [rise,set,m]=sunTimes(k),theme=document.documentElement.dataset.theme
  const phase=[rise-90,rise-25,rise+75,630,840,set-60,set+31,1260].filter(t=>m>=t).length
  const sky=visual14(k,wx)
- const key=[k,landscape12.files&&!landscape12.paints[pack15(region12(k))]?'base':'ready',day(Date.now()).slice(0,10),id,theme,small,phase,m<rise-25||m>set+30,
+ const key=[k,ed.local,ed.spring,(id!==16||ed.local)&&!!landscape12.paints.festival,m>=960,m>=1020,m>=1080,landscape12.files&&!landscape12.paints[pack15(region12(k))]?'base':'ready',day(Date.now()).slice(0,10),id,theme,small,phase,m<rise-25||m>set+30,
    id===5&&m<600,id===15&&m>=1080,id===1&&m>=1000,
    ...[/雨/,/陰/,/雲/,/霧/,/雷|大雨|豪雨|暴雨/,/強風|大風/,/寒流|低溫/].map(re=>+re.test(sky))].join('|')
- return {key,rise,set,m,id,theme}
+ return {key,rise,set,m,id,theme,ed}
 }
 function view12(k,wx,small){
- if(landscape12.files)loadPlate15(k)
- const {key,rise,set,m,id,theme}=art13(k,wx,small)
+ const {key,rise,set,m,id,theme,ed}=art13(k,wx,small)
+ if(landscape12.files)loadPlate15(k,ed)
  let src=drawings12.get(key)
  if(src)drawings12.delete(key)
  else{
-   const svg=landscape12(k,region12(k),id,['white','paper'].includes(theme),small,m,visual14(k,wx),rise,set,theme==='white')
+   const svg=landscape12(k,region12(k),id,['white','paper'].includes(theme),small,m,visual14(k,wx),rise,set,theme==='white',0,ed)
    src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg).replaceAll("'","%27")
  }
  drawings12.set(key,src)
@@ -4303,12 +4470,24 @@ function personal(){
  return ''
 }
 const date61=()=>{let d=new Date(Date.now()+8*H);
- queueMicrotask(refresh12);
+ queueMicrotask(restyle13);
  const {holiday,plan,id}=day12(d)
- const line=holiday?(holiday==='跨年夜'?'今年的最後一封信':holiday):plan.cue&&!plan.cue.includes('上班')?'明天放假了':id===17?'悠閒假期':id===18?'週末・好好休息':id===4?'週末・慢慢來':plan.week===1?'新的一週':plan.week===5?'這週辛苦了':'今日來信'
+ const ed=edition16(active,d)
+ const line=ed.name|| (holiday?(holiday==='跨年夜'?'今年的最後一封信':holiday):plan.cue&&!plan.cue.includes('上班')?'明天放假了':id===17?'悠閒假期':id===18?'週末・好好休息':id===4?'週末・慢慢來':plan.week===1?'新的一週':plan.week===5?'這週辛苦了':'今日來信')
  const label=$('date61')
+ if(label.dataset.sub!==ed.en)label.dataset.sub=ed.en
+ const stamp=document.querySelector('.stamp')
+ if(stamp){
+   const key=ed.name+ed.date+document.documentElement.dataset.theme
+   if(stamp.dataset.edition!==key){
+     if(!stamp.dataset.original)stamp.dataset.original=stamp.src
+     stamp.src=ed.name?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(seal16(ed,document.documentElement.dataset.theme==='white'?'#874532':'#e4bd83')):stamp.dataset.original
+     stamp.style.width=ed.name?'86px':''
+     stamp.dataset.edition=key
+   }
+ }
  if(label.dataset.line!==line)label.dataset.line=line
- const type=holidays10(d).length?'festival':restPlan10(d).now&&d.getUTCDay()!==0?'sat':({0:'sun',6:'sat'}[d.getUTCDay()]||'');
+ const type=ed.name?'festival':restPlan10(d).now&&d.getUTCDay()!==0?'sat':({0:'sun',6:'sat'}[d.getUTCDay()]||'');
  if(document.body.dataset.rest!==type)document.body.dataset.rest=type;
  return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日　週'+'日一二三四五六'[d.getUTCDay()]};
 const skyLine61=(t)=>'<span class="'+(Number(t.match(/(\d+)%/)?.[1])>=50?'wet75':'')+'">'+esc(t)+'</span>';
@@ -4683,7 +4862,7 @@ function bands61(items){
    return '<div class="end62"><svg viewBox="0 0 220 54" aria-hidden="true"><circle cx="113" cy="17" r="11" fill="currentColor" opacity=".18"/><path d="M3 42 Q33 38 48 30 T84 31 Q111 39 135 25 T177 31 T217 42 M26 45 Q49 33 77 39 T138 35 T197 45" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="113" cy="17" r="7" fill="currentColor"/>'+(local?'<path fill="none" stroke="currentColor" d="M66 32V21H85V31M64 21L76 16L87 21ZM75 22V30M80 22V30"/>':seal85(k))+' </svg><div class="place62">'+esc(town)+'的'+when+'</div>'+
     (facts.length?'<div class="facts62">'+facts.join('　')+' · 截至 '+hm(Date.parse(sourceTime))+'</div>':'')+
     (['warm','poet'].includes(prefs.voice)?'<p>'+esc(text).replace('，','，<wbr>')+'</p>':'')+
-    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 15.0　·　'+esc(town)+'</div></div>';
+    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 16.0　·　'+esc(town)+'</div></div>';
  }
  function weekday62(d,now){
    const days=Array.from({length:8},(_,j)=>now+j*24*H);
@@ -4892,7 +5071,7 @@ function bands61(items){
  document.body.classList.toggle('economy80',economy80.checked);
  economy80.onchange=()=>{set('economy80',economy80.checked);document.body.classList.toggle('economy80',economy80.checked)};
  document.addEventListener('visibilitychange',restyle13)
- window.addEventListener('online',()=>{if(isAway())loadPlate15(active)})
+ window.addEventListener('online',()=>loadPlate15(active))
  function restyle13(){
    if(document.hidden)return
    if(!isAway())return refresh12()
@@ -4943,7 +5122,7 @@ function bands61(items){
    const k=keys92();if(k.length>1)select(k[(k.indexOf(active)+(dx>0?-1:1)+k.length)%k.length])
  },{passive:true});
  if(ask10)chooseStart10();
- return {split14,airNote14,refresh12,day12,note10,waiting:()=>ask10,widgetLink10,widgetSettings141,widgetButtons141,trace90,letter90,grove90,light90,date61,interimWeek,summary85,change85,town85,moon85,verse85,refresh80,wind80,severity80,wet80,precip75,festival75,success75,pair70,rotate65,personal,bands61,home,active:()=>active,isAway,loadPlate15,scene,brief,latest:()=>latest,full,prefs,store,paint,updateTop,greeting,poem,day,hm,ids,places};
+ return {edition16,seal16,split14,airNote14,refresh12,day12,note10,waiting:()=>ask10,widgetLink10,widgetSettings141,widgetButtons141,trace90,letter90,grove90,light90,date61,interimWeek,summary85,change85,town85,moon85,verse85,refresh80,wind80,severity80,wet80,precip75,festival75,success75,pair70,rotate65,personal,bands61,home,active:()=>active,isAway,loadPlate15,scene,brief,latest:()=>latest,full,prefs,store,paint,updateTop,greeting,poem,day,hm,ids,places};
 })();
 
 
@@ -5695,9 +5874,12 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
     }else if(postal){
       ctx.save();ctx.strokeStyle='#a78a67';ctx.lineWidth=6;ctx.setLineDash([9,13]);ctx.strokeRect(59,238,962,609);ctx.restore();
       await pic(k,own.wx,82,261,916,563);
-      ctx.save();ctx.translate(865,811);ctx.rotate(-.3);ctx.strokeStyle='#aa4a35';ctx.lineWidth=5;
-      for(const r of [104,118]){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke()}
-      text('臺 灣',0,-12,37,'#aa4a35');text(WL.hm(Date.now()),0,45,38,'#aa4a35');ctx.restore();caption(k,own,mid,944,820)
+      if(!WL.edition16(k).name){
+        ctx.save();ctx.translate(865,811);ctx.rotate(-.3);ctx.strokeStyle='#aa4a35';ctx.lineWidth=5;
+        for(const r of [104,118]){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke()}
+        text('臺 灣',0,-12,37,'#aa4a35');text(WL.hm(Date.now()),0,45,38,'#aa4a35');ctx.restore()
+      }
+      caption(k,own,mid,944,820)
     }else if(lock){
       await pic(k,own.wx,0,420,w,1430);
       const fade=ctx.createLinearGradient(0,420,0,1850);fade.addColorStop(0,ink);fade.addColorStop(.23,ink+'00');fade.addColorStop(.975,ink+'00');fade.addColorStop(1,ink);ctx.fillStyle=fade;ctx.fillRect(0,420,w,1430);
@@ -5706,8 +5888,16 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
     }else{
       caption(k,own,mid,276,w*.88);await pic(k,own.wx,0,508,w,mode===1920?775:470)
     }
+    const ed=WL.edition16(k)
+    if(ed.name&&!lock){
+      const seal=new Image()
+      seal.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(WL.seal16(ed,postal?'#9c4530':gold))
+      await seal.decode()
+      if(!valid10())return
+      ctx.save();ctx.translate(w-141,120);ctx.rotate(-.16);ctx.drawImage(seal,-96,-96,192,192);ctx.restore()
+    }
     const y=dual?1350:postal?1230:lock?1950:mode===1920?1480:1080;
-    greeting6(dual?'不同的天空，同一份牽掛。':WL.poem(k,own.wx,own.temp)||'把今天的天空，寄給你。').forEach((line,i)=>text(line,mid,y+i*84,lock?65:54,color));
+    greeting6(dual?'不同的天空，同一份牽掛。':(ed.name&&WL.note10(k,own.wx))||WL.poem(k,own.wx,own.temp)||'把今天的天空，寄給你。').forEach((line,i)=>text(line,mid,y+i*84,lock?65:54,color));
     text(one('#sign6').value.trim()||'W E A T H E R   L E T T E R S',mid,y+201,34,postal?'#904937':gold)
   }
 
@@ -5935,7 +6125,7 @@ one('#write6').hidden=pureMode(mode);pair6.hidden=mode!==1680;
       canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
       const ctx=canvas.getContext('2d'), dark=info.dark==='yes',blue=info.blue==='yes';
       ctx.scale(scale,scale);
-if(WL.isAway()||localDay(Date.now())!==info.day||mode===1500||mode===1680||pure){
+if(WL.edition16(WL.active()).name||WL.isAway()||localDay(Date.now())!==info.day||mode===1500||mode===1680||pure){
  await special(ctx,w,h,mode,thumbOnly,()=>request===version);
  if(request===version){
  if(!thumbOnly)await finish(canvas,request,mode);else post.querySelector('[data-height="'+mode+'"] i').style.backgroundImage='url('+canvas.toDataURL('image/jpeg',.85)+')'

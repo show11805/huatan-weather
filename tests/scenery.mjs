@@ -80,3 +80,34 @@ for(const [w,h] of [[1080,1350],[1080,1920],[1290,2796],[500,695],[916,563]]){
  assert.match(art,/data-family="three"/)
  assert.ok(!/NaN|undefined|<animate/.test(art))
 }
+
+// Edition artwork is selected by Taiwan civil date, even when the card uses a different place.
+const local16=(k,date)=>ctx.edition16(k,new Date(date+'T19:00:00Z'))
+for(const [place,date,kind] of [
+ ['10007080','2027-02-20','bsk'],['10007010','2027-02-20','bagua'],
+ ['65000240','2027-02-20','pingxi'],['67000020','2027-02-20','yanshui'],
+ ['10007020','2027-06-09','lukang'],['63000020','2027-12-31','tower'],
+ ['10016010','2026-07-14','bay'],['10014050','2026-07-10','balloon'],
+ ['66000190','2026-11-12','bloom'],['10007080','2027-07-06','jasmine'],
+ ['10007130','2027-07-06','grape'],['10007210','2027-01-20','garden']]){
+ const ed=local16(place,date)
+ assert.equal(ed.local,kind)
+ assert.ok(ctx.seal16(ed,'#875634').includes(ed.name))
+ for(const mobile of [false,true])for(const light of [false,true])for(const m of [300,390,550,720,860,1060,1170,1350]){
+   const svg=scene(place,region(place),ed.art,light,mobile,m,m===390?'雨':'晴',360,1080,light,0,ed)
+   assert.ok(svg.includes('data-edition="'+kind+'"'))
+   assert.doesNotMatch(svg,/NaN|undefined|<animate|<script/)
+ }
+}
+assert.equal(local16('10016010','2027-07-14').local,'')
+assert.equal(local16('10007080','2027-06-09').art,11)
+for(let i=0;i<6;i++)assert.equal(local16('10007080','2027-02-'+String(5+i).padStart(2,'0')).spring,i)
+now=Date.parse('2027-02-19T15:59:59Z')
+assert.equal(ctx.edition16('10007080').local,'')
+now+=1000
+assert.equal(ctx.edition16('10007080').local,'bsk')
+assert.match(ctx.note10('10007080','雨'),/雨|熱湯圓|傘/)
+assert.match(ctx.note10('10007080','晴','颱風'),/風|家|平安|屋/)
+now+=86400000
+assert.equal(ctx.edition16('10007080').local,'')
+console.log('12 local editions, 384 scene variants, lunar dates and midnight checks passed')
