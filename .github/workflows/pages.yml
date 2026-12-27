@@ -3,21 +3,7 @@ name: Deploy Huatan Weather to GitHub Pages
 on:
   push:
     branches: ["main"]
-    paths:
-      - "out/report.html"
-      - "manifest.webmanifest"
-      - "export_pages.py"
-      - "offline.js"
-      - "towns-*.json"
-      - "icon.svg"
-      - "icon-*.png"
-      - "apple-touch-icon.png"
-      - "favicon.ico"
-      - ".github/workflows/pages.yml"
-  workflow_run:
-    workflows: ["Huatan Weather Daily Snapshot"]
-    types:
-      - completed
+    paths: ['legacy/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,7 +17,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -53,13 +38,11 @@ jobs:
           node tests/offline.mjs
           node live/test.mjs
 
-      - name: Prepare static mobile site
+      - name: Publish only the retirement page
         run: |
           mkdir -p _site
-          python3 -I export_pages.py _site
-          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest _site/; fi
-          if [ -f icon.svg ]; then cp icon.svg _site/; fi
-          cp favicon.ico apple-touch-icon.png icon-192.png icon-512.png _site/
+          cp legacy/index.html legacy/sw.js _site/
+          cp legacy/index.html _site/404.html
           touch _site/.nojekyll
 
       - name: Setup Pages
@@ -74,5 +57,5 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Verify published version and feed freshness
-        run: node tests/published.mjs _site
+      - name: Verify redirect and private access
+        run: node legacy/verify.mjs

@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>天氣來信 · 前往新址</title>
+<script>
+const dest=new URL('https://weather-letters.show11805.workers.dev/')
+const place=new URL(location.href).searchParams.get('place')
+if(/^\d{8}$/.test(place)){dest.searchParams.set('place',place);dest.searchParams.set('share','1')}
+location.replace(dest.href)
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://weather-letters.show11805.workers.dev/"></noscript>
+<style>body{margin:12vh auto;padding:24px;max-width:30em;background:#10252a;color:#fff7df;font:18px/1.8 system-ui}a{color:#ffdd9c}</style></head>
+<body><h1>天氣來信</h1>正在前往新版。若沒有自動跳轉，請點選<a href="https://weather-letters.show11805.workers.dev/">開啟天氣來信</a>。</body></html>
