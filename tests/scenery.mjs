@@ -25,3 +25,8 @@ let svg=scene(k,region(k),n%19,light,mobile,360+n%16*60,n%3?'晴':'雨')
 assert.ok(svg.endsWith('</svg>')&&!/NaN|undefined|<animate/.test(svg));n++
 }
 console.log(n,'layouts checked')
+for(const k of ['10007080','10007010','10007020'])for(let id=0;id<19;id++){
+ const svg=scene(k,region(k),id,true,true,970,'晴')
+ const family=k!=='10007020'
+ assert.equal(svg.split('data-family="three"').length-1,family?1:0,k+' scene '+id)
+}
