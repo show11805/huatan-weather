@@ -1,6 +1,6 @@
 {
-  "name": "天氣有信",
-  "short_name": "天氣有信",
+  "name": "天氣來信",
+  "short_name": "天氣來信",
   "description": "每一天的晴雨，都是寫給你的信。",
   "start_url": "./",
   "scope": "./",
