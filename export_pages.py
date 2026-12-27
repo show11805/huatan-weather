@@ -37,6 +37,17 @@ def export(root, source=Path('out/report.html')):
 
     places = extract('{"places":', ",home='10007080'", 'window.lettersPlaces')
     towns = asset('towns','js','window.lettersPlaces='+places+';')
+    # Keep the daily report portable. Only Pages loads extra plates on demand.
+    if '// Island plates start' in js:
+        plates = extract('// Island plates start', '// Island plates end')
+        links = {}
+        for label in ('water', 'green', 'town'):
+            function = re.search(r'^function '+label+r'15\(.*?^\}', plates, re.M | re.S)
+            if not function:
+                raise ValueError('Missing island artwork: '+label)
+            links[label] = asset('island-'+label, 'js', 'export default '+function.group())
+        js = js.replace('// Island plates end',
+                        'landscape12.paints={}\nlandscape12.files='+json.dumps(links)+'\n')
     special = extract('  async function special(', '  share.onclick=', '')
     press = extract('  function press90(', 'async function finish(', '')
     params = 'ctx,w,h,mode,scale,canvas,dark,blue,lock,pure,b,info,obs,liveSnapshot,words,term,cardTemp,cardStamp,landscape,one,liveVerse,warn,serial,greeting6,WL'

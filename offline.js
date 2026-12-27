@@ -4,11 +4,12 @@ const prefix='weather-letters-'+scope.pathname+'-';
 const name=prefix+'VERSION10';
 const core=/*ASSETS*/[];
 const files=core.map(path=>new URL(path,scope).href);
+const required=core.filter(path=>!path.startsWith('postcards-')&&!path.startsWith('island-'));
 const index=scope.href;
 async function storePage(cache,response){
   if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))return;
   const text=await response.clone().text();
-  if(!text.includes('data-day="')||!core.filter(x=>!x.startsWith('postcards')).every(x=>text.includes(x)))return;
+  if(!text.includes('data-day="')||!required.every(x=>text.includes(x)))return;
   const prior=await cache.match(index);
   const day=t=>t.match(/data-day="([0-9-]+)"/)?.[1]||'';
   if(prior&&day(await prior.text())>day(text))return;
@@ -16,7 +17,7 @@ async function storePage(cache,response){
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(name);
-  await cache.addAll(files.filter(url=>!url.includes('/postcards-')));
+  await cache.addAll(required.map(path=>new URL(path,scope).href));
   const page=await fetch(index,{cache:'no-cache'});
   await storePage(cache,page);
   if(!await cache.match(index))throw Error('Incomplete report');

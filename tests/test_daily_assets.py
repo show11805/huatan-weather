@@ -26,7 +26,13 @@ class TestDailyAssets(unittest.TestCase):
                 self.assertIn('首頁先看', body)
                 self.assertNotIn('postcards-', body)
                 assets = {p.name: p.read_bytes() for p in target.iterdir() if p.name != 'index.html'}
-                self.assertEqual(len(assets), 5)
+                self.assertEqual(len(assets), 8)
+                main = next(v for k,v in assets.items() if k.startswith('main-'))
+                for kind in ('green','town','water'):
+                    name = next(k for k in assets if k.startswith('island-'+kind+'-'))
+                    self.assertNotIn(name, body)
+                    self.assertIn(name.encode(), main)
+                    self.assertIn(b'export default function', assets[name])
                 self.assertIn('sw.js', assets)
                 for name in assets:
                     if name != 'sw.js':
