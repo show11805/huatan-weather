@@ -18,6 +18,9 @@ def export(root, source=Path('out/report.html')):
         assets.append(name)
         return './' + name
 
+    # Only Scriptable in follow mode downloads this file. Keep it out of the web cache.
+    bounds = Path(__file__).with_name('towns-1140318.json')
+    (root / bounds.name).write_bytes(bounds.read_bytes())
     page = source.read_text(encoding='utf-8')
     if 'Load postcard artwork' not in page:
         (root / 'index.html').write_text(page, encoding='utf-8')

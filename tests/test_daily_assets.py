@@ -26,6 +26,9 @@ class TestDailyAssets(unittest.TestCase):
                 self.assertIn('首頁先看', body)
                 self.assertNotIn('postcards-', body)
                 assets = {p.name: p.read_bytes() for p in target.iterdir() if p.name != 'index.html'}
+                boundary = assets.pop('towns-1140318.json')
+                self.assertEqual(boundary, Path('towns-1140318.json').read_bytes())
+                self.assertNotIn(b'towns-1140318.json', assets['sw.js'])
                 self.assertEqual(len(assets), 9)
                 main = next(v for k,v in assets.items() if k.startswith('main-'))
                 for kind in ('green','town','water','festival'):
