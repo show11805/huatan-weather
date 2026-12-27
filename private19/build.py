@@ -166,6 +166,20 @@ page=page[:copy]+"""   const label=q('#copyStatus14'),btn=q('#copy14')
 """+page[stop:]
 from private19.performance20 import tune
 page=tune(page)
+import json
+release=json.loads((here/'release.json').read_text('utf8'))
+site,widget=release['site'],release['widget']
+assert all(re.fullmatch(r'\d+\.\d+(?:\.\d+)?',v) for v in [site,widget])
+page=page.replace('WEATHER LETTERS 20.0','WEATHER LETTERS '+site).replace('Weather Letters 20.0','Weather Letters '+site)
+update('</head>',f'<meta name="letters-site" content="{site}"><meta name="letters-widget" content="{widget}"><style>'+(here/'update201.css').read_text('utf8')+'</style></head>')
+update('<dialog id="start10"',(here/'notice201.html').read_text('utf8')+'<dialog id="start10"')
+update('<button id="btn-refresh"',f'''<div id="releases201"><div class="row201">網站版本<b>{site}</b></div>
+<div class="row201">iPhone 小工具最新版<b id="widgetVersion201">{widget}</b></div>
+<button type="button" id="check201">檢查更新</button><span id="state201" role="status"></span></div><button id="btn-refresh"''')
+update('const pulse18=new EventTarget()', (here/'update201.js').read_text('utf8')+'\nconst pulse18=new EventTarget()')
+update('if(r.status===401||r.status===403){access20(true);return null}', 'letters201.observe(r);if(r.status===401||r.status===403){access20(true);return null}')
+update('if(r.status===401||r.status===403)access20(true)','letters201.observe(r);if(r.status===401||r.status===403)access20(true)')
+update("      const url=new URL(location.href);url.searchParams.set('daily',today);","      letters201.observe(r);if(letters201.pending())return;const url=new URL(location.href);url.searchParams.set('daily',today);")
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
@@ -178,9 +192,24 @@ if '--daily' in sys.argv:
     sys.exit(0)
 for f in ('admin.html','join.html','qr.js','admin.ico','admin-180.png'):shutil.copyfile(here/f,out/f)
 for f in ('icon-192.png','icon-512.png','icon.svg','manifest.webmanifest','apple-touch-icon.png','favicon.ico'):shutil.copyfile(repo/f,out/f)
-(out/'widget-map.json').write_text('{"version":1140318,"script":"19.2"}',encoding='utf8')
+(out/'widget-map.json').write_text(json.dumps({'version':1140318,'script':widget}),encoding='utf8')
 # On a reachable server an explicit denial must take precedence over saved content.
 sw=(out/'sw.js').read_text('utf8')
+sw=sw.replace("  await self.clients.claim()", """  await self.clients.claim()
+  for(const key of await caches.keys())if(key.startsWith('letters-install-'))await caches.delete(key)""")
+sw=sw.replace("  if(files.includes(url.href)){", """  if(!files.includes(url.href)&&/^\\/(main|letters|towns)-[a-f0-9]{16}\\.(js|css)$/.test(url.pathname)){
+    event.respondWith((async()=>{
+      try{
+        for(const key of await caches.keys())if(key.startsWith('letters-install-')){
+          const staged=await (await caches.open(key)).match(req)
+          if(staged)return staged
+        }
+      }catch{}
+      return fetch(req)
+    })())
+    return
+  }
+  if(files.includes(url.href)){""")
 sw=sw.replace("const first=await Promise.race([live,new Promise(done=>setTimeout(()=>done(null),current?150:1100))]);","const first=await live;")
 sw=sw.replace('if(!first||first.status>=500)return saved;',"""if(first?.status===403||first?.status===401){await caches.delete(name);return first}
       if(!first||first.status>=500)return saved;""")
