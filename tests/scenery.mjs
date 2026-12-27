@@ -29,7 +29,25 @@ for(const k of ['10007080','10007010','10007020'])for(let id=0;id<19;id++){
  const svg=scene(k,region(k),id,true,true,970,'晴')
  const family=k!=='10007020'
  assert.equal(svg.split('data-family="three"').length-1,family?1:0,k+' scene '+id)
+ assert.doesNotMatch(svg,/M-24-6Q-37|M-15-7L-16-19|M0 0L-4-66|M0 0L-5-69/)
 }
+const saved135=new Map()
+ctx.get=(k,d)=>saved135.get(k)??d
+ctx.set=(k,v)=>saved135.set(k,v)
+ctx.prefs.roles={'10007010':['娘家','工作地點'],'10007080':['我們的家']}
+now=Date.parse('2027-01-12T08:00:00+08:00')
+const line=()=>ctx.note10('10007010','晴',false,24)
+const monday=line()
+assert.equal(monday,line())
+assert.notEqual(monday,ctx.note10('10007080','晴',false,24))
+assert.match(ctx.note10('10007010','晴','強風',24),/風/)
+now+=86400000
+assert.notEqual(monday,line())
+now=Date.parse('2027-01-17T20:15:00+08:00')
+assert.match(line(),/上班/)
+now=Date.parse('2027-12-25T12:10:00+08:00')
+assert.equal(ctx.day12().id,0)
+assert.equal(line(),ctx.note10('10007080','晴',false,24))
 // Daily data refreshes must not invalidate artwork in the same visual period.
 const artCtx={...ctx,document:{documentElement:{dataset:{theme:'white'}}},region12:region,
  day:t=>new Date(t+8*3600000).toISOString(),landscape12:scene,day12:()=>({id:16})}
