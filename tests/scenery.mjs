@@ -30,3 +30,26 @@ for(const k of ['10007080','10007010','10007020'])for(let id=0;id<19;id++){
  const family=k!=='10007020'
  assert.equal(svg.split('data-family="three"').length-1,family?1:0,k+' scene '+id)
 }
+// Daily data refreshes must not invalidate artwork in the same visual period.
+const artCtx={...ctx,document:{documentElement:{dataset:{theme:'white'}}},region12:region,
+ day:t=>new Date(t+8*3600000).toISOString(),landscape12:scene,day12:()=>({id:16})}
+vm.runInNewContext(cut('const drawings12=', 'function print12('),artCtx)
+now=Date.parse('2027-04-12T10:29:00+08:00')
+const key=()=>artCtx.art13('10007010','晴',true).key
+const before=key()
+now+=300000
+assert.equal(key(),before)
+assert.notEqual(artCtx.art13('10007010','雨',true).key,before)
+assert.notEqual(artCtx.art13('10007010','晴',false).key,before)
+artCtx.document.documentElement.dataset.theme='classic'
+assert.notEqual(key(),before)
+artCtx.document.documentElement.dataset.theme='white'
+now+=86400000
+assert.notEqual(key(),before)
+for(const k of Object.keys(places).slice(0,12))artCtx.view12(k,'晴',true)
+assert.ok(vm.runInNewContext('drawings12.size',artCtx)<=6)
+for(const [w,h] of [[1080,1350],[1080,1920],[1290,2796],[500,695],[916,563]]){
+ const art=scene('10007010',23,0,true,h/w>.91,720,'雨',360,1080,true,h/w)
+ assert.match(art,/data-family="three"/)
+ assert.ok(!/NaN|undefined|<animate/.test(art))
+}
