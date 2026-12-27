@@ -1,4 +1,8 @@
-# 花壇天氣 4.0.1
+# 天氣來信 19.0
+
+huatan-now 僅供 weather-letters 與 weather-letters-admin 的 FEED 服務綁定使用。請保留 workers_dev 和 preview_urls 為 false。原本的公開 /now 與 /health 均已停用。即時資料排程由 WeatherClock 持續執行，使用 live/usage.ps1 透過授權的 D1 查詢檢查。GitHub Pages 僅發佈 legacy 轉址與舊快取退役程式。每日快照由 weather-private.yml 在原排程成功後發送到私有站，透過 GitHub OIDC 驗證指定專案、工作流程、分支與內容。變更前端資產後須同步部署對應版本的私有 Worker。
+
+## 4.0.1 歷史說明（舊公開網址與啟動步驟不再適用）
 
 GitHub Pages 使用 out/report.html。每日工作流程從 template.html 重建日報。即時觀測獨立於預報與每日驗證，主站使用大村鄉臺中農改 72G600，備援為彰師大 A0G720。另列花壇 C0G910 整點觀測。O-A0003-001 與 O-A0001-001 分開查詢，按實際站號及時間存入 D1。每次只用同站資料比較，保留七日，前端最多顯示三小時。
 
