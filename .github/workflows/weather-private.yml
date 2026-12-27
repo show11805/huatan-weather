@@ -1,0 +1,27 @@
+name: Publish private weather report
+on:
+  push:
+    branches: [main]
+    paths: ['out/report.html', 'private19/build.py', 'private19/owner-entry.js', 'private19/send-daily.mjs', '.github/workflows/weather-private.yml', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: ["Huatan Weather Daily Snapshot"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: weather-private
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I private19/build.py https://weather-letters.show11805.workers.dev _daily --daily
+      - run: node private19/send-daily.mjs
