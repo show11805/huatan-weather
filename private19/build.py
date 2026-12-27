@@ -164,6 +164,8 @@ page=page[:copy]+"""   const label=q('#copyStatus14'),btn=q('#copy14')
     setTimeout(()=>{btn.disabled=renew192.disabled=false},1200)
    }
 """+page[stop:]
+from private19.performance20 import tune
+page=tune(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
