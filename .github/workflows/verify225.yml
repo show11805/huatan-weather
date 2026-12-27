@@ -1,0 +1,31 @@
+name: Forecast verification
+on:
+  schedule:
+    - cron: '30 19,1 * * *'
+    - cron: '25 9,21 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify225.yml', 'private19/*225.mjs','private19/catalog225.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: forecast-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node private19/job225.mjs
+        env:
+          BULLETIN_ONLY: ${{ github.event.schedule == '25 9,21 * * *' }}
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
