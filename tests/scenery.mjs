@@ -1,58 +1,27 @@
-// Run with node tests/scenery.mjs from the project root. No browser or network needed.
-import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {runInNewContext} from 'node:vm'
-
-const source = readFileSync('template.html', 'utf8')
-const section = (a, b) => {
-  const start = source.indexOf(a), end = source.indexOf(b, start)
-  assert.ok(start >= 0 && end > start, a)
-  return source.slice(start, end)
+import fs from 'node:fs';import assert from 'node:assert/strict';import vm from 'node:vm'
+const src=fs.readFileSync('template.html','utf8')
+const cut=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)))
+const {places}=JSON.parse(cut('{"places":',",home='10007080'"))
+let now=0,ctx={H:3600000,places,Date:class extends Date{static now(){return now}},get:()=>3,set(){},prefs:{voice:'warm'},sunTimes:()=>[360,1080,(now/60000+480)%1440]}
+vm.runInNewContext(cut('const breaks10=','function occasion70('),ctx)
+for(let hour of [7,12,15,18,21]){
+let all=[]
+for(let day=11;day<25;day++){
+ now=Date.parse('2027-01-'+day+'T'+String(hour).padStart(2,'0')+':00:00+08:00')
+ let t=ctx.note10('10007010','晴')
+ assert.equal(t,ctx.note10('10007080','晴'))
+ assert(!/警示/.test(ctx.note10('10007080','晴','強風')))
+ if(new Date(now+28800000).getUTCDay()%6)all.push(t)
 }
-const context = {
-  document: {
-    documentElement: {dataset: {theme:'white'}},
-    createElement: () => ({dataset:{}, children:[], setAttribute(){}, append(x){this.children.push(x)},remove(){this.parentNode=null}})
-  },
-  Image: class {},
-  active:'10007080', H:3600000,
-  sunTimes: () => [360,1080,720],
-  sceneBox10: () => box,
-  Date: class extends Date {static now(){return time}}
+console.log(hour,new Set(all).size,all[0],all[5]);assert.equal(new Set(all).size,10)
 }
-let time, current
-const box = {querySelector(){return null},insertBefore(layer){current=layer;layer.parentNode=this}}
-runInNewContext(section('const breaks10=', 'function note10(') +
-  section('function pictures11(', ' const stills10=') +
-  'this.days=Object.keys(notes10)',context)
-assert.equal(context.days.length,15)
-for (const name of [...context.days,'sat','sun','break','friend']) {
-  for (const light of [true,false]) for (const night of [true,false]) {
-    const layers=context.pictures11(name,light,night,2027)
-    assert.equal(layers.length,6)
-    for (const str of layers.slice(0,4)) {
-      if(name!=='friend') assert.ok(str.length>0,name)
-      assert.doesNotMatch(str,/NaN|undefined|https?:|<script|<image/)
-    }
-  }
+for(let [d,id] of [['01-01',5],['02-06',1],['05-01',9],['06-09',11],['10-10',14],['12-25',0],['12-31',15],['01-03',17],['01-09',4],['01-10',18]]){
+ now=Date.parse('2027-'+d+'T20:00:00+08:00');assert.equal(ctx.day12().id,id)
 }
-function check(date, expected, theme='white'){
-  time=Date.parse(date+'+08:00')
-  context.document.documentElement.dataset.theme=theme
-  context.decorate11()
-  assert.equal(current?.parentNode ? current.dataset.scene : null,expected)
-  const prior=current
-  context.decorate11()
-  assert.equal(current,prior)
+let [scene,region]=new Function('places',cut('function landscape12(','function scene(')+';return [landscape12,region12]')(places)
+let n=0
+for(let k of Object.keys(places))for(let light of [true,false])for(let mobile of [true,false]){
+let svg=scene(k,region(k),n%19,light,mobile,360+n%16*60,n%3?'晴':'雨')
+assert.ok(svg.endsWith('</svg>')&&!/NaN|undefined|<animate/.test(svg));n++
 }
-check('2026-12-25T12:00','聖誕節')
-check('2026-12-26T12:00','break')
-check('2026-12-31T23:59','跨年夜')
-check('2027-01-01T00:00','元旦')
-check('2027-01-09T10:00','sat')
-check('2027-01-10T10:00','sun')
-check('2027-01-11T10:00','friend')
-check('2027-01-11T10:00',null,'classic')
-check('2027-08-08T13:29','父親節')
-check('2027-08-08T13:30','七夕')
-console.log('Seasonal art, priorities, reuse and rollover passed')
+console.log(n,'layouts checked')
