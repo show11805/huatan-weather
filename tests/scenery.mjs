@@ -52,11 +52,20 @@ assert.equal(line(),ctx.note10('10007080','晴',false,24))
 const artCtx={...ctx,document:{documentElement:{dataset:{theme:'white'}}},region12:region,
  day:t=>new Date(t+8*3600000).toISOString(),landscape12:scene,day12:()=>({id:16})}
 vm.runInNewContext(cut('const drawings12=', 'function print12('),artCtx)
-now=Date.parse('2027-04-12T10:29:00+08:00')
+now=Date.parse('2027-04-12T10:24:00+08:00')
 const key=()=>artCtx.art13('10007010','晴',true).key
 const before=key()
 now+=300000
 assert.equal(key(),before)
+now+=60000
+assert.notEqual(key(),before,'10:30 starts midday')
+now-=60000
+assert.equal(new Set(['晴','多雲','陰','雨','雷雨','強風','霧','寒流'].map(wx=>artCtx.art13('10007010',wx,true).key)).size,8)
+const phases=[270,340,470,630,840,1020,1111,1260]
+const dayStart=Date.parse('2027-04-12T00:00:00+08:00')
+const savedTime=now
+assert.equal(new Set(phases.map(m=>{now=dayStart+m*60000;return key()})).size,8)
+now=savedTime
 assert.notEqual(artCtx.art13('10007010','雨',true).key,before)
 assert.notEqual(artCtx.art13('10007010','晴',false).key,before)
 artCtx.document.documentElement.dataset.theme='classic'
