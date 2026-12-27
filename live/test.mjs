@@ -87,3 +87,14 @@ assert.throws(()=>air5([{id:64,county:'Changhua',txt:'彰化 -1'}],now));
 assert.equal(air5([{id:64,county:'Changhua',txt:'彰化 81(細懸浮微粒)'}],now).aqi,81);
 assert.throws(()=>forecast5({records:{Locations:[]}},now));
 console.log('PASS: official empty vs invalid, AQ station and forecast guard');
+const start18=now-now%3600000;
+const times18=Array.from({length:7},(_,i)=>({DataTime:new Date(start18+i*3600000).toISOString(),ElementValue:[{Temperature:'21'}]}))
+const mock18=Time=>({records:{Locations:[{LocationsName:'彰化縣',Location:[{LocationName:'花壇鄉',WeatherElement:[{ElementName:'溫度',Time}]}]}]}})
+assert.equal(forecast5(mock18(times18),now).hours.length,7)
+assert.throws(()=>forecast5(mock18(times18.filter((_,i)=>i!==3)),now))
+cached=null
+const health18=await (await worker.fetch(new Request('https://example.org/health'),env,ctx)).json()
+assert.equal(health18.version,'18.0')
+assert.equal(health18.schema,1)
+assert(health18.clockOK)
+console.log('PASS: continuous forecast, missing hours, version and heartbeat')

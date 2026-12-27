@@ -8,6 +8,7 @@ on:
       - "manifest.webmanifest"
       - "export_pages.py"
       - "offline.js"
+      - "towns-*.json"
       - "icon.svg"
       - "icon-*.png"
       - "apple-touch-icon.png"
@@ -41,6 +42,17 @@ jobs:
         with:
           ref: main
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check app, widget and weather feed contracts
+        run: |
+          node tests/scenery.mjs
+          node tests/widget.mjs
+          node tests/offline.mjs
+          node live/test.mjs
+
       - name: Prepare static mobile site
         run: |
           mkdir -p _site
@@ -61,3 +73,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published version and feed freshness
+        run: node tests/published.mjs _site

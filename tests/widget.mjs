@@ -45,7 +45,7 @@ async function run({loc=coords(city),param='',sync,offline=false,size='medium',e
    }
  }
  class Request{
-   constructor(url){if(!url.endsWith(mapName))urls.push(url);this.url=url}
+   constructor(url){if(!url.endsWith(mapName)&&!url.endsWith('/widget-map.json'))urls.push(url);this.url=url}
    async loadString(){
      assert.equal(this.url,'https://show11805.github.io/huatan-weather/'+mapName)
      downloads++;if(mapFail)throw Error('no map')
@@ -53,6 +53,7 @@ async function run({loc=coords(city),param='',sync,offline=false,size='medium',e
    }
    async loadJSON(){
      if(offline)throw Error('offline')
+     if(this.url.endsWith('/widget-map.json'))return {version:1140318}
      if(this.url.endsWith('/now'))return {current:{t:now,sky:'晴',name:'臺中農改',temp:21}}
      if(this.url.includes('/obs/'))return {data:{ObsTime:{DateTime:new Date(now).toISOString()},StationName:'測試',WeatherElement:{AirTemperature:23}}}
      return {data:[]}
@@ -114,7 +115,11 @@ data.clear();downloads=0
 const fresh=await run()
 assert.equal(fresh.urls.length,2)
 assert.equal((await run({size:'small'})).urls.length,0)
-assert.equal((await run({loc:pos(...points[taipei]),expected:taipei})).urls.length,2)
+assert.match((await run({loc:pos(...points[taipei]),refined:null,calls:2,expected:home})).lines[1],/待確認/)
+assert.equal((await run({loc:pos(...points[taipei]),manual:true,calls:2,expected:taipei})).urls.length,2)
+assert.match((await run({loc:'timeout',expected:home})).lines[1],/逾時/)
+assert.match((await run({loc:'denied',expected:home})).lines[1],/權限/)
+data.delete('letters-near-176.json')
 for(const loc of ['denied','timeout',null,{}, {...coords(city),horizontalAccuracy:-1},{...coords(city),horizontalAccuracy:5100},{...coords(city),latitude:0}, {...coords(city),longitude:NaN}]){
  const fallback=await run({loc,expected:home})
  assert.match(fallback.lines[1],/預設/)

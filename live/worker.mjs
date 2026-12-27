@@ -24,7 +24,7 @@ export function choose(rows,now){
 export async function poll(env){
   const db=env.DB,now=Date.now();
   const lease=await db.prepare('INSERT INTO poll VALUES(1,?) ON CONFLICT(id) DO UPDATE SET t=excluded.t WHERE poll.t<?').bind(now,now-115000).run();
-  if(!lease.meta.changes)return;
+  if(!lease.meta.changes)return false;
   async function source(id,stations){
     const url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+id+'?StationId='+stations;
     const response=await fetch(url,{headers:{Authorization:env.CWA_API_KEY},signal:AbortSignal.timeout(5000)});
@@ -39,6 +39,7 @@ export async function poll(env){
   await db.batch([...unique.values()].map(x=>db.prepare(
     'INSERT INTO readings VALUES(?,?,?) ON CONFLICT(station,t) DO UPDATE SET payload=excluded.payload WHERE readings.payload<>excluded.payload'
   ).bind(x.station,x.t,JSON.stringify(x))));
+  return true;
 }
 
 export async function maintain(db,now){
@@ -71,7 +72,7 @@ export default {
     const path=new URL(req.url).pathname;
     if(req.method==='GET'&&path.startsWith('/tw/'))return regional(req,env,ctx);
     if(req.method!=='GET'||!['/now','/health'].includes(path))return new Response(null,{status:404});
-    const key=new Request(new URL('/v50'+path,req.url).href);
+    const key=new Request(new URL('/v180'+path,req.url).href);
     const cache=caches.default;
     try{
       const hit=await cache.match(key);
@@ -85,7 +86,7 @@ export default {
         const now=Date.now();
         const alarm=await db.prepare('SELECT t FROM poll WHERE id=2').first();
         const latest=await db.prepare('SELECT t FROM readings WHERE station=? ORDER BY t DESC LIMIT 1').bind('72G600').first();
-        data={version:'6.0',alarm:alarm?.t,observed:latest?.t,
+        data={version:'18.0',schema:1,alarm:alarm?.t,observed:latest?.t,
           clockOK:!!alarm&&now-alarm.t<11*minute,fresh:!!latest&&now-latest.t<20*minute};
       }else{
         try{
@@ -128,7 +129,9 @@ export function forecast5(j,now){
   const points=(name,key)=>new Map(series(name).map(v=>[stamp5(v.DataTime),v.ElementValue[0][key]]));
   const feel=points('體感溫度','ApparentTemperature');
   const hours=[...points('溫度','Temperature')].filter(([t])=>t>now-hour&&t<now+25*hour).map(([t,v])=>({t,temp:num(v,-10,50),feel:num(feel.get(t),-25,65)})).filter(x=>x.temp!=null);
-  if(hours.length<6)throw Error('Missing forecast');
+  const start=now-now%hour;
+  if(!Array.from({length:6},(_,i)=>start+(i+1)*hour).every(t=>hours.some(h=>h.t===t)))
+    throw Error('Incomplete six-hour forecast');
   const rain=series('3小時降雨機率').map(x=>({from:stamp5(x.StartTime),to:stamp5(x.EndTime),pop:num(x.ElementValue[0].ProbabilityOfPrecipitation,0,100)})).filter(x=>x.to-x.from===3*hour&&x.to>now&&x.from<now+24*hour&&x.pop!=null);
   return {hours,rain};
 }
@@ -150,13 +153,14 @@ async function extra5(storage,env){
   let dirty=false;
   async function refresh(name,ttl,fn){
     const last=cache[name]||{};
-    if(last.tryAt&&now-last.tryAt<(last.error?5*minute:ttl))return;
+    const backoff=Math.min(ttl,5*minute*2**Math.min(3,Math.max(0,(last.failures||1)-1)));
+    if(last.tryAt&&now-last.tryAt<(last.error?backoff:ttl))return;
     dirty=true;
     try{
       const value=await fn();
       if(name==='air'&&last.value?.t>value.t)throw Error('Older reading');
       cache[name]={value,at:now,tryAt:now};
-    }catch{cache[name]={...last,error:true,tryAt:now};console.warn('Feed unavailable',name)}
+    }catch{cache[name]={...last,error:true,failures:Math.min(5,(last.failures||0)+1),tryAt:now};console.warn('Feed unavailable',name)}
   }
   await Promise.all([
     refresh('alerts',10*minute,async()=>alert5(await cwa('W-C0033-001?locationName=彰化縣'))),
@@ -185,13 +189,20 @@ export class WeatherClock {
     if(!this.extras)this.extras=extra5(this.storage,this.env).catch(()=>({})).finally(()=>{this.extras=null});
     return this.extras;
   }
+  // A burst of clients and the alarm share a single lease attempt.
+  async observe(){
+    if(this.polling)return this.polling;
+    if(this.lastPoll&&Date.now()-this.lastPoll<115000)return;
+    this.polling=poll(this.env).then(updated=>{if(updated)this.lastPoll=Date.now()}).finally(()=>{this.polling=null});
+    return this.polling;
+  }
   async load(){
     const extras=this.feeds();
-    try{await poll(this.env)}catch{console.warn('CWA failed, retaining readings')}
+    try{await this.observe()}catch{console.warn('CWA failed, retaining readings')}
     const data=await read(this.env.DB,Date.now());
     const feeds=await extras;
     if(data)data.feeds=feeds;
-    if(data)this.cached={data,until:Date.now()+30000};
+    if(data)this.cached={data,until:Date.now()+60000};
     return data;
   }
   async fetch(){
@@ -204,7 +215,8 @@ export class WeatherClock {
     await this.arm();
     const db=this.env.DB;
     await maintain(db,Date.now());
-    await Promise.all([poll(this.env),this.feeds()]);
+    const [result]=await Promise.allSettled([this.observe(),this.feeds()]);
+    if(result.status==='rejected')console.warn('Poll failed; retry at next alarm');
     this.cached=null;
     const now=Date.now();
     await db.prepare('INSERT OR REPLACE INTO poll VALUES(2,?)').bind(now).run();
@@ -220,7 +232,7 @@ async function regional(req,env,ctx){
   const p=catalogue.places[id];
   const publicFeed=kind==='warnings'||kind==='air';
   if(!publicFeed&&(!Array.isArray(p)||!['short','week','obs'].includes(kind)))return new Response(null,{status:404});
-  const key=new Request(new URL('/cache6/'+kind+'/'+(publicFeed?'tw':id),req.url));
+  const key=new Request(new URL('/cache18/'+kind+'/'+(publicFeed?'tw':id),req.url));
   const response=(body,status=200)=>new Response(body,{status,headers:{...headers,'Content-Type':'application/json'}});
   try{
     const hit=await caches.default.match(key);
@@ -255,7 +267,17 @@ async function regional(req,env,ctx){
       else data=j.Locations[0].Location.find(x=>x.LocationName===p[1]&&String(x.Geocode)===id)?.WeatherElement;
     }
     if(!data)throw Error();
-    const body=JSON.stringify({at,time,data});
+    if(kind==='obs'){
+      const t=Date.parse(data.ObsTime?.DateTime);
+      if(!Number.isFinite(t)||t>at+minute||num(data.WeatherElement?.AirTemperature,-45,65)==null)throw Error();
+      time=t;
+    }else if(!Array.isArray(data)||!data.length)throw Error();
+    if(kind==='short'||kind==='week'){
+      const label=kind==='week'?'最高溫度':'溫度';
+      const series=data.find(x=>x.ElementName===label)?.Time;
+      if(!Array.isArray(series)||!series.some(x=>stamp5(x.EndTime||x.DataTime)>at))throw Error();
+    }
+    const body=JSON.stringify({at,time,data,schema:1});
     ctx.waitUntil(caches.default.put(key,new Response(body,{headers:{'Cache-Control':'public,max-age='+ttl}})).catch(()=>{}));
     return response(body);
   }catch{return response('null',503)}

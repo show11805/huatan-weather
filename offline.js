@@ -39,12 +39,23 @@ self.addEventListener('fetch',event=>{
     })());return
   }
   if(req.mode!=='navigate'||![scope.pathname,scope.pathname+'index.html'].includes(url.pathname))return;
-  const live=fetch(req,{cache:'no-cache'});
-  event.waitUntil(live.then(response=>{const copy=response.clone();return caches.open(name).then(cache=>storePage(cache,copy))}).catch(()=>{}));
+  // A normal return visit may use today's matching app shell on a slow connection.
+  // Reload and daily rollover still prefer the server. Never cache API responses.
+  const live=fetch(req,{cache:'no-cache'}).catch(()=>null);
+  const cache=caches.open(name);
+  event.waitUntil(live.then(async response=>{
+    if(response?.ok){const copy=response.clone();await storePage(await cache,copy)}
+  }).catch(()=>{}));
   event.respondWith((async()=>{
-    let response;
-    try{response=await live;if(response.ok||response.status<500)return response}catch{}
-    const saved=await (await caches.open(name)).match(index);
-    return saved||response||Response.error()
+    const saved=await cache.then(c=>c.match(index)).catch(()=>null);
+    if(saved&&req.cache!=='reload'&&!url.searchParams.has('daily')){
+      const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
+      const current=(await saved.clone().text()).includes('data-day="'+today+'"');
+      const first=await Promise.race([live,new Promise(done=>setTimeout(()=>done(null),current?150:1100))]);
+      if(!first||first.status>=500)return saved;
+      return first
+    }
+    const response=await live;
+    return response&&response.status<500?response:(saved||response||Response.error())
   })())
 });

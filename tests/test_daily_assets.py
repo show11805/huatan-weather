@@ -29,6 +29,8 @@ class TestDailyAssets(unittest.TestCase):
                 boundary = assets.pop('towns-1140318.json')
                 self.assertEqual(boundary, Path('towns-1140318.json').read_bytes())
                 self.assertNotIn(b'towns-1140318.json', assets['sw.js'])
+                self.assertIn(b'1140318', assets.pop('widget-map.json'))
+                self.assertNotIn(b'widget-map.json', assets['sw.js'])
                 self.assertEqual(len(assets), 9)
                 main = next(v for k,v in assets.items() if k.startswith('main-'))
                 for kind in ('green','town','water','festival'):

@@ -8,7 +8,7 @@ async function run(phone){
  const p=await b.newPage({...phone?devices['iPhone 13']:{viewport:{width:1440,height:930}},serviceWorkers:'block'})
  p.setDefaultTimeout(6500)
  const errors=[];p.on('pageerror',e=>errors.push(e.message))
- let now=Date.parse('2027-01-10T23:51:00+08:00'),fail=false,delay=0
+ let slow=true,now=Date.parse('2027-01-10T23:51:00+08:00'),fail=false,delay=0
  await p.clock.setFixedTime(new Date(now))
  await p.addInitScript(()=>{
    if(!localStorage.getItem('letters.prefs')){
@@ -25,6 +25,7 @@ async function run(phone){
    if(!u.host.endsWith('workers.dev'))return r.abort()
    const [, ,kind,k]=u.pathname.split('/')
    const city=k==='10007010'
+   if(slow&&kind==='week')await new Promise(done=>setTimeout(done,1400))
    if(delay&&kind==='obs'&&!city)await new Promise(done=>setTimeout(done,delay))
    if(fail&&['obs','short'].includes(kind))return r.abort()
    const data=kind==='obs'?{StationName:city?'彰師大':'臺北',ObsTime:{DateTime:new Date(now-60000).toISOString()},WeatherElement:{AirTemperature:city?'19.7':'25.4',Weather:'晴'}}:[]
@@ -37,6 +38,10 @@ async function run(phone){
  })
  await p.goto(url)
  const settle=()=>p.waitForSelector('#area6:not([aria-busy]) #view6')
+ await p.waitForSelector('#area6[aria-busy] #view6 .degrees',{timeout:4000})
+ assert.equal(await p.locator('#view6 .degrees').textContent(),'19.7°')
+ assert.match(await p.locator('#area6 .warn6').innerText(),/強風特報/)
+ slow=false
  await settle()
  const temp=()=>p.locator('#view6 .degrees').textContent()
  assert.equal(await temp(),'19.7°')
