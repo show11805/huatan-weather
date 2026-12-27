@@ -16,10 +16,12 @@ page=page.replace('https://huatan-now.show11805.workers.dev',origin).replace('ht
 start=page.index('return `// 天氣來信 · Scriptable')
 end=page.index('widget.url=',start)
 snippet=page[start:end].replace('new Request(', 'privateRequest(')
-snippet=snippet.replace('const local=FileManager.local()',"""const vault='letters19-'+Script.name()
+snippet=snippet.replace('const local=FileManager.local()',"""async function startLetters192(){
+const vault='letters19-'+Script.name()
 const installed=vault+'-install'
 let pairedNow=false
 if(!config.runsInWidget&&(!Keychain.contains(vault)||!Keychain.contains(installed)||Keychain.get(installed)!==String(initial.install))){
+ try{
  const pairing=new Request('"""+origin+"""/pair')
  pairing.method='POST'
  pairing.headers={'Content-Type':'application/json','X-Letters-Client':'widget'}
@@ -33,8 +35,25 @@ if(!config.runsInWidget&&(!Keychain.contains(vault)||!Keychain.contains(installe
  if(!result.reused)Keychain.set(vault,result.secret)
  Keychain.set(installed,String(initial.install))
  pairedNow=true
+ }catch(error){
+  const help=new Alert()
+  help.title='小工具尚未連接'
+  help.message=error.message||'請回天氣來信設定，點「重新產生配對碼」。'
+  help.addAction('知道了')
+  await help.presentAlert()
+  Script.complete()
+  return
+ }
 }
-if(!Keychain.contains(vault))throw Error('請先在 Scriptable 執行一次完成配對')
+if(!Keychain.contains(vault)){
+ const setup=new ListWidget()
+ setup.addText('天氣來信')
+ setup.addSpacer()
+ setup.addText('請先在 Scriptable 打開「天氣來信」，按 ▶ 完成配對。')
+ Script.setWidget(setup)
+ Script.complete()
+ return
+}
 function privateRequest(url){
  const r=new Request(url)
  r.headers={'Authorization':'Bearer '+Keychain.get(vault),'X-Letters-Client':'widget'}
@@ -48,8 +67,15 @@ def update(before,after):
     global page
     assert page.count(before)==1,before
     page=page.replace(before,after)
-update('Scriptable 19.0 小型','Scriptable 19.1 小型')
-update('第一次使用或更新至 19.0</summary>','安裝或更新小工具 19.1</summary><p>沿用這台手機的授權。請在 30 分鐘內執行，請勿轉傳程式。</p>')
+update('Scriptable 19.0 小型','Scriptable 19.2 小型')
+update('Script.complete()\n`','Script.complete()\n}\nawait startLetters192()\n`')
+update('第一次使用或更新至 19.0</summary>','安裝或更新小工具 19.2</summary><p>配對碼有效 30 分鐘，只能使用一次。請勿轉傳程式。</p>')
+update('<div id="enabled14"', '<p id="pairState192" role="status" hidden></p><div id="enabled14"')
+update('<p id="copyStatus14" role="status"></p>', '''<p id="copyStatus14" role="status"></p>
+ <details id="recover192"><summary>腳本刪掉了，或配對碼失效？</summary>
+ <p>按下後會複製一份新程式，前一份未使用的配對碼會失效。請先把腳本命名為「天氣來信」，再貼上執行。</p>
+ <button type="button" id="renew192" style="display:block;width:100%;min-height:46px;background:transparent;border:1px solid currentColor;border-radius:12px;color:inherit;font:inherit">重新產生配對碼</button></details>''')
+update('在 Scriptable 按 ＋ 或打開舊腳本，貼上新程式取代原內容，命名「天氣來信」。按 ▶ 執行。','打開原腳本，或按 ＋ 新增。先命名「天氣來信」，再貼上整份程式並按 ▶。')
 update('已執行 19.0 小工具程式','已在 Scriptable 執行小工具程式')
 update("if(!Number.isFinite(entry?.temp)||", "if(manual||!Number.isFinite(entry?.temp)||")
 update('now-entry.saved>29*60000','now-entry.saved>=10*60000')
@@ -74,20 +100,51 @@ update('一分鐘內重複更新會沿用剛確認的地點。','位置穩定時
 update("   q('#copyStatus14').textContent=''","""   pending19=null
    q('#copy14').textContent='複製小工具程式'
    q('#copyStatus14').textContent=''""")
-update(" d.querySelector('#copy14').onclick=async ()=>{",""" let pending19=null
+update(" d.querySelector('#copy14').onclick=async ()=>{",""" let pending19=null,checking192=false
+ const state192=q('#pairState192'),renew192=q('#renew192')
+ const check192=async()=>{
+   if(checking192||!d.open||document.hidden)return
+   checking192=true
+   const item=pending19
+   try{
+    const r=await fetch('/widget-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:item?.ticket}),signal:AbortSignal.timeout(5000)})
+    if(!r.ok)return
+    const a=await r.json()
+    if(!a.linked||!d.open||item!==pending19||(!item&&renew192.disabled))return
+    state192.hidden=false
+    state192.textContent='這台裝置已有小工具授權。使用正常就不必重裝。'
+    if(item&&a.confirmed){
+     pending19=null
+     q('textarea')?.remove()
+     q('#copyStatus14').textContent=''
+     q('#copy14').textContent='複製小工具程式'
+     state192.textContent='已完成配對。回主畫面選擇「天氣來信」即可。'
+     ready.checked=true
+     ready.onchange()
+    }
+   }catch{}finally{checking192=false}
+ }
+ const resume192=()=>{if(pending19&&!document.hidden)check192()}
+ document.addEventListener('visibilitychange',resume192)
+ d.addEventListener('close',()=>{document.removeEventListener('visibilitychange',resume192);pending19=null},{once:true})
+ check192()
+ renew192.onclick=()=>{if(!renew192.disabled){pending19=null;q('#copy14').click()}}
  d.querySelector('#copy14').onclick=async ()=>{""")
 copy=page.index("   const label=q('#copyStatus14'),code=widgetCode141()")
 stop=page.index("\n }\n};",copy)
 page=page[:copy]+"""   const label=q('#copyStatus14'),btn=q('#copy14')
    if(btn.disabled)return
-   btn.disabled=true
+   btn.disabled=renew192.disabled=true
+   q('#recover192').open=false
+   state192.hidden=true
+   if(pending19&&pending19.until<=Date.now())pending19=null
    q('textarea')?.remove()
    label.textContent='正在準備小工具…'
    const task=pending19&&Date.now()<pending19.until?Promise.resolve(pending19.script):fetch('/widget-setup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(7500)}).then(async r=>{
     const data=await r.json()
     if(!r.ok||!data.code)throw Object.assign(Error(r.status===403?'請確認這台手機已授權，且管理中心允許配對。':data.message||'請再試一次'),{display:true})
     const script=widgetCode141().replace('__TICKET19__',data.code)
-    pending19={script,until:data.expires||Date.now()+1800000}
+    pending19={script,ticket:data.code,until:data.expires||Date.now()+1800000}
     return script
    })
    try{
@@ -104,7 +161,7 @@ page=page[:copy]+"""   const label=q('#copyStatus14'),btn=q('#copy14')
     }catch(e){label.textContent=e.display?e.message:'暫時無法連線，請檢查網路後再試。'}
    }finally{
     btn.textContent=pending19?'再複製同一份程式':'複製小工具程式'
-    setTimeout(()=>{btn.disabled=false},1200)
+    setTimeout(()=>{btn.disabled=renew192.disabled=false},1200)
    }
 """+page[stop:]
 with tempfile.TemporaryDirectory() as d:
@@ -119,7 +176,7 @@ if '--daily' in sys.argv:
     sys.exit(0)
 for f in ('admin.html','join.html','qr.js','admin.ico','admin-180.png'):shutil.copyfile(here/f,out/f)
 for f in ('icon-192.png','icon-512.png','icon.svg','manifest.webmanifest','apple-touch-icon.png','favicon.ico'):shutil.copyfile(repo/f,out/f)
-(out/'widget-map.json').write_text('{"version":1140318,"script":"19.0"}',encoding='utf8')
+(out/'widget-map.json').write_text('{"version":1140318,"script":"19.2"}',encoding='utf8')
 # On a reachable server an explicit denial must take precedence over saved content.
 sw=(out/'sw.js').read_text('utf8')
 sw=sw.replace("const first=await Promise.race([live,new Promise(done=>setTimeout(()=>done(null),current?150:1100))]);","const first=await live;")
