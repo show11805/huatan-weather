@@ -293,6 +293,8 @@ class TestHuatanWeather(unittest.TestCase):
             with open(out_h, "r", encoding="utf-8") as f:
                 html_txt = f.read()
             self.assertIn("<title>天氣來信</title>", html_txt)
+            self.assertIn('name="apple-mobile-web-app-title" content="天氣來信"', html_txt)
+            self.assertGreaterEqual(html_txt.count("天 氣 來 信"), 3)
             self.assertIn("陸上強風特報", html_txt)
             self.assertIn('data-fs="19px" class="on"', html_txt)
             self.assertIn("wx-partly", html_txt)
