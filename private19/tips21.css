@@ -1,0 +1,65 @@
+
+:is(#local6,#area6) .memo21{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;margin:18px 0 12px;font-family:"Noto Serif TC","PMingLiU",serif;border:1px solid var(--edge);text-align:left;padding:18px 20px;letter-spacing:.04em;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;line-height:1.5}
+.memo21{--bg:#221e1a;--edge:#63533e;--ink:#fff3db;--tone:#f4ca8d;--scene:url('/seasons-21.webp');--x:100%}
+[data-theme=white] .memo21{--bg:#fffaf3;--edge:#e5d7bf;--ink:#3f352a;--tone:#93591c;--x:41.6%}
+.memo21.storm{--bg:#102c32;--edge:#3e6067;--ink:#eff6f3;--tone:#f4ce90;--scene:url('/storm-21.webp')}
+[data-theme=white] .memo21.storm{--bg:#f2f9fa;--edge:#ccdee1;--ink:#153b40;--tone:#23646a}
+.memo21 .painting{position:absolute;top:0;bottom:0;right:0;width:40%;z-index:-1;background-image:var(--scene);background-size:678% 354%;background-position:var(--x) 50%;mask-image:linear-gradient(90deg,transparent,#000 61%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 61%)}
+[data-theme=white] .memo21 .painting{background-position:40.7% 50%}
+.memo21.storm .painting{width:45%;background-size:300% 375%;background-position:99.4% .7%}
+[data-theme=white] .memo21.storm .painting{background-position:23.3% .7%}
+.memo21 .ruby{font:600 14px/1.5 system-ui;letter-spacing:.08em;color:var(--tone);display:flex;align-items:center;gap:9px}
+.memo21 .ruby svg{width:21px;height:21px}
+.memo21 .caption{font:400 11px/1.6 system-ui;letter-spacing:.04em;border:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:0 7px;border-radius:30px}
+.memo21 .idea{font-size:21px;font-weight:600;line-height:1.5;margin:8px 0 11px}
+.memo21 .temps{display:flex;align-items:center;gap:16px;font:400 35px/1.2 Georgia,serif;letter-spacing:0}
+.memo21 .temps small{display:block;font:400 13px/1.6 system-ui;letter-spacing:.04em}
+.memo21 .arrow{color:var(--tone);margin-top:14px;font-size:21px}
+.memo21 .say{margin-top:13px;font:400 15px/1.6 system-ui;letter-spacing:.03em}
+.memo21 .buttons21{margin-top:12px;display:flex;gap:16px;color:var(--tone);font:500 13px/1.6 system-ui}
+.memo21 .say span{background:linear-gradient(90deg,var(--bg) 70%,transparent);padding:5px 20px 5px 0}
+@media(min-width:851px){
+:is(#local6,#area6) .memo21{display:flex;align-items:center;gap:4%;padding:24px 3%;margin:22px 0;min-height:148px}
+.memo21 .painting{width:24%;background-size:652% 356%}
+.memo21 .say{font-size:16px;margin-top:0}
+.memo21 .say span{background:none;padding:0}
+.memo21 .idea{margin:10px 0 0;font-size:23px}
+.memo21 .temps{font-size:38px;gap:20px}
+.memo21.storm .painting{width:34%;background-size:285% 380%}
+.memo21.storm .buttons21{font-size:15px;gap:24px}
+}
+@media(max-width:850px){.memo21.storm .idea{font-size:19px}.memo21.storm .say{font-size:14px}.memo21.storm .painting{background-size:344% 372%;width:43%;mask-image:linear-gradient(90deg,transparent,#000 40%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)}[data-theme=white] .memo21.storm .painting{background-position:28.5% .7%}}
+
+
+.memo21:not(.storm) .painting{background-size:750% 572%!important;background-position:98.3% var(--y,56.8%)!important;mask-image:none;-webkit-mask-image:none}
+.memo21:not(.storm) .painting:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 64%),linear-gradient(0deg,transparent 56%,var(--bg) 92%)}
+[data-theme=white] .memo21:not(.storm) .painting{background-position:40.25% var(--y,56.8%)!important}
+.memo21.storm .idea{max-width:10em;text-wrap:balance}
+@media(max-width:850px){.memo21.storm .idea{max-width:9.5em}.memo21.storm .painting{width:41%}.memo21.storm .say{font-size:14px;letter-spacing:0}}
+@media(min-width:851px){[data-theme=white] .memo21.storm .painting{background-position:22.3% .7%}}
+
+
+.memo21 .buttons21{font:500 13px/1.6 system-ui;color:var(--tone);margin-top:13px}
+@media(min-width:851px){:is(#local6,#area6) .memo21{gap:7%;padding-left:5%}.memo21 .painting{width:min(21%,178px)}.memo21.storm .painting{width:min(26%,242px);background-size:295% 486%;background-position:99% 9.05%}[data-theme=white] .memo21.storm .painting{background-position:23.7% 9.05%}.memo21.storm .idea{max-width:none}.memo21.storm .idea br{display:none}.memo21.storm .say{font-size:16px}.memo21 .temps{gap:27px}}
+@media(max-width:850px){.memo21.storm .painting{width:45%;background-size:389% 372%;background-position:99.3% .65%}[data-theme=white] .memo21.storm .painting{background-position:32.25% .65%}.memo21.storm .say{font:400 14px/1.7 system-ui}}
+
+
+.memo21.warm .idea{font-size:19px;line-height:1.45;margin:12px 0 0;font-weight:500}
+.memo21 .diff21{font-size:20px;line-height:1.45;font-weight:600;white-space:nowrap;letter-spacing:.015em}
+.memo21 .diff21 strong{font:500 35px/1.4 Georgia,serif;letter-spacing:0;color:var(--tone);vertical-align:-.04em}
+.memo21.warm .say{margin-top:9px}
+@media(min-width:851px){.memo21.warm .idea{font-size:21px}.memo21 .diff21{font-size:22px}.memo21 .diff21 strong{font-size:38px}.memo21.warm .say{margin-top:0}}
+
+.memo21.cold{--y:19%;--bg:#142330;--edge:#364e62;--ink:#eaf4fc;--tone:#afd6f4}
+[data-theme=white] .memo21.cold{--bg:#f4f9fd;--edge:#cfdfea;--ink:#203949;--tone:#316488}
+.memo21.range{--y:94%}
+.memo21 .buttons21 a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.memo21 .say{text-wrap:balance;max-width:16em}
+.memo21 .say span{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-right:0}
+.memo21.storm .say span{display:inline-block;text-wrap:balance}
+#local6.wait75:not(.slow21) .vista~*{visibility:hidden}
+#switch21{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-size:16px}
+#switch21 input{accent-color:#98703d;width:22px;height:22px}
+@media(min-width:851px){:is(#local6,#area6) .memo21{gap:4%;padding-right:21%}.memo21 .idea{font-size:19px;white-space:nowrap}.memo21 .say{max-width:17em}.memo21.storm .say{max-width:20em}.memo21 .diff21{font-size:18px}.memo21 .diff21 strong{font-size:31px}}
+@media(max-width:850px){.memo21 .idea{font-size:19px;margin:10px 0 0}.memo21 .say{max-width:80%;margin-top:6px}.memo21 .diff21{font-size:17px}.memo21 .diff21 strong{font-size:29px}.memo21 .buttons21{margin:0}.memo21.storm .say{max-width:60%}}
+@media(max-width:380px){.memo21 .diff21{font-size:15px}.memo21 .idea{font-size:17px}.memo21 .diff21 strong{font-size:24px}}

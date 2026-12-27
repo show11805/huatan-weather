@@ -166,6 +166,15 @@ page=page[:copy]+"""   const label=q('#copyStatus14'),btn=q('#copy14')
 """+page[stop:]
 from private19.performance20 import tune
 page=tune(page)
+update("  local75.classList.add('wait75');","  local75.classList.add('wait75');setTimeout(()=>{if(local75.classList.contains('wait75'))local75.classList.add('slow21')},650);")
+update(' const stamps135=new WeakMap()', (here/'tips21.js').read_text('utf8')+'\n const stamps135=new WeakMap()')
+update(' return {prepareTheme20,quiet175,edition16',' return {tips21,prepareTheme20,quiet175,edition16')
+update("    one('#week .wd')?.classList.toggle('today',!stale);restore18();invalidate20();","    one('#week .wd')?.classList.toggle('today',!stale);if(!WL.isAway())WL.tips21(liveSnapshot);restore18();invalidate20();")
+update('   refresh80();age175()', '   refresh80();age175();tips21()')
+update('   previousOpen.forEach(id=>','   tips21();previousOpen.forEach(id=>')
+update('     sync10(prior,tail);', "     sync10(prior.nextElementSibling?.matches('.memo21')?prior.nextElementSibling:prior,tail);")
+update('<button id="btn-refresh"', '<label id="switch21">天氣變化小叮嚀<input type="checkbox" id="tipsEnabled21"></label><button id="btn-refresh"')
+update('</head>','<style>'+(here/'tips21.css').read_text('utf8')+'</style></head>')
 import json
 release=json.loads((here/'release.json').read_text('utf8'))
 site,widget=release['site'],release['widget']
@@ -190,6 +199,7 @@ assert html.count('</body>')==1 and 'id="btn-refresh"' in html
 index.write_text(html.replace('</body>', '<script>'+ (here/'owner-entry.js').read_text('utf8')+'</script></body>'), encoding='utf8')
 if '--daily' in sys.argv:
     sys.exit(0)
+for f in ('seasons-21.webp','storm-21.webp'):shutil.copyfile(here/f,out/f)
 for f in ('admin.html','join.html','qr.js','admin.ico','admin-180.png'):shutil.copyfile(here/f,out/f)
 for f in ('icon-192.png','icon-512.png','icon.svg','manifest.webmanifest','apple-touch-icon.png','favicon.ico'):shutil.copyfile(repo/f,out/f)
 (out/'widget-map.json').write_text(json.dumps({'version':1140318,'script':widget}),encoding='utf8')
