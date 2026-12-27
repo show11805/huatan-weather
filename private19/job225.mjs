@@ -27,6 +27,7 @@ try{
   else if(k.startsWith('log:'))logs[k.slice(4)]=unpack(v)
  }
  const s=await collect([...fixed,...custom],day(Date.now()))
+ s.bulletin=cold.out
  if(s.audit.ok<1||s.audit.obs<1)throw Error('Coverage unavailable')
  s.obs['10007010']={id:'A0G720',v:Object.fromEntries(obs.filter(o=>Number.isFinite(o.temp)&&o.temp>=-45&&o.temp<=55).map(o=>[o.t,o.temp]))}
  const summary=score(s,archive,logs)

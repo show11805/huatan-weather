@@ -16,13 +16,23 @@ export function score(s,archive,logs){
    const valid=archive.filter(a=>a.data[k]?.pairing.id===id&&!a.data[k].pairing.reason)
    const prev=valid.find(a=>a.d===shift(d,-1)&&a.saved<at(d))
    const rec=daily[k]?.id===id?daily[k]:{id,points:{},six:{},week:{}}
+   rec.actual??={}
+   rec.leads??={}
+   if(prev){
+    rec.issued=prev.saved
+    rec.cold=prev.bulletin?.[places[k][0]]?.[d]||null
+    rec.textAvailable=!!prev.bulletin?.[places[k][0]]
+   }
    for(let h=0;h<24;h++){
     const t=at(d)+h*H,v=obs[t]
     if(!Number.isFinite(v))continue
     const f=prev?.data[k].h[24+h]
-    if([8,12,15,21].includes(h)&&f?.length===5&&f.every(Number.isFinite))rec.points[h]=f.map(x=>Math.round(100*(x-v)))
+    if([8,12,15,21].includes(h)&&f?.length===5&&f.every(Number.isFinite)){
+     rec.points[h]=f.map(x=>Math.round(100*(x-v)))
+     rec.actual[h]=v
+    }
     const a=valid.find(a=>a.saved<t&&a.saved>=t-6*H&&Number.isFinite(a.data[k].h[(t-at(a.d))/H]?.[4]))
-    if(a)rec.six[h]=a.data[k].h[(t-at(a.d))/H][4]-v
+    if(a){rec.six[h]=a.data[k].h[(t-at(a.d))/H][4]-v;rec.leads[h]=Math.round((t-a.saved)/60000)}
    }
    for(const a of [...valid].reverse())for(const [h,high,x] of a.data[k].periods){
     const t=at(a.d)+h*H,end=t+12*H

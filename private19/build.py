@@ -170,7 +170,10 @@ page=tune(page)
 update('<div id="local6">','<div id="local6" class="wait75">')
 update("  local75.classList.add('wait75');","  const slow22=setTimeout(()=>{if(local75.classList.contains('wait75'))local75.classList.add('slow21')},1800);")
 update("local75.classList.remove('wait75');status75.remove();","clearTimeout(slow22);local75.classList.remove('wait75','slow21');status75.remove();")
-update(' const stamps135=new WeakMap()', (here/'tips21.js').read_text('utf8')+'\n const stamps135=new WeakMap()')
+import json
+release=json.loads((here/'release.json').read_text('utf8'))
+site,widget=release['site'],release['widget']
+update(' const stamps135=new WeakMap()', ' /* site '+site+' */\n'+(here/'tips21.js').read_text('utf8')+'\n const stamps135=new WeakMap()')
 update(' return {prepareTheme20,quiet175,edition16',' return {tips21,prepareTheme20,quiet175,edition16')
 update("    one('#week .wd')?.classList.toggle('today',!stale);restore18();invalidate20();","    one('#week .wd')?.classList.toggle('today',!stale);if(!WL.isAway())WL.tips21(liveSnapshot);restore18();invalidate20();")
 update('   refresh80();age175()', '   refresh80();age175();tips21()')
@@ -178,9 +181,6 @@ update('   previousOpen.forEach(id=>','   tips21();previousOpen.forEach(id=>')
 update('     sync10(prior,tail);', "     sync10(prior.nextElementSibling?.matches('.memo21')?prior.nextElementSibling:prior,tail);")
 update('<button id="btn-refresh"', '<label id="switch21">天氣變化小叮嚀<input type="checkbox" id="tipsEnabled21"></label><button id="btn-refresh"')
 update('</head>','<style>'+(here/'tips21.css').read_text('utf8')+'</style></head>')
-import json
-release=json.loads((here/'release.json').read_text('utf8'))
-site,widget=release['site'],release['widget']
 assert all(re.fullmatch(r'\d+\.\d+(?:\.\d+)?',v) for v in [site,widget])
 page=page.replace('WEATHER LETTERS 20.0','WEATHER LETTERS '+site).replace('Weather Letters 20.0','Weather Letters '+site)
 update('</head>',f'<meta name="letters-site" content="{site}"><meta name="letters-widget" content="{widget}"><style>'+(here/'update201.css').read_text('utf8')+'</style></head>')
