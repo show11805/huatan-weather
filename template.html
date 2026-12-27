@@ -2669,6 +2669,27 @@ html[data-theme=paper] #body6{--paper14:#faf8f4;--deep14:#243f40;--edge14:#dfddc
 #instructions6 :is(small,#copyStatus14){font-size:14px;color:var(--muted135)}
 #body6 :is(.send10,#enabled14)[hidden]{display:none!important}
 
+/* Widget location is independent of the homepage. */
+#body6 #instructions6{padding:20px;scroll-padding-block:16px}
+#instructions6 #modes141{border:0;padding:0;margin:9px 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
+#instructions6 #modes141 legend{font-size:14px;color:var(--muted135);margin-bottom:10px}
+#instructions6 #modes141 label{box-sizing:border-box;border:1px solid var(--edge14);border-radius:14px;display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:13px 10px;margin:0;touch-action:manipulation}
+#instructions6 #modes141 label:has(:checked){background:var(--selected135);border-color:var(--metal14)}
+#instructions6 #modes141 input{margin:0;width:18px;height:18px;accent-color:var(--metal14)}
+#instructions6 #modes141 span{grid-column:2;font-size:13px;color:var(--muted135)}
+#instructions6 #fixed141{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#instructions6 #fixed141 label{margin:0;padding:0;border:0;font-size:14px}
+#instructions6 #pin141{flex:1;min-width:0;min-height:46px;background:var(--wash14);color:inherit;border:1px solid var(--edge14);border-radius:10px;padding:8px;font-size:16px}
+#instructions6 #pin141 option{color:var(--deep14);background:var(--paper14)}
+#body6 #instructions6 :is(#steps14,#more141) p,#body6 #instructions6 #help141{font-size:14px;line-height:1.72;margin:10px 0 14px;text-wrap:pretty}
+#body6 #instructions6 :is(#steps14,#more141) label{font-size:15px;margin:0;padding-block:13px;letter-spacing:0}
+#instructions6 #enabled14 small{display:block;margin:9px 0 15px;font-size:13px}
+#instructions6 #copyStatus14:empty{display:none}
+#instructions6 #more141 small{display:block;line-height:1.6}
+@media(max-width:365px){#body6 #instructions6{padding:15px}#instructions6 #modes141 label{font-size:15px;padding-inline:7px;gap:2px 4px}}
+#body6 #instructions6 #help141{line-break:strict;text-wrap:balance}
+#body6 #instructions6 #enabled14 small{letter-spacing:0}
+#body6 #instructions6 #run14{touch-action:manipulation}
 </style></head>
 <body id="body6" data-rh10="{{RH}}" data-next10="{{NEXT_RISE}}" data-min10="{{NEXT_MIN}}" data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-station="{{STATION}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
@@ -3656,7 +3677,24 @@ function scene(k,wx='',small=false,ratio=0){
    if(keyboardPlace)$('choose6').focus({preventScroll:true});
  }
 prefs.roles ||= {};
- function widgetLink10(k){return 'scriptable:///run/'+encodeURIComponent('天氣來信')+'?place='+k}
+ function widgetSettings141(base=prefs.base){
+   const pin=get('widgetPin141','')
+   const fixed=prefs.saved.includes(pin)&&ids.includes(pin)?pin:base
+   return {base,fixed,mode:get('widgetMode141','fixed')==='follow'?'follow':'fixed'}
+ }
+ function widgetLink10(k){
+   const s=widgetSettings141(k)
+   return 'scriptable:///run/'+encodeURIComponent('天氣來信')+'?place='+k+'&mode='+s.mode+'&fixed='+s.fixed
+ }
+ function widgetButtons141(){
+   const s=widgetSettings141(),ready=get('widgetReady141',false)
+   for(const a of document.querySelectorAll('.send10')){
+     a.hidden=!ready
+     if(ready)a.href=widgetLink10(s.base)
+     else a.removeAttribute('href')
+     a.textContent=s.mode==='follow'?'同步跟著我 · 備用 '+places[s.base][1]:'同步固定地點 · '+places[s.fixed][1]
+   }
+ }
  function settings92(){
    const mode=prefs.start||'fixed',listed=prefs.saved.includes(prefs.base);
    const placesGroup=document.createElement('optgroup'),modes=document.createElement('optgroup');
@@ -3674,10 +3712,7 @@ prefs.roles ||= {};
    if(!listed)base92.options[0].disabled=true;
    base92.disabled=!prefs.saved.length;
    hint92.textContent=mode==='near'?'定位失敗時顯示備用地點。座標不會儲存。':mode==='last'?'重新開啟時回到上次查看的地方。':mode==='ask'?'每次開啟從收藏選一個地點。關閉選單會顯示備用地點。':'每次開啟先看'+places[prefs.base][1]+'。平常切換不會改變首頁。';
-   for(const a of document.querySelectorAll('.send10')){
-     a.href=widgetLink10(prefs.base);a.textContent='同步'+places[prefs.base][1]+'到小工具';
-     a.hidden=!get('widgetReady14',false)
-   }
+   widgetButtons141()
    if(!listed&&mode==='fixed')hint92.textContent='目前保留'+full(prefs.base)+'。'+(prefs.saved.length?'可從收藏改選。':'請先點 ⊕ 加入收藏。')
  }
  settings92();
@@ -3688,7 +3723,7 @@ prefs.roles ||= {};
    store();settings92();updateTop();
    const saved=get('prefs',{});
    if(saved.start!==mode||saved.base!==k)hint92.textContent='瀏覽器未能儲存設定，關閉頁面後可能還原。';
-   if(priorPlace!==k&&saved.base===k&&get('widgetReady14',false)&&get('autoWidget10',false)&&navigator.userActivation?.isActive)location.href=widgetLink10(k);
+   if(priorPlace!==k&&saved.base===k&&get('widgetReady141',false)&&get('autoWidget10',false)&&navigator.userActivation?.isActive)location.href=widgetLink10(k);
    return saved.start===mode&&saved.base===k
  }
  mode92.onchange=()=>{
@@ -4755,7 +4790,7 @@ function bands61(items){
    const k=keys92();if(k.length>1)select(k[(k.indexOf(active)+(dx>0?-1:1)+k.length)%k.length])
  },{passive:true});
  if(ask10)chooseStart10();
- return {split14,airNote14,refresh12,day12,note10,waiting:()=>ask10,widgetLink10,trace90,letter90,grove90,light90,date61,interimWeek,summary85,change85,town85,moon85,verse85,refresh80,wind80,severity80,wet80,precip75,festival75,success75,pair70,rotate65,personal,bands61,home,active:()=>active,isAway,scene,brief,latest:()=>latest,full,prefs,store,paint,updateTop,greeting,poem,day,hm,ids,places};
+ return {split14,airNote14,refresh12,day12,note10,waiting:()=>ask10,widgetLink10,widgetSettings141,widgetButtons141,trace90,letter90,grove90,light90,date61,interimWeek,summary85,change85,town85,moon85,verse85,refresh80,wind80,severity80,wet80,precip75,festival75,success75,pair70,rotate65,personal,bands61,home,active:()=>active,isAway,scene,brief,latest:()=>latest,full,prefs,store,paint,updateTop,greeting,poem,day,hm,ids,places};
 })();
 
 
@@ -5887,52 +5922,187 @@ for(const s of ['#nick6','#welcome6','#voice6'])one(s).oninput=()=>{
  WL.store();WL.updateTop();WL.paint();daylight()
 };
 setInterval(()=>{if(!document.hidden&&theme5.value==='auto')applyTheme5()},60000);
-one('#widget6').onclick=()=>{one('#sizes').open=false;
- const d=document.createElement('dialog');d.id='instructions6';d.setAttribute('aria-labelledby','widgetTitle14')
- d.innerHTML='<button class="dismiss14" aria-label="關閉">×</button><h2 id="widgetTitle14" tabindex="-1" autofocus>iPhone 小工具</h2>'+
- '<p>預設地點 · '+WL.full(WL.prefs.base)+'</p>'+
- '<details id="steps14"><summary>第一次使用，先設定小工具</summary>'+
- '<p>只看天氣不用安裝。想在主畫面看天氣，請先<a href="https://apps.apple.com/tw/app/scriptable/id1405459188" target="_blank" rel="noopener">安裝 Scriptable ↗</a>。</p>'+
- '<button id="copy14">複製小工具程式</button><p id="copyStatus14" role="status"></p>'+
- '<p>打開 Scriptable，按 ＋ 並貼上程式。命名為「天氣來信」，按 ▶ 執行一次，確認看得到天氣。</p>'+
- '<p>在 iPhone 主畫面加入 Scriptable 小工具，選小型或中型。長按小工具，編輯並選「天氣來信」。</p></details>'+
- '<label><input type="checkbox" id="ready14">我已在 Scriptable 執行過「天氣來信」</label>'+
- '<div id="enabled14" hidden><a id="run14">同步到小工具</a>'+
- '<label><input type="checkbox" id="autoWidget10">更改預設地點時開啟 Scriptable 同步</label>'+
- '<small>只傳地點代碼。更新時間由 iOS 安排。若已移除 App，請取消上方的確認勾選。</small></div>';
- const code="// 天氣來信 · Scriptable / small + medium\nconst towns=TOWNS10,initial='PLACE6'\nconst local=FileManager.local(),pref=local.joinPath(local.documentsDirectory(),'weather-letters-town10.json')\nlet code=initial\ntry{const record=JSON.parse(local.readString(pref));if(record.initial===initial&&Object.hasOwnProperty.call(towns,record.code))code=record.code}catch(e){}\nconst incoming=args.queryParameters?.place\nif(!config.runsInWidget&&typeof incoming==='string'&&Object.hasOwnProperty.call(towns,incoming)){\n local.writeString(pref,JSON.stringify({initial,code:incoming}));code=incoming\n}\nconst town=towns[code],baseURL='https://huatan-now.show11805.workers.dev/',now=Date.now(),hour=3600000\nconst widget=new ListWidget(),wide=config.widgetFamily==='medium'||!config.runsInWidget\nconst date=t=>new Date(t+8*hour).toISOString(),clock=t=>date(t).slice(11,16)\nconst fm=FileManager.local(),path=fm.joinPath(fm.documentsDirectory(),'weather-letters-'+code+'.json')\nconst fetchFeed=async route=>{try{const req=new Request(baseURL+route);req.timeoutInterval=9;return await req.loadJSON()}catch(e){return null}}\nlet entry,old=false\ntry{entry=JSON.parse(fm.readString(path))}catch(e){}\nif(!entry||now-entry.saved>29*60000){\n let value\n if(code==='10007080'){\n   const data=await fetchFeed('now'),x=data&&data.current\n   if(x&&typeof x.temp==='number'&&now-x.t<75*60000)value={temp:x.temp,sky:x.sky||'',label:x.name+'站',t:x.t,series:data.feeds?.forecast?.value?.hours||[]}\n }else{\n   const [o,s]=await Promise.all([fetchFeed('tw/obs/'+code),fetchFeed('tw/short/'+code)])\n   const x=o?.data,t=Date.parse(x?.ObsTime?.DateTime),temp=Number(x?.WeatherElement?.AirTemperature)\n   const rows=n=>s?.data?.find(e=>e.ElementName===n)?.Time||[]\n   const series=rows('溫度').map(a=>({t:Date.parse(a.DataTime),temp:Number(a.ElementValue[0].Temperature)})).filter(a=>a.temp>-45&&a.temp<65)\n   const pt=series.find(a=>a.t<=now&&a.t>now-hour)\n   const sky=rows('天氣現象').find(a=>Date.parse(a.StartTime)<=now&&Date.parse(a.EndTime)>now)?.ElementValue[0].Weather||''\n   if(temp>-45&&temp<65&&t<=now&&now-t<75*60000)value={temp,sky,label:x.StationName+'站',t,series}\n   else if(pt)value={...pt,sky,label:'整點預報',series}\n }\n if(value){entry={...value,saved:now};try{fm.writeString(path,JSON.stringify(entry))}catch(e){}}\n else old=true\n}\nconst h=Number(clock(now).slice(0,2)),night=h<6||h>=18,gradient=new LinearGradient()\nconst lightMode=LIGHT6\ngradient.colors=lightMode?['#FFFFFF','#DFEAE9'].map(x=>new Color(x)):(night?['#132138','#244746']:['#295761','#57746B']).map(x=>new Color(x))\ngradient.locations=[0,1];widget.backgroundGradient=gradient;widget.setPadding(13,14,13,14)\nwidget.url='https://show11805.github.io/huatan-weather/?place='+code+'&share=1'\nwidget.refreshAfterDate=new Date(now+30*60000)\nfunction line(s,size,c='#FFF4DE',bold=false){\n const l=widget.addText(s);l.font=bold?Font.semiboldSystemFont(size):Font.systemFont(size);l.textColor=new Color(lightMode?(c===\"#FFE0A9\"?\"#785020\":\"#153844\"):c);l.lineLimit=1;l.minimumScaleFactor=.65\n}\nline((night?'☾':'☀')+'  天氣來信　'+town,13,'#FFE0A9',true)\nwidget.addSpacer()\nif(entry&&now-entry.t<6*hour){\n line(entry.temp+'°  '+entry.sky,wide?30:25)\n line((old||now-entry.t>75*60000?'舊資料 · ':'')+entry.label+' '+clock(entry.t),12)\n if(wide){const next=entry.series.filter(v=>v.t>now).slice(0,4);if(next.length)line(next.map(v=>clock(v.t).slice(0,2)+'時 '+v.temp+'°').join('　'),12)}\n}else line('資料待更新',16)\nwidget.addSpacer()\nline(night?'晚安，今天也辛苦了。':'把今天的天空，寄給你。',12,'#FFE0A9')\nif(config.runsInWidget)Script.setWidget(widget)\nelse await widget.presentMedium()\nScript.complete()\n" .replace('LIGHT6',String(['white','paper'].includes(document.documentElement.dataset.theme))).replace('PLACE6',WL.prefs.base).replace('TOWNS10',JSON.stringify(Object.fromEntries(WL.ids.map(k=>[k,WL.places[k][1]]))));
- document.body.append(d);d.showModal();d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();
- const auto=d.querySelector('#autoWidget10'),ready=d.querySelector('#ready14'),steps=d.querySelector('#steps14'),run=d.querySelector('#run14')
- const readFlag=k=>{try{return localStorage.getItem('letters.'+k)==='true'}catch{return false}}
- function syncState14(){
-   steps.open=!ready.checked
-   d.querySelector('#enabled14').hidden=!ready.checked
-   auto.checked=ready.checked&&readFlag('autoWidget10')
-   if(ready.checked)run.href=WL.widgetLink10(WL.prefs.base)
-   else run.removeAttribute('href')
-   for(const a of document.querySelectorAll('.send10'))a.hidden=!ready.checked
+function widgetCode141(){
+ const towns=Object.fromEntries(WL.ids.map(k=>[k,WL.places[k].slice(1,4)]))
+ const settings={...WL.widgetSettings141(),install:Date.now()}
+ return `// 天氣來信 · Scriptable 小型／中型
+// 由網站產生。座標只在本機比對，設定檔只存模式及地點代碼。
+const towns=${JSON.stringify(towns)},initial=${JSON.stringify(settings)}
+const local=FileManager.local(),pref=local.joinPath(local.documentsDirectory(),'weather-letters-141.json')
+const valid=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(towns,k)
+const validMode=m=>m==='follow'||m==='fixed'
+let settings=initial,unsaved=false
+try{
+ const v=JSON.parse(local.readString(pref))
+ if(v.install===initial.install&&valid(v.base)&&valid(v.fixed)&&validMode(v.mode))settings=v
+}catch(e){}
+if(!config.runsInWidget){
+ const q=args.queryParameters||{}
+ if(valid(q.place)){
+  settings={install:initial.install,base:q.place,fixed:valid(q.fixed)?q.fixed:q.place,mode:validMode(q.mode)?q.mode:'fixed'}
+  try{local.writeString(pref,JSON.stringify(settings))}catch(e){unsaved=true}
  }
- ready.checked=readFlag('widgetReady14')
- syncState14()
+}
+// 另一個小工具的參數填「固定」即可單獨停用定位。參數不能開啟定位。
+const pin=config.runsInWidget&&['固定','固定地點','fixed'].includes(String(args.widgetParameter||'').trim())
+const follow=settings.mode==='follow'&&!pin
+function nearby(p){
+ if(!p||!Number.isFinite(p.latitude)||!Number.isFinite(p.longitude)||
+    !Number.isFinite(p.horizontalAccuracy)||p.horizontalAccuracy<0||p.horizontalAccuracy>3000)return null
+ const dx=111.32*Math.cos(p.latitude*Math.PI/180)
+ let closest=null,best=25*25
+ for(const k in towns){
+   const [,lat,lng]=towns[k]
+   const distance=((lat-p.latitude)*111.32)**2+((lng-p.longitude)*dx)**2
+   if(distance<best){closest=k;best=distance}
+ }
+ return closest
+}
+async function locateOnce(){
+ let timer
+ try{
+   Location.setAccuracyToKilometer()
+   const timeout=new Promise(resolve=>{timer=Timer.schedule(config.runsInWidget?3500:20000,false,()=>resolve(null))})
+   return nearby(await Promise.race([Location.current(),timeout]))
+ }catch(e){return null}
+ finally{if(timer)timer.invalidate()}
+}
+const found=follow?await locateOnce():null
+const code=follow?(found||settings.base):settings.fixed
+const status=follow?(found?'附近':'定位未取得 · 預設'):'固定'
+const town=towns[code][0],baseURL='https://huatan-now.show11805.workers.dev/',now=Date.now(),hour=3600000
+const widget=new ListWidget(),wide=config.widgetFamily==='medium'||!config.runsInWidget
+const date=t=>new Date(t+8*hour).toISOString(),clock=t=>date(t).slice(11,16)
+const fm=FileManager.local(),path=fm.joinPath(fm.documentsDirectory(),'weather-letters-'+code+'.json')
+const fetchFeed=async route=>{try{const req=new Request(baseURL+route);req.timeoutInterval=6;return await req.loadJSON()}catch(e){return null}}
+let entry,old=false
+try{entry=JSON.parse(fm.readString(path))}catch(e){}
+if(!entry||!Number.isFinite(entry.saved)||now<entry.saved||now-entry.saved>29*60000){
+ let value
+ if(code==='10007080'){
+   const data=await fetchFeed('now'),x=data&&data.current
+   if(x&&Number.isFinite(x.temp)&&x.t<=now&&now-x.t<75*60000)value={temp:x.temp,sky:x.sky||'',label:x.name+'站',t:x.t,series:data.feeds?.forecast?.value?.hours||[]}
+ }else{
+   const [o,s]=await Promise.all([fetchFeed('tw/obs/'+code),fetchFeed('tw/short/'+code)])
+   const x=o?.data,t=Date.parse(x?.ObsTime?.DateTime),temp=Number(x?.WeatherElement?.AirTemperature??NaN)
+   const rows=n=>(Array.isArray(s?.data)?s.data:[]).find(e=>e.ElementName===n)?.Time||[]
+   const series=rows('溫度').map(a=>({t:Date.parse(a.DataTime),temp:Number(a.ElementValue?.[0]?.Temperature??NaN)})).filter(a=>a.temp>-45&&a.temp<65)
+   const pt=series.find(a=>a.t<=now&&a.t>now-hour)
+   const sky=rows('天氣現象').find(a=>Date.parse(a.StartTime)<=now&&Date.parse(a.EndTime)>now)?.ElementValue?.[0]?.Weather||''
+   if(temp>-45&&temp<65&&t<=now&&now-t<75*60000)value={temp,sky,label:x.StationName+'站',t,series}
+   else if(pt)value={...pt,sky,label:'整點預報',series}
+ }
+ if(value){entry={...value,saved:now};try{fm.writeString(path,JSON.stringify(entry))}catch(e){}}
+ else old=true
+}
+const h=Number(clock(now).slice(0,2)),night=h<6||h>=18,gradient=new LinearGradient()
+const lightMode=${['white','paper'].includes(document.documentElement.dataset.theme)}
+gradient.colors=lightMode?['#FFFFFF','#DFEAE9'].map(x=>new Color(x)):(night?['#132138','#244746']:['#295761','#57746B']).map(x=>new Color(x))
+gradient.locations=[0,1];widget.backgroundGradient=gradient;widget.setPadding(13,14,13,14)
+widget.url='https://show11805.github.io/huatan-weather/?place='+code+'&share=1'
+widget.refreshAfterDate=new Date(now+30*60000)
+function line(s,size,c='#FFF4DE',bold=false){
+ const l=widget.addText(s);l.font=bold?Font.semiboldSystemFont(size):Font.systemFont(size);l.textColor=new Color(lightMode?(c==="#FFE0A9"?"#785020":"#153844"):c);l.lineLimit=1;l.minimumScaleFactor=.65
+}
+line('天氣來信　'+town,14,'#FFE0A9',true)
+line(unsaved?'設定未儲存':status+' · '+clock(now)+' 更新',11)
+widget.addSpacer()
+if(entry&&entry.t<=now&&now-entry.t<6*hour){
+ line(entry.temp+'°  '+entry.sky,wide?28:23)
+ line((old||now-entry.t>75*60000?'舊資料 · ':'')+entry.label+' '+clock(entry.t),12)
+ if(wide&&Array.isArray(entry.series)){const next=entry.series.filter(v=>v.t>now).slice(0,4);if(next.length)line(next.map(v=>clock(v.t).slice(0,2)+'時 '+v.temp+'°').join('　'),12)}
+}else line('資料待更新',16)
+widget.addSpacer()
+line(night?'晚安，今天也辛苦了。':'把今天的天空，寄給你。',12,'#FFE0A9')
+if(config.runsInWidget)Script.setWidget(widget)
+else await widget.presentMedium()
+Script.complete()
+`
+}
+one('#widget6').onclick=()=>{
+ one('#sizes').open=false
+ const d=document.createElement('dialog')
+ d.id='instructions6';d.setAttribute('aria-labelledby','widgetTitle14')
+ d.innerHTML=`
+ <button class="dismiss14" aria-label="關閉">×</button>
+ <h2 id="widgetTitle14" tabindex="-1" autofocus>iPhone 小工具</h2>
+ <fieldset id="modes141"><legend>想看哪裡的天氣？</legend>
+ <label><input name="where141" type="radio" value="fixed"><b>固定地點</b><span>定位關閉</span></label>
+ <label><input name="where141" type="radio" value="follow"><b>跟著我</b><span>定位開啟</span></label>
+ </fieldset>
+ <div id="fixed141"><label for="pin141">顯示地點</label><select id="pin141"></select></div>
+ <p id="help141" aria-live="polite"></p>
+ <div id="enabled14" hidden><a id="run14">同步到小工具</a>
+ <small>同步後生效，更新時間由 iOS 安排。</small></div>
+ <details id="steps14"><summary>第一次使用或更新舊版</summary>
+ <p>① <a href="https://apps.apple.com/tw/app/scriptable/id1405459188" target="_blank" rel="noopener">安裝 Scriptable ↗</a>，再複製程式。</p>
+ <button id="copy14">複製小工具程式</button><p id="copyStatus14" role="status"></p>
+ <p>② 在 Scriptable 按 ＋ 或打開舊腳本，貼上新程式取代原內容，命名「天氣來信」。按 ▶ 執行。跟著我需允許定位。</p>
+ <p>③ 主畫面加入 Scriptable 小工具，選「天氣來信」。已加過就不用重加。</p>
+ <label><input type="checkbox" id="ready14">已執行新版程式</label></details>
+ <details id="more141"><summary>自動同步與第二個小工具</summary>
+ <label><input type="checkbox" id="autoWidget10">更改首頁預設時開啟 Scriptable 同步</label>
+ <p>選「跟著我」後，第一個小工具參數留空。第二個小工具的參數填「固定」，就能同時看下方地點。</p>
+ <div id="second141"></div>
+ <small>只把地點代碼傳給氣象服務。小工具定位不會更改網站的定位設定。</small></details>`
+ const q=s=>d.querySelector(s),ready=q('#ready14'),steps=q('#steps14'),run=q('#run14'),auto=q('#autoWidget10'),pin=q('#pin141')
+ const read=k=>{try{return localStorage.getItem('letters.'+k)==='true'}catch{return false}}
+ const save=(k,v)=>{try{localStorage.setItem('letters.'+k,JSON.stringify(v));return true}catch{return false}}
+ const base=WL.prefs.base
+ pin.add(new Option('跟首頁一樣 · '+WL.places[base][1],''))
+ for(const k of WL.prefs.saved)if(WL.places[k])pin.add(new Option(WL.full(k),k))
+ try{pin.value=JSON.parse(localStorage.getItem('letters.widgetPin141'))||''}catch{}
+ if(pin.selectedIndex<0)pin.selectedIndex=0
+ ready.checked=read('widgetReady141')
+ steps.open=!ready.checked
+ if(!ready.checked&&read('widgetReady14'))steps.querySelector('summary').textContent='舊版需更新一次，原小工具可保留'
+ function render(){
+   const s=WL.widgetSettings141(),follow=s.mode==='follow'
+   q('input[value="'+s.mode+'"]').checked=true
+   q('#help141').textContent=follow?'更新時定位一次，顯示附近鄉鎮。無法定位時改看'+WL.places[base][1]+'。':'顯示'+WL.full(s.fixed)+'，不使用定位。'
+   const field=q('#fixed141')
+   if(follow)q('#second141').append(field)
+   else q('#modes141').after(field)
+   q('#enabled14').hidden=!ready.checked
+   auto.disabled=!ready.checked
+   auto.checked=ready.checked&&read('autoWidget10')
+   if(ready.checked){
+     run.href=WL.widgetLink10(base)
+     run.textContent=follow?'同步到小工具 · 開啟定位':'同步到小工具 · 關閉定位'
+   }else run.removeAttribute('href')
+   WL.widgetButtons141()
+ }
+ function change(k,v){
+   const ok=save(k,v)
+   q('#copyStatus14').textContent=''
+   q('textarea')?.remove()
+   render()
+   if(!ok)q('#help141').textContent='無法儲存，請檢查瀏覽器的網站資料設定。'
+ }
+ q('#modes141').onchange=e=>change('widgetMode141',e.target.value)
+ pin.onchange=()=>change('widgetPin141',pin.value)
  ready.onchange=()=>{
-   try{
-     localStorage.setItem('letters.widgetReady14',String(ready.checked))
-     localStorage.setItem('letters.autoWidget10','false')
-   }catch{}
-   syncState14()
+   save('autoWidget10',false)
+   if(!save('widgetReady141',ready.checked))ready.checked=false
+   steps.querySelector('summary').textContent='安裝或重新複製程式'
+   steps.open=!ready.checked
+   render()
+   if(ready.checked)run.focus()
  }
-
- auto.onchange=()=>{try{localStorage.setItem('letters.autoWidget10',String(auto.checked))}catch{auto.checked=false}};
- d.querySelector('#copy14').onclick=async e=>{
-   const label=d.querySelector('#copyStatus14')
-   try{await navigator.clipboard.writeText(code);label.textContent='已複製，接下來到 Scriptable 貼上。'}
+ auto.onchange=()=>{if(!save('autoWidget10',auto.checked))auto.checked=false}
+ d.querySelector('.dismiss14').onclick=()=>d.close()
+ d.onclose=()=>d.remove()
+ render()
+ document.body.append(d);d.showModal()
+ d.querySelector('#copy14').onclick=async ()=>{
+   const label=q('#copyStatus14'),code=widgetCode141()
+   try{await navigator.clipboard.writeText(code);label.textContent='已複製，到 Scriptable 貼上並執行。'}
    catch{
      label.textContent='請長按下方程式，選擇全選、複製。'
-     const t=d.querySelector('textarea')||document.createElement('textarea')
+     const t=q('textarea')||document.createElement('textarea')
      t.setAttribute('aria-label','小工具程式');t.readOnly=true;label.after(t);t.value=code;t.focus();t.select()
    }
  }
-
 };
   preview.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();preview.click()}};
   one('#lockInfo').onchange=()=>renderCard(2796);
