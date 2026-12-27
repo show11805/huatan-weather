@@ -2261,6 +2261,13 @@ body.scrolling91 #top .vista *,body.scrolling91 #top .vista:before,body.scrollin
 #top #alias6:empty{display:none}
 #top #bar6.compact92{flex-wrap:wrap;gap:0 12px}
 #top .compact92 #tabs6{max-width:calc(100% - 56px)}
+body[data-rest=sat]{--rest-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%2018h21M7%2017a8%208%200%200116%200M10%2021h11M14%2024h5M15%203v2M4%208l2%202m20-2-2%202%22%2F%3E%3C%2Fsvg%3E");--rest-ink:#95dfcc;--rest-day:#25695d}
+body[data-rest=sun]{--rest-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M6%2012h16q0%2011-8%2011T6%2012ZM22%2013q9-1%201%206h-2M5%2024h20M11%209c3-2-3-3%200-6m6%206c3-2-3-3%200-6%22%2F%3E%3C%2Fsvg%3E");--rest-ink:#ffcea0;--rest-day:#8e5031}
+body[data-rest=festival]{--rest-ink:#ffca92;--rest-day:#994831}
+body[data-rest]:not([data-rest=""]) #top #date61{color:var(--rest-ink);padding:3px 9px;border-radius:12px;background:color-mix(in srgb,currentColor 9%,transparent)}
+html[data-theme=white] body[data-rest]:not([data-rest=""]) #top #date61{color:var(--rest-day)}
+body:is([data-rest=sat],[data-rest=sun]) #top #date61:before{content:"";display:inline-block;vertical-align:middle;margin-right:4px;width:23px;height:23px;background:currentColor;-webkit-mask:var(--rest-icon) center/contain no-repeat;mask:var(--rest-icon) center/contain no-repeat}
+body:is([data-rest=sat],[data-rest=sun]) #top .vista .words h2:after{content:"";display:block;width:36px;margin:5px auto 0;border-bottom:2px solid currentColor;opacity:.45}
 #top .compact92 #date61{flex-basis:100%;text-align:right}
 #top .compact92 #alias6{display:none}
 #top #sizes .themes5{justify-content:space-between;gap:6px;color:inherit}
@@ -2301,20 +2308,79 @@ body[data-quality="1"] #top .vista :is(.haze90,.halo70,.stars90,.buds90),body[da
 @media(prefers-reduced-motion:reduce){#top #tabs6:after,#top #tabs6 button,#top #choose6{transition:none}}
 body.economy80 #top #tabs6:after{transition:none}
 </style>
+<style>
+html[data-theme=white]{background:#fff;color-scheme:light}
+html[data-theme=paper]{background:#f6f1e6;color-scheme:light}
+#top #tabs6{scroll-padding-inline:12px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+#top #tabs6[data-fade]{mask-image:linear-gradient(to right,transparent,#000 var(--l10),#000 calc(100% - var(--r10)),transparent)}
+#top #tabs6[data-fade="left"]{--l10:14px;--r10:0px}
+#top #tabs6[data-fade="right"]{--l10:0px;--r10:14px}
+#top #tabs6[data-fade="both"]{--l10:14px;--r10:14px}
+#top .vista .reading .degrees{min-width:2.4em;text-align:center}
+#top .vista>.film10{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+#top .vista .words,#top .vista .reading{z-index:2}
+#top .vista:has(.film10:not(.still10)){animation:none!important}
+#top .vista :is(#refresh,#refresh6){z-index:4}
+body[data-quality="2"].scrolling91 #top .vista:has(.still10)>svg{visibility:hidden}
+#top .vista .still10{visibility:hidden}
+body[data-quality="2"].scrolling91 #top .vista .still10{visibility:visible}
+#top .vista :is(.film10,.still10){border-radius:inherit}
+#instructions6{overflow:auto;max-height:82dvh;overscroll-behavior:contain}
+#instructions6 a,.send10{color:inherit!important;text-underline-offset:4px}
+.send10{display:flex;gap:6px;justify-content:center;align-items:center;grid-column:1/-1;font-size:14px;min-height:44px;border-radius:12px;background:#a4884920}
+.send10[hidden]{display:none}
+</style>
+<style>
+#start10{background:#142e35;color:#f6eedc;margin:auto;padding:22px;border:1px solid #ba9d633d;border-radius:24px;width:min(390px,91vw);max-height:84dvh;overscroll-behavior:contain;box-shadow:0 18px 65px #061c2f30}
+#start10::backdrop{background:#0b24308a}
+html:is([data-theme=white],[data-theme=paper]) #start10{background:#fff;color:#16393b}
+#start10 h2{font-size:20px;margin:12px 0 20px;letter-spacing:.03em}
+#start10 small{font:11px system-ui;letter-spacing:.2em;color:var(--accent61,currentColor)}
+#start10 button,#saveChoice10{font:inherit;cursor:pointer;color:inherit;background:none;border:none;min-height:48px;touch-action:manipulation}
+#start10 #skip10{float:right;width:44px;margin:-14px -12px 0 0;font-size:24px}
+#choices10 button{display:flex;width:100%;align-items:center;justify-content:space-between;border-bottom:1px solid #87988a4d;padding:9px 6px;text-align:left}
+#choices10 button:after{content:'›';font:22px system-ui;opacity:.6}
+#choices10 button:active{background:#8a9b901f}
+#start10 #more10,#start10 #saveChoice10{font-size:15px}
+#start10 #more10{width:100%;background:#b69d6719;border-radius:12px}
+#saveChoice10:not([hidden]){display:flex;align-items:center;gap:8px}
+#pin10{accent-color:#85612d;width:18px;height:18px}
+</style>
+<style>
+#top #sizes #backup10[hidden]{display:none!important}
+#top #sizes #launch10{font-weight:600}
+#top #sizes #launch10 select{font-weight:500;min-height:46px}
+#top #sizes #hint92{opacity:.9;line-height:1.55;font-size:13px}
+#start10 h2:focus,#instructions6 h2:focus{outline:none}
+#start10 #skip10,#instructions6 button:first-child{width:44px;height:44px;border-radius:50%}
+#instructions6 h2{margin:2px 0 12px}
+#instructions6 p,#instructions6 label{font-size:16px;line-height:1.65;margin:12px 0}
+#instructions6 #autoWidget10{width:19px;height:19px;flex:none;accent-color:#80612d}
+#instructions6 button:last-child{width:100%;font:inherit}
+#top #bar6 #tabs6{touch-action:pan-x pan-y pinch-zoom}
+</style>
+<style>
+#top #sizes .fs{scroll-padding-block-start:62px;overscroll-behavior:contain;max-width:calc(100vw - 24px);width:min(310px,calc(100vw - 24px));max-height:min(76dvh,calc(100dvh - 86px - env(safe-area-inset-bottom)))}
+#top #sizes .settingsHead10{position:sticky;top:-9px;z-index:5;display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;background:inherit;min-height:54px;margin:-9px -9px 4px;padding:0 12px 0 16px;border-bottom:1px solid #889b9440;color:inherit}
+#top #sizes .settingsHead10 strong{font-size:17px;letter-spacing:.12em}
+#top #sizes #closeSettings10{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:72px;color:inherit;font:500 15px system-ui;line-height:1;border:0;border-radius:12px;background:transparent;padding:0 6px;touch-action:manipulation}
+#top #sizes #closeSettings10:is(:hover,:active){background:#748f8c1a}
+#top #sizes .fs :is(input,button,select){scroll-margin-top:8px}
+</style>
 </head>
-<body id="body6" data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-station="{{STATION}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
+<body id="body6" data-rh10="{{RH}}" data-next10="{{NEXT_RISE}}" data-min10="{{NEXT_MIN}}" data-overcast="{{OVERCAST}}" data-wet="{{WET}}" data-station="{{STATION}}" data-observed="{{OBS_ISO}}" data-day="{{DAY}}" data-season="{{SEASON}}" data-sky="{{SKY}}" data-rise="{{RISE}}" data-set="{{SET}}" data-danger="{{DANGER}}" class="{{MOOD_CLASS}}">
 <div class="atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-line l1"></div><div class="atmo-line l2"></div><div class="atmo-line l3"></div><div class="atmo-drop d1"></div><div class="atmo-drop d2"></div><div class="atmo-drop d3"></div><div class="atmo-drop d4"></div></div>
 <header id="top" tabindex="-1">
   <div class="mast"><div class="signature"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><div><h1>天氣來信</h1><div class="kicker"><svg viewBox="0 0 108 15" width="100%" style="display:block;fill:currentColor"><text x="0" y="11" font-size="10" textLength="109" lengthAdjust="spacingAndGlyphs">WEATHER LETTERS</text></svg></div></div></div>
   <div class="toolbar">
-    <button id="mode61" type="button" aria-label="切換淺色與深色"></button><details id="sizes"><summary aria-label="設定" title="設定"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M19.39 8.94 L19.76 10.06 L22.22 10.38 L22.22 13.62 L19.76 13.94 L19.39 15.06 L18.86 16.12 L20.37 18.08 L18.08 20.37 L16.12 18.86 L15.06 19.39 L13.94 19.76 L13.62 22.22 L10.38 22.22 L10.06 19.76 L8.94 19.39 L7.88 18.86 L5.92 20.37 L3.63 18.08 L5.14 16.12 L4.61 15.06 L4.24 13.94 L1.78 13.62 L1.78 10.38 L4.24 10.06 L4.61 8.94 L5.14 7.88 L3.63 5.92 L5.92 3.63 L7.88 5.14 L8.94 4.61 L10.06 4.24 L10.38 1.78 L13.62 1.78 L13.94 4.24 L15.06 4.61 L16.12 5.14 L18.08 3.63 L20.37 5.92 L18.86 7.88Z"/></svg></summary><div class="fs" aria-label="字級大小">
+    <button id="mode61" type="button" aria-label="切換淺色與深色"></button><details id="sizes"><summary aria-label="設定" title="設定"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M19.39 8.94 L19.76 10.06 L22.22 10.38 L22.22 13.62 L19.76 13.94 L19.39 15.06 L18.86 16.12 L20.37 18.08 L18.08 20.37 L16.12 18.86 L15.06 19.39 L13.94 19.76 L13.62 22.22 L10.38 22.22 L10.06 19.76 L8.94 19.39 L7.88 18.86 L5.92 20.37 L3.63 18.08 L5.14 16.12 L4.61 15.06 L4.24 13.94 L1.78 13.62 L1.78 10.38 L4.24 10.06 L4.61 8.94 L5.14 7.88 L3.63 5.92 L5.92 3.63 L7.88 5.14 L8.94 4.61 L10.06 4.24 L10.38 1.78 L13.62 1.78 L13.94 4.24 L15.06 4.61 L16.12 5.14 L18.08 3.63 L20.37 5.92 L18.86 7.88Z"/></svg></summary><div class="fs" aria-label="設定"><div class="settingsHead10"><strong>設定</strong><button type="button" id="closeSettings10" aria-label="關閉設定">關閉 <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
       <button type="button" data-fs="15px">小</button>
       <button type="button" data-fs="17px">中</button>
       <button type="button" data-fs="19px" class="on">大</button>
       <button type="button" data-fs="22px">特大</button>
-      <label class="themes5">開啟時<select id="start92"><option value="fixed">固定鄉鎮</option><option value="last">上次查看</option><option value="near">自動定位</option></select></label>
-      <label class="themes5"><span id="label92">預設地點</span><select id="base92"></select></label>
-      <small id="hint92" role="status"></small>
+      <label class="themes5" id="launch10">首頁先看<select id="start92" aria-describedby="hint92"></select></label>
+      <label class="themes5" id="backup10" hidden>備用地點<select id="base92"></select></label>
+      <small id="hint92" role="status"></small><a id="sync10" class="send10" hidden>同步到小工具</a>
       <label class="themes5">閱讀風格<select id="theme5"><option value="auto">日光與夜色</option><option value="classic">經典墨綠</option><option value="white">純白</option><option value="paper">晨光米白</option><option value="deep">深夜靜謐</option><option value="system">跟隨系統</option></select></label><label class="remember"><input id="remember" type="checkbox" checked> 記住回訪問候</label><input id="nick6" maxlength="10" aria-label="怎麼稱呼你" placeholder="怎麼稱呼你？可留空"><label class="remember"><input id="welcome6" type="checkbox">開啟暱稱問候</label><label class="themes5">文字風格<select id="voice6"><option value="brief">簡約</option><option value="warm">溫暖</option><option value="poet">詩意</option><option value="off">純天氣</option></select></label><label class="remember"><input id="economy80" type="checkbox">減少動畫與耗電</label><button id="widget6">iPhone 小工具</button><button id="btn-refresh" type="button">重新載入整份日報</button>
     <div class="act-group">
       <button type="button" class="act-btn" id="btn-install" style="display:none">＋ 主畫面</button>
@@ -2327,12 +2393,15 @@ body.economy80 #top #tabs6:after{transition:none}
 
   </div>
 <div id="bar6"><div id="tabs6"></div><button id="choose6" aria-label="新增與管理地點" title="新增與管理地點" aria-haspopup="dialog" aria-controls="picker6"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="13" cy="13" r="11"/><path d="M8 13h10M13 8v10"/></svg></button><span id="alias6"></span><time id="date61"></time></div>
+<dialog id="start10" aria-labelledby="ask10"><button id="skip10" aria-label="關閉">×</button>
+<small>WEATHER LETTERS</small><h2 id="ask10" tabindex="-1" autofocus>今天想看哪裡的天氣？</h2>
+<div id="choices10"></div><label id="saveChoice10"><input type="checkbox" id="pin10">設為首頁，下次直接開啟</label><button id="more10">＋ 新增或管理地點</button></dialog>
 <dialog id="picker6" aria-label="牽掛的地方">
 <button id="close6" style="float:right" aria-label="關閉">×</button>
 <h2>牽掛的地方</h2><small>WEATHER LETTERS　/　02</small>
 <p>今天，想看看哪裡的天空？</p>
 <input id="search6" type="search" placeholder="搜尋縣市或鄉鎮，台、臺都可以" aria-label="搜尋地區">
-<div id="favorites62"><div class="favTitle62">我的收藏 <span id="count62"></span></div><small id="order921">用 ↑ ↓ 調整首頁順序</small><div id="rows62"></div><div role="status" id="notice62"></div></div>
+<a class="send10" hidden></a><div id="favorites62"><div class="favTitle62">我的收藏 <span id="count62"></span></div><small id="order921">用 ↑ ↓ 調整首頁順序</small><div id="rows62"></div><div role="status" id="notice62"></div></div>
 <button id="geo6">◎ 使用目前位置</button><button id="noGeo6">不定位</button>
 <div id="near6" role="status"></div><small>定位只在本機比對附近地區，不儲存座標。可在齒輪設定開啟方式。</small>
 <div id="manage6"><label class="opt70"><input type="checkbox" id="pairOpt70">兩地小語 · 使用本機近期觀測</label><label class="opt70"><input type="checkbox" id="commute80">通勤提醒 · 依家與工作地點</label><strong id="current6"></strong><button id="link6">分享地區</button>
@@ -2451,7 +2520,7 @@ body.economy80 #top #tabs6:after{transition:none}
 
 </aside>
 <footer>
-  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 9.5　·　花壇鄉</small></footer>
+  <div id="calendarNote">{{CALENDAR}}</div><div class="farewell">{{CLOSE}}<br>明天見，花壇。</div><img class="stamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnJhbWUiIHgyPSIuODIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmOWNiIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmRkODMiLz48c3RvcCBvZmZzZXQ9Ii40OSIgc3RvcC1jb2xvcj0iI2ExNjkyNiIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZlMzk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTg2MTFiIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDE9Ii4xIiB5MT0iLjkiIHgyPSIuODIiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiM5MzVjMjEiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI2U3Yjg2NCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmY0YmQiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iI2NlOTIzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTZhMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIHI9Ii42OCI+PHN0b3Agc3RvcC1jb2xvcj0iIzFkM2MzYyIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjMDgxNzFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwYjBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iIGN4PSIuMzQiIGN5PSIuMjIiIHI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmNlMSIvPjxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjZmZkYTcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjk3ODI2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiZTUwIiBzdG9wLW9wYWNpdHk9Ii4zMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU1MCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KPHBhdGggaWQ9ImxldHRlciIgZD0iTTQwIDgwTDkwIDExM0wxNDAgODBWMTI1UTE0MCAxMzEgMTM0IDEzMUg0NlE0MCAxMzEgNDAgMTI1WiBNNDIgMTI5TDc3IDEwNU0xMzggMTI5TDEwMyAxMDVNOTAgMzNWNDNNNjAgNDVMNjcgNTNNMTIwIDQ1TDExMyA1M000NyA2NUw1NyA2OE0xMzMgNjVMMTIzIDY4IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzciIGZpbGw9InVybCgjZnJhbWUpIi8+CjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTc0IiByeD0iMzQiIGZpbGw9InVybCgjbWV0YWwpIiBzdHJva2U9IiNmZmYyYmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIvPgo8cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjE2NiIgcng9IjMwIiBmaWxsPSIjMDMwYjBjIiBzdHJva2U9InVybCgjZnJhbWUpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iOSIgeT0iMTAiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYxIiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjUyIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzkiIHI9IjIzIiBmaWxsPSIjMDYxMDEwIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNzYiIHI9IjIyIiBmaWxsPSJ1cmwoI3N1bikiIHN0cm9rZT0idXJsKCNmcmFtZSkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzAyMDkwOSIgeT0iNCIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iIzg4NTMyMiIgeT0iMS44Ii8+Cjx1c2UgaHJlZj0iI2xldHRlciIgc3Ryb2tlPSJ1cmwoI21ldGFsKSIvPgo8dXNlIGhyZWY9IiNsZXR0ZXIiIHN0cm9rZT0iI2ZmZjRjNCIgeT0iLTIiIHN0cm9rZS1vcGFjaXR5PSIuMzgiIHN0eWxlPSJzdHJva2Utd2lkdGg6MSIvPgo8L3N2Zz4="><a class="kicker" href="#top">HUATAN · TAIWAN ↑</a><small class="edition">WEATHER LETTERS 10.0　·　花壇鄉</small></footer>
 </div>
 
 
@@ -2656,7 +2725,10 @@ function letter90(k,wx){
  let node=el.previousElementSibling;
  if(!node?.classList.contains('letter90')){node=document.createElement('aside');node.className='letter90';el.before(node)}
  node.hidden=!['warm','poet'].includes(prefs.voice);
- node.innerHTML='<small>'+esc(places[k][1])+'　／　今日短箋</small><p>'+msg+'</p><small>天氣來信</small>'
+ const main=$(isAway()?'view6':'local6')?.querySelector('.mood-line')?.textContent||'';
+ const line=holidays10(d).length?'':note10(k,wx),cue=restPlan10(d).cue;
+ const extra=prefs.voice==='warm'&&[cue,line].find(t=>t&&!main.replace(/\s/g,'').includes(t));
+ node.innerHTML='<small>'+esc(places[k][1])+'　／　今日短箋</small><p>'+(extra||msg)+'</p><small>天氣來信</small>'
 }
 function rows90(root){
  for(const row of root.querySelectorAll('.days6,.week80 .line80:not(:first-child)')){
@@ -2990,6 +3062,27 @@ function scene(id,wx='',portrait=false,ratio=0){
    for(const id of [home,active])if(!prefs.skipPair?.includes(id)&&!prefs.saved.includes(id)&&prefs.saved.length<8)prefs.saved.push(id)
  }
  let latest={},seq=0,gps=0;
+ let ask10=prefs.start==='ask'&&!explicit92&&!param92.has('daily');
+ function chooseStart10(){
+   const d=$('start10'),box=$('choices10');
+   $('saveChoice10').hidden=!prefs.saved.length;
+   if(!prefs.saved.length)box.textContent='還沒有收藏。先加入常看的鄉鎮，就能在這裡選擇。';
+   for(const k of prefs.saved){
+     const b=button(full(k)+(prefs.alias[k]?' · '+prefs.alias[k]:''),()=>{
+       if($('pin10').checked)configure92(k,'fixed');
+       ask10=false;d.close();if(active!==k)select(k)
+     });
+     b.dataset.choose=k;box.append(b)
+   }
+   $('skip10').onclick=()=>d.close();
+   $('more10').onclick=()=>{d.close();pick()};
+   d.onclose=()=>{
+     ask10=false;
+     if(active===prefs.base&&isAway()&&!latest.base&&!$('area6').hasAttribute('aria-busy'))init();
+     if(!isAway()&&active===prefs.base)document.dispatchEvent(new Event('homeSelected'))
+   };
+   d.showModal()
+ }
  const store=()=>set('prefs',prefs),esc=x=>String(x??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),isAway=()=>active!==home;
  const button=(name,fn)=>{let x=document.createElement('button');x.textContent=name;x.onclick=fn;return x};
  function updateTop(){
@@ -3017,13 +3110,25 @@ function scene(id,wx='',portrait=false,ratio=0){
    const bar=$('bar6'),tabs=$('tabs6'),el=tabs.querySelector('.on');
    if(!el)return;
    const range=document.createRange();range.selectNodeContents($('date61'));
-   const needed=tabs.lastElementChild.offsetLeft+tabs.lastElementChild.offsetWidth+range.getBoundingClientRect().width+70;
+   const needed=tabs.lastElementChild.offsetLeft+tabs.lastElementChild.offsetWidth+range.getBoundingClientRect().width+70+(['sat','sun'].includes(document.body.dataset.rest)?45:document.body.dataset.rest?18:0);
    bar.classList.toggle('compact92',needed>bar.clientWidth);
    const x=el.offsetLeft,w=el.offsetWidth;
    tabs.style.setProperty('--x92',(x+5)+'px');tabs.style.setProperty('--w92',(w-10)+'px');
-   if(x<tabs.scrollLeft||x+w>tabs.scrollLeft+tabs.clientWidth)tabs.scrollLeft=x+(w-tabs.clientWidth)/2
+   if(x<tabs.scrollLeft+10||x+w>tabs.scrollLeft+tabs.clientWidth-10)tabs.scrollTo({left:x+(w-tabs.clientWidth)/2,behavior:'instant'});
+   edges10()
  }
- window.addEventListener('resize',mark92);
+ function edges10(){
+   const t=$('tabs6'),left=t.scrollLeft>2,right=t.scrollWidth-t.clientWidth-t.scrollLeft>2;
+   const fade=left?(right?'both':'left'):right?'right':'';
+   if(fade!== (t.dataset.fade||'')){if(fade)t.dataset.fade=fade;else delete t.dataset.fade}
+ }
+ $('tabs6').addEventListener('scroll',edges10,{passive:true});
+ let width10=innerWidth;
+ window.addEventListener('resize',()=>{
+   if(innerWidth===width10)return;
+   const prior=width10;width10=innerWidth;mark92();
+   if(isAway()&&((prior<=850)!==(width10<=850)||(prior>500)!==(width10>500)))paint()
+ });
  document.fonts.ready.then(mark92);
  let keyboardPlace=false;
  document.addEventListener('keydown',()=>keyboardPlace=true,true);
@@ -3036,6 +3141,7 @@ function scene(id,wx='',portrait=false,ratio=0){
    const height=previous?.getBoundingClientRect().height;
    if(height)$('area6').style.setProperty('--arrival-height',Math.round(height)+'px');
    ++seq;latest={};last85='';
+   before10(previous);
    cancel95(k);
    if(isAway())park95();
    active=k;prefs.last92=k;
@@ -3044,37 +3150,52 @@ function scene(id,wx='',portrait=false,ratio=0){
    for(const param of ['pair','theme','t'])url.searchParams.delete(param);
    history.replaceState(null,'',url);
    window.scrollTo({top:0,behavior:'instant'});
-   init();motion65();
+   init();motion65();after10();
    if(!isAway())document.dispatchEvent(new Event('homeSelected'));
    if(keyboardPlace)$('choose6').focus({preventScroll:true});
  }
 prefs.roles ||= {};
+ function widgetLink10(k){return 'scriptable:///run/'+encodeURIComponent('天氣來信')+'?place='+k}
  function settings92(){
-   mode92.value=prefs.start||'fixed';
-   const options=prefs.saved.map(k=>new Option(full(k),k));
-   const listed=prefs.saved.includes(prefs.base);
+   const mode=prefs.start||'fixed',listed=prefs.saved.includes(prefs.base);
+   const placesGroup=document.createElement('optgroup'),modes=document.createElement('optgroup');
+   placesGroup.label='我的收藏';modes.label='其他開啟方式';
+   const option=k=>new Option(full(k),k);
+   for(const k of prefs.saved)placesGroup.append(option(k));
+   const fixed=mode==='fixed';
    if(!listed){
-     const empty=new Option(options.length?'請從收藏選擇':'請先加入收藏','');
-     empty.disabled=true;options.unshift(empty)
+     const prior=option(prefs.base);prior.disabled=true;placesGroup.prepend(prior)
    }
-   base92.replaceChildren(...options);base92.disabled=!prefs.saved.length;
-   base92.value=listed?prefs.base:'';
-   $('label92').textContent=mode92.value==='fixed'?'預設地點':'備用地點';
-   hint92.textContent=mode92.value==='near'?'開啟時比對鄰近鄉鎮，不儲存座標。無法定位時顯示備用地點。':mode92.value==='last'?'下次開啟回到上次查看的地點。分享連結不影響設定。':'下次開啟會顯示預設地點，平常切換不會改變設定。'
-   if(!listed)hint92.textContent='目前保留'+full(prefs.base)+'。'+(prefs.saved.length?'可從收藏改選。':'請先點 ⊕ 加入收藏。')
+   modes.append(new Option('每次讓我選','ask'),new Option('上次查看','last'),new Option('自動定位','near'));
+   mode92.replaceChildren(placesGroup,modes);mode92.value=fixed?prefs.base:mode;
+   $('backup10').hidden=fixed;
+   base92.replaceChildren(...[...new Set([prefs.base,...prefs.saved])].map(option));base92.value=prefs.base;
+   if(!listed)base92.options[0].disabled=true;
+   base92.disabled=!prefs.saved.length;
+   hint92.textContent=mode==='near'?'定位失敗時顯示備用地點。座標不會儲存。':mode==='last'?'重新開啟時回到上次查看的地方。':mode==='ask'?'每次開啟從收藏選一個地點。關閉選單會顯示備用地點。':'每次開啟先看'+places[prefs.base][1]+'。平常切換不會改變首頁。';
+   for(const a of document.querySelectorAll('.send10')){
+     a.href=widgetLink10(prefs.base);a.textContent='同步'+places[prefs.base][1]+'到小工具';
+     a.hidden=!get('widget10',false)
+   }
+   if(!listed&&mode==='fixed')hint92.textContent='目前保留'+full(prefs.base)+'。'+(prefs.saved.length?'可從收藏改選。':'請先點 ⊕ 加入收藏。')
  }
  settings92();
  function configure92(k,mode){
    if(!ids.includes(k))return;
-   const previousMode=prefs.start;prefs.base=k;prefs.start=mode;
+   const previousMode=prefs.start,priorPlace=prefs.base;prefs.base=k;prefs.start=mode;
    if(mode==='last'&&previousMode!=='last')prefs.last92=active;
    store();settings92();updateTop();
    const saved=get('prefs',{});
    if(saved.start!==mode||saved.base!==k)hint92.textContent='瀏覽器未能儲存設定，關閉頁面後可能還原。';
+   if(priorPlace!==k&&saved.base===k&&get('autoWidget10',false)&&navigator.userActivation?.isActive)location.href=widgetLink10(k);
    return saved.start===mode&&saved.base===k
  }
- mode92.onchange=()=>configure92(prefs.base,mode92.value);
- base92.onchange=()=>{if(prefs.saved.includes(base92.value))configure92(base92.value,mode92.value)};
+ mode92.onchange=()=>{
+   const v=mode92.value;
+   if(prefs.saved.includes(v))configure92(v,'fixed');
+   else if(['ask','last','near'].includes(v))configure92(prefs.base,v)
+ };
+ base92.onchange=()=>{if(prefs.saved.includes(base92.value))configure92(base92.value,prefs.start||'fixed')};
  function default92(k){
    if(!prefs.saved.includes(k))return;
    const ok=configure92(k,'fixed');list();
@@ -3153,12 +3274,85 @@ $('pairOpt70').onchange=e=>{
 };
 setInterval(()=>{if(!document.hidden)pair70(active)},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pair70(active)});
+// Taiwan DGPA 2026 and 2027. Dates use the same UTC+8 civil day as the report.
+const breaks10=new Map();
+for(const [from,len,title] of [
+ ['2026-01-01',1,'元旦'],['2026-02-14',9,'春節'],['2026-02-27',3,'和平紀念日'],['2026-04-03',4,'清明'],['2026-05-01',3,'勞動節'],['2026-06-19',3,'端午'],['2026-09-25',4,'中秋'],['2026-10-09',3,'國慶'],['2026-10-24',3,'光復節'],['2026-12-25',3,'行憲紀念日'],
+ ['2027-01-01',3,'元旦'],['2027-02-04',7,'春節'],['2027-02-27',3,'和平紀念日'],['2027-04-03',4,'清明'],['2027-04-30',3,'勞動節'],['2027-06-09',1,'端午'],['2027-09-15',1,'中秋'],['2027-09-28',1,'教師節'],['2027-10-09',3,'國慶'],['2027-10-23',3,'光復節'],['2027-12-24',3,'行憲紀念日'],['2027-12-31',3,'元旦']
+])for(let i=0;i<len;i++)breaks10.set(Date.parse(from)/86400000+i,{len,title,i});
+function restPlan10(d){
+ const day=Math.floor(+d/86400000),week=d.getUTCDay(),now=breaks10.get(day),next=breaks10.get(day+1),h=d.getUTCHours();
+ const weekend=week===0||week===6;
+ let cue='';
+ if(next?.i===0)cue=next.len>=3?'明天開始連休'+'〇一二三四五六七八九'[next.len]+'天，'+(h<12?'想到就開心。':h<17?'手邊的事慢慢收尾。':'今晚鬧鐘可以先關了。'):'明天'+next.title+'放一天，'+(h<17?'留點時間給自己吧。':'今晚可以慢慢來。');
+ else if((now||weekend)&&h>=19&&!next&&week!==5&&week!==6&&d.getUTCFullYear()<=2027)cue='明天要上班了，鬧鐘設好就早點睡吧。';
+ return {cue,weekend,now,week};
+}
+const rest10=[
+ ['今天是週日，想賴床就再躺一下。','今天這頓飯，慢慢吃就好。','泡杯茶吧，坐著發呆也很好。','晚餐簡單吃，留點時間給自己。','今晚留給自己，舒服地看場電影吧。'],
+ ['難得週六，不用急著起床。','睡飽了嗎，慢慢吃頓早午餐吧。','這週辛苦了，想睡就瞇一下吧。','今天就到這裡吧，放首喜歡的歌。','把手機放一旁，舒服地躺一會吧。']
+];
+const notes10={
+'元旦':'新年第一天，睡飽再起床吧。|新年第一餐，吃點喜歡的。|新年走春去，找條小路散步吧。|今年第一個傍晚，一起看天色吧。|新年第一晚，好好睡一覺。',
+'春節':'新年快樂，先抓把糖吃吧。|過年圍一桌，慢慢吃慢慢聊。|走春走累了，剝顆橘子歇歇。|聞到年菜香了嗎，回家吃飯囉。|過年難得聚在一起，再聊一會吧。',
+'元宵節':'早安，今天想吃哪種湯圓？|元宵吃飽了，留點肚子給湯圓。|下午先歇歇，晚上再去看花燈。|天快暗了，一起去看花燈吧。|花燈看完了嗎，來碗熱湯圓吧。',
+'情人節':'情人節早安，一起吃早餐吧。|今天約個午餐，兩個人慢慢吃。|路過花店，挑一朵喜歡的吧。|情人節的晚餐，吃巷口那家也好。|今晚多走一站，牽著手慢慢走。',
+'清明節':'清明這天，出門別太趕。|清明聚在一起，聊聊從前的事。|泡杯茶吧，想念的人慢慢想。|清明回程，路上慢慢來。|想起誰了嗎，今晚留點時間想他。',
+'勞動節':'勞動節放假，睡到自然醒吧。|難得放假，早午餐慢慢吃。|放假的午後，睡個午覺也好。|假日的傍晚，去巷口買點好吃的。|辛苦了，今晚窩在沙發看部電影吧。',
+'母親節':'母親節早安，今天換我們買早餐。|和媽媽吃頓飯，多聊一會兒。|買份媽媽愛吃的，陪她喝下午茶。|今天的碗，換我們來洗吧。|想跟媽媽說的話，今晚就說吧。',
+'端午節':'端午早安，粽子蒸好了嗎？|端午正中午，要不要試試立蛋？|粽子吃飽了，起來走走吧。|晚餐的粽子，想配哪一碗湯？|端午的夜裡，留顆粽子明早吃。',
+'父親節':'爸爸喜歡的早餐，今天換你買。|父親節吃飯，點道爸爸愛吃的。|陪爸爸泡壺茶，聽他聊聊近況。|父親節晚餐，陪爸爸多坐一會。|有空打通電話，跟爸說聲節日快樂。',
+'七夕':'七夕早安，傳句早安給想念的人。|七夕的午餐，一起分份甜點吧。|七夕午後，買兩杯喜歡的飲料。|七夕一起吃晚餐，去哪裡都好。|七夕的晚上，陪我走一小段吧。',
+'國慶日':'雙十放假，今天慢慢起床。|國慶假日，找間小店吃午餐吧。|雙十午後，想去哪裡走走？|國慶的傍晚，找個地方等煙火吧。|國慶煙火，在家一起看也好。',
+'中秋節':'中秋早安，切塊月餅配杯茶。|中秋聚一桌，記得留點肚子。|中秋午後，剝顆柚子分著吃。|忙著烤肉，也記得坐下來吃幾口。|中秋夜，找個人一起看月亮吧。',
+'萬聖節':'萬聖節早安，口袋放顆糖吧。|午餐後來顆糖，今天萬聖節嘛。|今晚要扮什麼，想好了嗎？|天快黑囉，討糖的小鬼要來了。|不給糖就搗蛋，你拿到幾顆了？',
+'聖誕節':'聖誕快樂，早餐喝杯熱可可吧。|聖誕午餐，多點一份甜點吧。|聖誕午後，挑張卡片寫幾句吧。|聖誕燈亮了，繞點路去看看吧。|聖誕快樂，窩著看部電影吧。',
+'跨年夜':'今年最後一天，早餐想吃什麼？|今年最後一頓午餐，吃點好的吧。|跨年午後，想好今晚怎麼過了嗎？|今年最後的傍晚，抬頭看一眼吧。|一起等倒數吧，明年也一起。'
+};
+let holidayCache10;
+function holidays10(d){
+ const day=d.toISOString().slice(0,10);
+ if(holidayCache10?.day===day)return holidayCache10.names;
+ const md=day.slice(5),y=d.getUTCFullYear()%100;
+ const names=[{'01-01':'元旦','02-14':'情人節','05-01':'勞動節','08-08':'父親節','10-10':'國慶日','10-31':'萬聖節','12-25':'聖誕節','12-31':'跨年夜'}[md]].filter(Boolean);
+ if(d.getUTCMonth()===4&&!d.getUTCDay()&&d.getUTCDate()>=8&&d.getUTCDate()<=14)names.push('母親節');
+ if(d.getUTCMonth()===3&&d.getUTCDate()===Math.floor(y*.2422+4.81)-Math.floor(y/4))names.push('清明節');
+ const verified={
+  2026:{'02-17':'春節','02-18':'春節','02-19':'春節','03-03':'元宵節','06-19':'端午節','08-19':'七夕','09-25':'中秋節'},
+  2027:{'02-06':'春節','02-07':'春節','02-08':'春節','02-20':'元宵節','06-09':'端午節','08-08':'七夕','09-15':'中秋節'}
+ }[d.getUTCFullYear()];
+ if(verified){if(verified[md])names.push(verified[md])}
+ else try{
+ const cal=occasion70.calendar??=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'});
+ if(cal.resolvedOptions().calendar==='chinese'){
+ const parts=cal.formatToParts(d),v=n=>parts.find(p=>p.type===n)?.value;
+ const lunar={'1/1':'春節','1/2':'春節','1/3':'春節','1/15':'元宵節','5/5':'端午節','7/7':'七夕','8/15':'中秋節'}[v('month')+'/'+v('day')];
+ if(lunar)names.push(lunar);
+ }
+ }catch{}
+ holidayCache10={day,names};return names;
+}
+function note10(k,wx,warn=false){
+ if(prefs.voice!=='warm')return '';
+ const [rise,set,m]=sunTimes(k),idx=m<690?0:m<810?1:m<set-35?2:m<set+30?3:4;
+ const names=holidays10(new Date(Date.now()+8*H));
+ if(warn&&names.length)return names[0]+'，記得留意天氣警示。';
+ if(names.length)return notes10[names[m>=810?names.length-1:0]].split('|')[m<270?4:idx];
+ const {cue,week:day,weekend,now}=restPlan10(new Date(Date.now()+8*H));
+ if(cue)return cue;
+ if(now&&!weekend&&now.len>=3)return ['連假早安，再賴一下床吧。','連假裡的午餐，慢慢吃就好。','連假的午後，放空一下吧。','晚餐簡單吃，今晚留給自己。','假期裡的夜晚，舒服地歇著吧。'][m<270?4:idx];
+ if(now&&now.len>=3&&now.i<now.len-1&&m>=1140)return '明天還放假，今晚慢慢來就好。';
+ if(weekend)return m<270?'夜深了，再睡一會吧。':rest10[day===6?1:0][idx];
+ if(warn||/雨/.test(wx))return '';
+ if(m>=270&&m<rise+15)return k==='10007010'?'八卦山快醒了，先吃點早餐吧。':k===home?'花壇的早晨，慢慢吃個早餐吧。':'早安，先吃點東西再出門吧。';
+ if(idx===2&&!prefs.roles[k]?.length)return ['午後有點睏了嗎，起來走兩步吧。','忙了一陣子，喝口水歇一下吧。','下午茶時間，吃點喜歡的吧。'][Math.floor((Date.now()+8*H)/(24*H))%3];
+ return '';
+}
 function occasion70(now){
  const h=now.getUTCHours(),d=now.getUTCDay(),md=now.toISOString().slice(5,10);
- const lunar=(occasion70.calendar??=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'})).formatToParts(now);
- const getPart=n=>lunar.find(p=>p.type===n)?.value;
- if(getPart('month')==='8'&&getPart('day')==='15')return '中秋安好，遠近共一輪月。';
- if(getPart('month')==='1'&&getPart('day')==='1')return '新年好，願你一路有暖陽。';
+ const days=holidays10(now);
+ if(days.includes('中秋節'))return '中秋安好，遠近共一輪月。';
+ if(days.includes('春節'))return '新年好，願你一路有暖陽。';
  if(md==='01-01')return '新的一年，從這片天空開始。';
  if(d===1&&h<11)return '新的一週，慢慢找回步調。';
  if(d===3&&h>=12&&h<17)return '一週走到一半，喝口茶吧。';
@@ -3210,7 +3404,10 @@ function personal(){
  if(has(4))return '看一眼那裡的天，捎句問候吧。';
  return ''
 }
-const date61=()=>{let d=new Date(Date.now()+8*H);return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日　週'+'日一二三四五六'[d.getUTCDay()]};
+const date61=()=>{let d=new Date(Date.now()+8*H);
+ const type=holidays10(d).length?'festival':restPlan10(d).now&&d.getUTCDay()!==0?'sat':({0:'sun',6:'sat'}[d.getUTCDay()]||'');
+ if(document.body.dataset.rest!==type)document.body.dataset.rest=type;
+ return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日　週'+'日一二三四五六'[d.getUTCDay()]+holidays10(d).map(x=>' · '+x).join('')};
 const skyLine61=(t)=>'<span class="'+(Number(t.match(/(\d+)%/)?.[1])>=50?'wet75':'')+'">'+esc(t)+'</span>';
 function air61(aq,air,k){
  const match=aq.find(x=>x[1]===places[k][1].slice(0,-1));
@@ -3248,7 +3445,7 @@ function bands61(items){
      line.append(name,change);
      const controls=document.createElement('div');controls.className='manage92';
      const fixed=k===prefs.base&&(!prefs.start||prefs.start==='fixed');
-     const pin=button(fixed?'✓ 預設地點':'設為預設',()=>default92(k));
+     const pin=button(fixed?'✓ 我的首頁':'設為首頁',()=>default92(k));
      pin.disabled=fixed&&!!prefs.start;pin.dataset.pin=k;pin.setAttribute('aria-label',pin.textContent+' '+full(k));controls.append(pin);
      if(saved&&prefs.saved.length>1&&!term)for(const step of [-1,1]){
        const move=button(step<0?'↑':'↓',()=>move92(k,step));
@@ -3352,9 +3549,9 @@ function bands61(items){
  const nickname=prefs.welcome&&prefs.nick;
  if(nickname&&prefs.voice==='warm'&&m>=1290)return nickname+'，晚安。';
  if(nickname&&prefs.voice==='warm'&&m>=1020&&m<1170&&prefs.roles[active]?.includes(roles[2]))return nickname+'，辛苦了。';
- return (m<270?'夜深了':m<a+180?'早安':m<690?'上午好':m<810?'午安':m<b-35?'午後好':m<b+30?'向晚了':'晚安')+'，'+(prefs.welcome&&prefs.nick||town85(active))+'。'};
+ return (m<270?'夜深了':m<a+180?'早安':m<690?'上午好':m<810?'午安':m<b-35?'下午好':m<b+30?'向晚了':'晚安')+'，'+(prefs.welcome&&prefs.nick||town85(active))+'。'};
  function poem(k,wx,temp){
-   let [a,b,m]=sunTimes(k),i=k===home?22:places[k][0],night=m<a||m>b,view=motifs[i].slice(0,2);
+   let [a,b,m]=sunTimes(k),i=k===home?22:places[k][0],night=m<270||m>b,view=motifs[i].slice(0,2);
    if(prefs.voice==='off')return '';
    if(prefs.voice==='brief')return /雨/.test(wx)?'有雨，出門記得帶傘。':temp!=null&&temp<=16?'天涼，帶件外套。':'出門前，看看天空。';
    if(/雨/.test(wx))return i===12?'雨落在港邊，今晚早點回家歇歇。':'雨落在窗邊，帶把傘再出門。';
@@ -3364,6 +3561,66 @@ function bands61(items){
    if(k==='10007010')local=night?'八卦山下萬家燈火':'晨光走過八卦山'.replace('晨光',m<690?'晨光':'微風');
    if(k==='10007010'&&prefs.voice==='warm'&&night)return ['八卦山下燈火亮了，回家路上慢慢走。','晚風穿過牌樓，吹散一天的忙。','山下亮起萬家燈火，有一盞在等你。'][Math.floor((Date.now()+8*H)/(24*H))%3];
    if(night&&prefs.voice==='poet')local=view+'入夜了';return local+'，'+(prefs.voice==='poet'?(night?'寄一盞燈給遠方。':'風把光寫進信裡。'):tail[(Math.floor((Date.now()+8*H)/(24*H))+i)%3])
+ }
+ // Keep just the visible scene and one recent static rendition for transitions.
+ const stills10=new Map();
+ let last10=null,stamp10=0,idle10=0,lastTap10=-Infinity;
+ const sceneBox10=()=>document.querySelector(isAway()?'#area6 .vista':'#local6 .vista');
+ const key10=box=>[active,box.dataset.art||document.body.dataset.phase,document.documentElement.dataset.theme,innerWidth,Math.floor(Date.now()/300000),document.body.dataset.wet].join('/');
+ function cancelStill10(){
+   ++stamp10;clearTimeout(idle10)
+ }
+ function plan10(){
+   cancelStill10();
+   const tag=stamp10;
+   if(document.hidden||innerWidth>850||reduced95.matches||economy80.checked||!visible95||idle91)return;
+   idle10=setTimeout(async()=>{
+     const box=sceneBox10(),svg=box?.querySelector(':scope > svg');
+     if(!svg||box.classList.contains('arrival')||document.hidden||tag!==stamp10)return;
+     const key=key10(box);
+     if(stills10.has(key)){
+       const layer=stills10.get(key);
+       if(document.body.dataset.quality==='2'&&!layer.isConnected){layer.className='film10 still10';box.prepend(layer)}
+       return
+     }
+     const rect=svg.getBoundingClientRect();
+     if(!rect.width||!rect.height)return;
+     const scale=Math.min(devicePixelRatio,2,1100/Math.max(rect.width,rect.height));
+     const clone=svg.cloneNode(true),w=Math.round(rect.width*scale),h=Math.round(rect.height*scale);
+     clone.setAttribute('width',w);clone.setAttribute('height',h);
+     const style=getComputedStyle(svg);
+     for(const name of ['--field','--leaf','--sky','--light'])clone.style.setProperty(name,style.getPropertyValue(name));
+     const src=svg.querySelectorAll('[class],[filter],[id]'),dest=clone.querySelectorAll('[class],[filter],[id]');
+     src.forEach((el,i)=>{
+       const cs=getComputedStyle(el);
+       for(const prop of ['display','opacity','filter','fill','stroke'])dest[i].style.setProperty(prop,cs.getPropertyValue(prop))
+     });
+     const img=new Image(),canvas=document.createElement('canvas');
+     try{
+       img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(clone));
+       await img.decode();
+       if(tag!==stamp10||!box.isConnected||key!==key10(box))return;
+       canvas.width=w;canvas.height=h;canvas.setAttribute('aria-hidden','true');
+       canvas.getContext('2d').drawImage(img,0,0,w,h);
+       stills10.set(key,canvas);
+       if(stills10.size>2){const oldest=stills10.keys().next().value;stills10.get(oldest).remove();stills10.delete(oldest)}
+       if(document.body.dataset.quality==='2'){canvas.className='film10 still10';box.prepend(canvas)}
+     }catch{}finally{img.removeAttribute('src')}
+   },1100)
+ }
+ function before10(box){
+   cancelStill10();
+   document.querySelectorAll('.film10').forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.remove()});
+   const now=performance.now();
+   last10=box&&now-lastTap10>320&&!reduced95.matches&&!economy80.checked?stills10.get(key10(box)):null;
+   lastTap10=now
+ }
+ function after10(){
+   const box=sceneBox10(),film=last10;last10=null;
+   if(!box||!film||!film.animate)return;
+   film.className='film10';box.append(film);
+   const fade=film.animate([{opacity:1},{opacity:0}],{duration:190,easing:'ease-out',fill:'forwards'});
+   fade.onfinish=()=>{film.remove();fade.cancel()}
  }
  const memory=new Map(),pending91=new Map(),controllers95=new Map(),art95=new Map();
  const life95={air:15,obs:5,week:120,short:30,warnings:10};
@@ -3544,7 +3801,7 @@ function bands61(items){
    return '<div class="end62"><svg viewBox="0 0 220 54" aria-hidden="true"><circle cx="113" cy="17" r="11" fill="currentColor" opacity=".18"/><path d="M3 42 Q33 38 48 30 T84 31 Q111 39 135 25 T177 31 T217 42 M26 45 Q49 33 77 39 T138 35 T197 45" fill="none" stroke="currentColor" stroke-width="1.15"/><circle cx="113" cy="17" r="7" fill="currentColor"/>'+(local?'<path fill="none" stroke="currentColor" d="M66 32V21H85V31M64 21L76 16L87 21ZM75 22V30M80 22V30"/>':seal85(k))+' </svg><div class="place62">'+esc(town)+'的'+when+'</div>'+
     (facts.length?'<div class="facts62">'+facts.join('　')+' · 截至 '+hm(Date.parse(sourceTime))+'</div>':'')+
     (['warm','poet'].includes(prefs.voice)?'<p>'+esc(text).replace('，','，<wbr>')+'</p>':'')+
-    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 9.5　·　'+esc(town)+'</div></div>';
+    '<button id="send6">✉　把今天的天空，寄給你。</button><div class="version62">WEATHER LETTERS 10.0　·　'+esc(town)+'</div></div>';
  }
  function weekday62(d,now){
    const days=Array.from({length:8},(_,j)=>now+j*24*H);
@@ -3565,7 +3822,7 @@ function bands61(items){
    const rainText=rain.map(x=>hm(Date.parse(x.StartTime)).slice(0,2)+'–'+hm(Date.parse(x.EndTime)).slice(0,2)+' 時 '+number(valid(x.ElementValue[0].ProbabilityOfPrecipitation,0,100),'%'));
    const uv=val(w,'紫外線指數').find(x=>Date.parse(x.EndTime)>now),wind=valid(e?.WindSpeed,0,100),windDir=valid(e?.WindDirection,0,360);
    const tip=!a?'警特報待確認，出門前請查閱氣象署。':warn?(/強風/.test(warn)?'有強風特報，騎車經過空曠路段時留意側風。':'出門前請看氣象署的警示範圍與時間。'):plans70(s,rain,now,m,temp)||(/雨/.test(wx)||rain.some(x=>+x.ElementValue[0].ProbabilityOfPrecipitation>=50)?'出門帶把傘，曬衣留意雨勢。':wind>7?'騎車留意側風。':temp==null?'天氣資料更新中。':temp<=16?'天氣偏涼，出門多帶件外套。':temp>=30?'外出補水，避開正午烈日。':'散步前看看接下來的降雨機率。');
-   const poemText=rotate65(k,!/雨/.test(wx)&&personal()||poem(k,wx,temp),wx);
+   const poemText=note10(k,wx,warn)||rotate65(k,!/雨/.test(wx)&&personal()||poem(k,wx,temp),wx);
    if(e?.Weather&&!/未知|無資料|-99/.test(e.Weather))wet80(k,Date.parse(sourceTime),/雨/.test(e.Weather));
    const previousOpen=[...$('area6').querySelectorAll('details[open]')].map(el=>el.id);
    const minutes=e?Math.floor((now-Date.parse(sourceTime))/60000):0;
@@ -3614,9 +3871,34 @@ function bands61(items){
        const old=prior.querySelector(':scope > .'+child.classList[0]);
        if(old.innerHTML!==child.innerHTML)old.replaceWith(child)
      }
-     for(const node of [...area.children])if(node!==prior)node.remove();
-     if(next.previousElementSibling)prior.before(next.previousElementSibling);
-     next.remove();prior.after(template.content);
+     const warning=next.previousElementSibling;
+     if(warning){
+       if(!prior.previousElementSibling)prior.before(warning);
+       else if(prior.previousElementSibling.innerHTML!==warning.innerHTML)prior.previousElementSibling.replaceWith(warning);
+     }else prior.previousElementSibling?.remove();
+     // Patch matching sections in place, keeping open rows and keyboard focus.
+     function sync10(root,incoming){
+       let cursor=root;
+       for(const fresh of incoming){
+         let prev=cursor.nextElementSibling;
+         const matches=n=>n&&n.tagName===fresh.tagName&&n.id===fresh.id&&n.classList[0]===fresh.classList[0];
+         while(prev&&!matches(prev)&&matches(prev.nextElementSibling)){prev.remove();prev=cursor.nextElementSibling}
+         const sameNode=matches(prev);
+         if(sameNode&&prev.isEqualNode(fresh)){cursor=prev;continue}
+         if(sameNode&&prev.matches('.row6,.meta61,.block6,.col6,.days6,.fold61,.times6')){
+           if(prev.matches('.days6')){
+             if([...fresh.children].every((v,i)=>v.isEqualNode(prev.children[i]))){cursor=prev;continue}
+           }else if(prev.childElementCount&&fresh.childElementCount&&prev.childNodes.length===prev.children.length&&fresh.childNodes.length===fresh.children.length){
+             sync10({get nextElementSibling(){return prev.firstElementChild},after(x){prev.prepend(x)}},[...fresh.children]);cursor=prev;continue
+           }
+         }
+         if(sameNode)prev.replaceWith(fresh);else cursor.after(fresh);
+         cursor=fresh
+       }
+       while(cursor.nextElementSibling)cursor.nextElementSibling.remove()
+     }
+     const tail=[];for(let n=next.nextElementSibling;n;n=n.nextElementSibling)tail.push(n);
+     sync10(prior,tail);
      $('refresh6').disabled=false
    }else{
      area.innerHTML=html95;
@@ -3633,7 +3915,7 @@ function bands61(items){
    rows90(area);letter90(k,wx);
    for(const row of area.querySelectorAll('.days6')){
      const date=row.querySelector('small')?.textContent;
-     if(saved.includes(date))row.click();
+     if(saved.includes(date)&&row.getAttribute('aria-expanded')!=='true')row.click();
      if(date&&date===focusDay)row.focus({preventScroll:true})
    }
    if(focusId&&$(focusId))($(focusId).querySelector('summary')||$(focusId)).focus({preventScroll:true});
@@ -3650,6 +3932,9 @@ function bands61(items){
    prefs.recent=[active,...prefs.recent.filter(k=>k!==active)].slice(0,5);store();updateTop();
    $('local6').classList.remove('returning');
    if(isAway()){
+     if(ask10){
+       $('area6').innerHTML='<div class="arrival vista">'+scene(active,'',innerWidth<=850)+'</div>';return
+     }
      restore95(active);
      const warm=memory.get('short/'+active);
      if(warm&&Date.now()-warm.at<1800000&&memory.has('week/'+active)&&memory.has('warnings')&&memory.has('air')){
@@ -3718,7 +4003,7 @@ function bands61(items){
  let idle91,visible95=true,observed95,frame95=0,check95=0,level95=0,slow95=0,fast95=0;
  const reduced95=matchMedia('(prefers-reduced-motion: reduce)');
  const observer95=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
-   for(const e of entries)if(e.target===observed95){visible95=e.isIntersecting;motion65()}
+   for(const e of entries)if(e.target===observed95){visible95=e.isIntersecting;if(!idle91)motion65()}
  }):null;
  function sample95(){
    if(check95||frame95||!document.body.classList.contains('motion65'))return;
@@ -3748,7 +4033,8 @@ function bands61(items){
    document.body.classList.toggle('motion65',on);
    if(!on||idle91){
      clearTimeout(check95);cancelAnimationFrame(frame95);frame95=check95=0
-   }else sample95()
+   }else sample95();
+   plan10()
  }
  document.addEventListener('visibilitychange',motion65);
  reduced95.addEventListener?.('change',motion65);
@@ -3756,12 +4042,32 @@ function bands61(items){
  new MutationObserver(motion65).observe($('area6'),{childList:true});
  for(const d of document.querySelectorAll('dialog'))new MutationObserver(motion65).observe(d,{attributes:true,attributeFilter:['open']});
  motion65();
+ const paused10=new Set();
+ let touching10=false;
+ function resume10(){
+   idle91=0;
+   document.body.classList.remove('scrolling91','scrolling');
+   for(const a of paused10)if(a.playState==='paused'&&a.effect?.target?.isConnected)a.play();
+   paused10.clear();motion65()
+ }
  const pause91=()=>{
-   if(!idle91){document.body.classList.add('scrolling91','scrolling');cancelAnimationFrame(frame95);frame95=0}
-   clearTimeout(idle91);idle91=setTimeout(()=>{idle91=0;document.body.classList.remove('scrolling91','scrolling');motion65()},210)
+   if(!idle91){
+     cancelStill10();cancelAnimationFrame(frame95);frame95=0;
+     if(!document.getAnimations||level95===2)document.body.classList.add('scrolling91','scrolling');
+     else for(const a of document.getAnimations()){
+       if(a.playState==='running'&&a.effect?.getTiming().iterations===Infinity){
+         a.pause();paused10.add(a)
+       }
+     }
+   }
+   clearTimeout(idle91);idle91=setTimeout(resume10,touching10?480:245)
  };
+ addEventListener('touchstart',()=>{touching10=true;cancelStill10()},{passive:true});
+ for(const event of ['touchend','touchcancel'])addEventListener(event,()=>{
+   touching10=false;if(idle91)pause91();else plan10()
+ },{passive:true});
  addEventListener('scroll',pause91,{passive:true});
- const renew=()=>{if(isAway()&&!document.hidden)load()};
+ const renew=()=>{if(!ask10&&isAway()&&!document.hidden)load()};
  addEventListener('pageshow',e=>{if(e.persisted){motion65();renew()}});
  addEventListener('pagehide',()=>{clearTimeout(check95);cancelAnimationFrame(frame95);frame95=check95=0});
  setInterval(()=>{
@@ -3793,7 +4099,8 @@ function bands61(items){
    if(x.identifier!==a.identifier||Math.abs(dx)<80||dy>32||Math.abs(dx)<dy*3)return;
    const k=keys92();if(k.length>1)select(k[(k.indexOf(active)+(dx>0?-1:1)+k.length)%k.length])
  },{passive:true});
- return {trace90,letter90,grove90,light90,date61,interimWeek,summary85,change85,town85,moon85,verse85,refresh80,wind80,severity80,wet80,precip75,festival75,success75,pair70,rotate65,personal,bands61,home,active:()=>active,isAway,scene,brief,latest:()=>latest,full,prefs,store,paint,updateTop,greeting,poem,day,hm,ids,places};
+ if(ask10)chooseStart10();
+ return {note10,waiting:()=>ask10,widgetLink10,trace90,letter90,grove90,light90,date61,interimWeek,summary85,change85,town85,moon85,verse85,refresh80,wind80,severity80,wet80,precip75,festival75,success75,pair70,rotate65,personal,bands61,home,active:()=>active,isAway,scene,brief,latest:()=>latest,full,prefs,store,paint,updateTop,greeting,poem,day,hm,ids,places};
 })();
 
 
@@ -3836,6 +4143,13 @@ function bands61(items){
   addEventListener('resize',locate);
   locate();
   const sizes=one('#sizes');
+  function closeSettings10(){
+    sizes.open=false;
+    sizes.querySelector('summary').focus({preventScroll:true})
+  }
+  one('#closeSettings10').onclick=closeSettings10;
+  sizes.addEventListener('toggle',()=>{if(sizes.open)sizes.querySelector('.fs').scrollTop=0});
+  sizes.addEventListener('keydown',e=>{if(e.key==='Escape'&&sizes.open){e.preventDefault();closeSettings10()}});
   document.addEventListener('click',e=>{if(!sizes.contains(e.target)||e.target.closest('.fs [data-fs]')) sizes.open=false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')sizes.open=false});
   // Use the browser's Chinese calendar only when supported.
@@ -3968,7 +4282,7 @@ function bands61(items){
   }
   function drawLive(now){
     const x=liveSnapshot?.current, panel=one('#livePanel');
-    if(!x){one('#change85').textContent='';one('#pendingPlot').textContent='尚無即時曲線 · 目前顯示日報觀測';one('#humidity b').textContent='{{RH}}'.replace('濕度 ','');return;}
+    if(!x){one('#change85').textContent='';one('#pendingPlot').textContent='尚無即時曲線 · 目前顯示日報觀測';one('#humidity b').textContent=info.rh10.replace('濕度 ','');return;}
     const local=liveSnapshot.local;
     one('#localTemp').textContent=local&&local.station!==x.station&&localDay(local.t)===localDay(now)?'花壇站 · '+new Date(local.t+28800000).toISOString().slice(11,16)+'　'+local.temp.toFixed(1)+'°':'';
 
@@ -3977,14 +4291,17 @@ function bands61(items){
     const y=liveSnapshot.yesterday,change=+(x.temp-y).toFixed(1);
     const cmp=one('#compareDay');
     cmp.textContent=Number.isFinite(y)?'昨天同時 '+y.toFixed(1)+'° · '+(change===0?'氣溫相同':(change>0?'暖了 ':'涼了 ')+Math.abs(change)+'°'):'';
-    const span=one('#tempSpan');span.replaceChildren();
+    const span=one('#tempSpan'),spanKey=[today,x.low,x.high,x.temp].join('/');
+    if(span.dataset.range!==spanKey){
+    span.dataset.range=spanKey;span.replaceChildren();
     if(today&&x.low!=null&&x.high!=null){
       const bar=document.createElement('i');bar.style.setProperty('--position',(x.high===x.low?50:100*(x.temp-x.low)/(x.high-x.low))+'%');
       span.append('今日實測　'+x.low.toFixed(1)+'°',bar,x.high.toFixed(1)+'°');
     }else span.textContent='今日實測範圍待更新';
+    }
     const fmt=(v,u)=>v==null?'—':v+u;
     const labels=[fmt(x.rh,'%'),fmt(x.wind==null?null:Math.round(x.wind*3.6),' km/h'),fmt(today?x.rain:null,' mm')];
-    one('#metrics').querySelectorAll('b').forEach((el,i)=>el.textContent=labels[i]);
+    one('#metrics').querySelectorAll('b').forEach((el,i)=>{if(el.textContent!==labels[i])el.textContent=labels[i]});
     const feel=one('#feels');
     feel.textContent='體感待更新';
     if(x.rh!=null&&x.wind!=null){
@@ -3999,7 +4316,9 @@ function bands61(items){
     graph.hidden=h.length<2;
     one('#pendingPlot').hidden=!graph.hidden;
     one('#pendingPlot').textContent='等下一筆同站觀測，再畫出變化。';
-    if(!graph.hidden){
+    const historyKey=JSON.stringify([x.station,h]);
+    if(!graph.hidden&&graph.dataset.history!==historyKey){
+      graph.dataset.history=historyKey;
       const vals=h.map(p=>p[1]),min=Math.min(...vals)-.3,range=Math.max(...vals)-min+.3;
       const clock=t=>new Date(t+28800000).toISOString().slice(11,16);
       one('#curve').setAttribute('aria-label',x.name+'近三小時實測，'+h.map(p=>clock(p[0])+' '+p[1]+'度').join('，'));
@@ -4051,7 +4370,7 @@ function bands61(items){
     const val=x.temp.toFixed(1);
     const oldValue=degree.textContent,parts=val.split('.');
     const int=document.createElement('span'),dec=document.createElement('small'),sign=document.createElement('sup');
-    int.textContent=parts[0];dec.textContent='.'+parts[1];sign.textContent='°';degree.replaceChildren(int,dec,sign);
+    int.textContent=parts[0];dec.textContent='.'+parts[1];sign.textContent='°';if(oldValue!==val+'°'||!degree.querySelector('sup'))degree.replaceChildren(int,dec,sign);
     if(oldValue!==val+'°'&&!document.body.classList.contains('economy80')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       (oldValue.split('.')[0]===parts[0]?dec:degree).animate?.([{opacity:.72},{opacity:1}],200);
     }
@@ -4059,7 +4378,7 @@ function bands61(items){
     return true;
   }
   async function update(force=false){
-if(WL.isAway())return;
+if(WL.isAway()||WL.waiting())return;
     if(inflight)return inflight;
     if(!force&&Date.now()-checked<60000)return;
     const prior=obs;clearTimeout(update.hide);checked=Date.now();sync.disabled=true;note.textContent='查詢中…';
@@ -4228,6 +4547,9 @@ if(WL.isAway())return;
     windWarning=active.some(r=>r.label.includes('強風'));
     warn=!!(active.length||unverified||one('.gate-banner'));
     notice.classList.toggle('emergency',!!active.length||unverified);
+    const alertKey=JSON.stringify([active,a?.at,unverified,active.map(r=>r.start>now),localDay(now)]);
+    if(notice.dataset.warning!==alertKey){
+    notice.dataset.warning=alertKey;
     notice.replaceChildren();
     if(active.length){
       for(const r of active){
@@ -4239,11 +4561,13 @@ if(WL.isAway())return;
     if(!active.length||unverified)notice.append(make5('span',status));notice.append(link);notice.title=status;
     WL.severity80(notice,notice.textContent);
     WL.severity80(originalAlert,originalAlert?.textContent||'');
+    }
     if(fallback){
+      const status=notice.title,link=notice.querySelector('a');
       let foot=originalAlert.querySelector('.daily75');
       if(!foot){foot=document.createElement('small');foot.className='daily75';originalAlert.append(foot)}
       foot.textContent=' 日報警示 · '+status;
-      if(!originalAlert.querySelector('a'))foot.append(link.cloneNode(true))
+      if(link&&!originalAlert.querySelector('a'))foot.append(link.cloneNode(true))
     }
     const air=q?.value;
     airIndex=air&&now-air.t<2*hour5?air.aqi:undefined;
@@ -4259,6 +4583,9 @@ if(WL.isAway())return;
     const first=valid.find(Boolean);
     one('#period5').textContent=first?'花壇鄉 · 氣象署 '+when5(f.at)+' 查詢'+(f.error||disconnected||now-f.at>90*60000?'（先前預報）':''):'逐時預報待更新 · 請參考下方日報';
     const slots5=one('#slots5'); slots5.hidden=!first;
+    const hourKey=JSON.stringify([ahead,valid,ready&&f.value.rain]);
+    if(slots5.dataset.hours!==hourKey){
+    slots5.dataset.hours=hourKey;
     slots5.replaceChildren(...ahead.map((t,i)=>{
       const el=document.createElement('div'),v=valid[i];if(time5(t)==='00:00')el.className='mid75';
       el.append(make5('time',time5(t)),make5('b',v?v.temp+'°':'—'),make5('small',v?.feel!=null?'體感 '+v.feel+'°':'—'));
@@ -4267,6 +4594,7 @@ if(WL.isAway())return;
       return el;
     }));
     WL.trace90(slots5,WL.home,ahead.map(t=>ready?f.value.rain.find(r=>r.from<=t&&t<r.to)?.pop:null));
+    }
     one('#brief85').textContent=ready&&!f.error&&!disconnected&&now-f.at<90*60000?WL.summary85(f.value.rain,now):'';
     const bands=ready?f.value.rain.filter(r=>r.to>ahead[0]&&r.from<=ahead[5]):[];
     one('#rain5').innerHTML=first?WL.bands61(bands.map(r=>time5(r.from).slice(0,2)+'–'+time5(r.to).slice(0,2)+' 時 '+r.pop+'%')):'';
@@ -4288,9 +4616,9 @@ if(WL.isAway())return;
     head.textContent=m<rise?'今天的第一道光':late?'明天的第一道光':night?'今晚，慢一點':m>=sunset-60?'今天最後一抹陽光':m>=780?'留給自己的一段時間':'今天值得期待的一刻';
     if(t&&(night||m<rise)){
       const upcoming=m<rise||late;
-      t.textContent=upcoming?(m<rise?toClock(rise):'{{NEXT_RISE}}')+' 日出':toClock(sunset)+' 日落';
-      const until=m<rise?rise-m:1440-m+Number('{{NEXT_MIN}}');
-      t.dataset.wait=upcoming?'約 '+Math.floor(until/60)+' 小時 '+until%60+' 分鐘後':'明晨日出約 {{NEXT_RISE}}';
+      t.textContent=upcoming?(m<rise?toClock(rise):info.next10)+' 日出':toClock(sunset)+' 日落';
+      const until=m<rise?rise-m:1440-m+Number(info.min10);
+      t.dataset.wait=upcoming?'約 '+Math.floor(until/60)+' 小時 '+until%60+' 分鐘後':'明晨日出約 '+info.next10;
       t.parentElement.replaceChildren(t,unverified?'出門前，請先確認最新警示。':warn?'留意警示，今晚在屋裡聽一首喜歡的歌。':m<rise?'等天色慢慢亮起來，再開始今天。':late?'今天辛苦了，剩下的事明天再說。':'泡杯茶，讓一天慢慢收尾。');
     }
     const x=liveSnapshot?.current,usable=x&&Date.now()-x.t<40*60000;
@@ -4338,6 +4666,7 @@ if(!stale&&!warn&&!WL.isAway()&&WL.prefs.voice==='warm'){
 }
 if(WL.prefs.welcome&&WL.prefs.nick)one('#hello').textContent=WL.greeting();
 if(WL.prefs.voice==='brief'||WL.prefs.voice==='poet')words.textContent=WL.poem(WL.home,liveSnapshot?.current?.sky,liveSnapshot?.current?.temp);
+    if(!WL.isAway()){const line=WL.note10(WL.home,liveSnapshot?.current?.sky,warn);if(line){words.textContent=line.replace('，','，\n');words.style.whiteSpace='pre-line';one('#hello').textContent=WL.greeting()}}
     if(!WL.isAway())WL.letter90(WL.home,Date.now()-obs<1800000?liveSnapshot?.current?.sky:'');
     one('#week .wd')?.classList.toggle('today',!stale);
   }
@@ -4479,14 +4808,14 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
     let mid=chars.indexOf('，')+1;if(mid<2||mid>16||n-mid>16)mid=Math.ceil(n/2);
     return [chars.slice(0,mid).join(''),chars.slice(mid).join('')];
   }
-  async function special(ctx,w,h,mode,thumbOnly){
+  async function special(ctx,w,h,mode,thumbOnly,valid10){
     const dual=mode===1680,postal=mode===1500,pure=mode===0,lock=mode===2796,k=WL.active(),other=pair6.value;
     const own=WL.isAway()?WL.latest():(!liveSnapshot||Date.now()-obs>=2400000)?{temp:null,wx:'',source:'觀測待更新'}:{temp:parseFloat(degree.textContent),wx:liveSnapshot?.current?.sky||'',source:stamp.textContent};
-    const right=dual&&!thumbOnly?await WL.brief(other):{};
+    const right=dual&&!thumbOnly?await WL.brief(other):{};if(!valid10())return;
     const pale=['white','paper'].includes(document.documentElement.dataset.theme)&&!postal,ink=pale?'#faf7f1':'#10242e',paper=pale?'#143640':'#f7ecd7',gold=pale?'#795529':'#e3be82',font='"Noto Serif TC","Songti TC",serif';
     const text=(s,x,y,size,c=paper,max=w*.85)=>{ctx.font=size+'px '+font;ctx.fillStyle=c;ctx.textAlign='center';ctx.fillText(s,x,y,max)};
     const pic=async(id,wx,x,y,width,height)=>{
-      let im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(WL.scene(id,wx,height>width*.91,height/width).replace('translate(542 264)',height>width*1.65?'translate(490 264)':height>width*1.24?'translate(500 264)':'translate(542 264)').replace('xMidYMid slice','xMidYMax slice').replace('272 0 356 360',height>width*1.65?'365 0 170 360':'272 0 356 360').replace('translate(450 314) scale(0.63)',height>width*1.65?'translate(441 314) scale(0.51)':'translate(450 314) scale(0.63)').replace('translate(542 264)',height>width*1.65?'translate(490 264)':'translate(542 264)').replace('<svg ','<svg width="'+(thumbOnly?Math.ceil(width/12):width)+'" height="'+(thumbOnly?Math.ceil(height/12):height)+'" '));await im.decode();ctx.drawImage(im,x,y,width,height)
+      let im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(WL.scene(id,wx,height>width*.91,height/width).replace('translate(542 264)',height>width*1.65?'translate(490 264)':height>width*1.24?'translate(500 264)':'translate(542 264)').replace('xMidYMid slice','xMidYMax slice').replace('272 0 356 360',height>width*1.65?'365 0 170 360':'272 0 356 360').replace('translate(450 314) scale(0.63)',height>width*1.65?'translate(441 314) scale(0.51)':'translate(450 314) scale(0.63)').replace('translate(542 264)',height>width*1.65?'translate(490 264)':'translate(542 264)').replace('<svg ','<svg width="'+(thumbOnly?Math.ceil(width/12):width)+'" height="'+(thumbOnly?Math.ceil(height/12):height)+'" '));if(!valid10())return;await im.decode();if(valid10())ctx.drawImage(im,x,y,width,height);im.removeAttribute('src')
     };
     ctx.fillStyle=postal?paper:ink;ctx.fillRect(0,0,w,h);
     if(pure){await pic(k,own.wx,0,0,w,h);return}
@@ -4612,7 +4941,9 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
   const serial=String(1+(Date.parse(info.day)-start)/86400000).padStart(3,'0')+' / '+(Date.UTC(year+1,0,1)-start)/86400000;
   let previous='';
   const reset=()=>{file=null;share.hidden=save.hidden=preview.hidden=true;preview.removeAttribute('src');save.removeAttribute('href');if(previous)URL.revokeObjectURL(previous);previous=''};
-  post.addEventListener('close',()=>{version++;reset()});
+  post.addEventListener('close',()=>{if(post.open)return;version++;clearTimeout(writing);reset();
+    formats.forEach(btn=>btn.querySelector('i').style.backgroundImage='')
+  });
   function press90(canvas,mode){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  ctx.save();ctx.setTransform(1,0,0,1,0,0);
@@ -4653,12 +4984,12 @@ const share=one('#share');let file=null;const pair6=one('#pair6');
  ctx.restore()
 }
 
-function finish(canvas,request,mode){
+async function finish(canvas,request,mode){
     press90(canvas,mode);
     const jpg=one('#type5').value==='jpeg';
-    canvas.toBlob(blob=>{
-      if(request!==version)return;
-      if(!blob){status.textContent='請再試一次。';return}
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,jpg?'image/jpeg':'image/png',.9));
+    if(request!==version||!post.open)return;
+      if(!blob){status.textContent='請再試一次。';post.removeAttribute('aria-busy');return}
       save.download='WeatherLetters-'+WL.active()+'-'+WL.day(Date.now()).slice(0,10)+'-'+(mode||'landscape')+(jpg?'.jpg':'.png');
       file=blob;
       const lastURL=previous;
@@ -4670,6 +5001,7 @@ function finish(canvas,request,mode){
       const mini=document.createElement('canvas');mini.width=68;mini.height=Math.round(68*canvas.height/canvas.width);
       mini.getContext('2d').drawImage(canvas,0,0,mini.width,mini.height);
       thumb.style.backgroundImage='url('+mini.toDataURL('image/jpeg',.84)+')';
+      mini.width=mini.height=0;
       save.href=preview.src=previous;
       preview.hidden=save.hidden=one('#zoom5').hidden=false;
       save.textContent=jpg?'儲存 JPEG':'儲存 PNG';
@@ -4689,9 +5021,9 @@ function finish(canvas,request,mode){
         const imgFile=new File([blob],save.download,{type:blob.type});
         if(navigator.share&&navigator.canShare?.({files:[imgFile]})){file=imgFile;share.hidden=false}
       }catch{}
-    },jpg?'image/jpeg':'image/png',.9);
+
   }
-  let version=0;
+  let version=0,cardQueue10=Promise.resolve();
   async function renderCard(mode,thumbOnly=false){
     const request=thumbOnly?version:++version;
     if(!thumbOnly){
@@ -4707,23 +5039,38 @@ one('#write6').hidden=pureMode(mode);pair6.hidden=mode!==1680;
     const pure=mode===0,lock=pure||mode===2796,height=lock?2796:mode;
     if(!thumbOnly){
     save.hidden=true;
-    preview.style.opacity=previous?'.62':'1';
+    const cachedThumb=post.querySelector('[data-height="'+mode+'"] i').style.backgroundImage;
+    const thumbSrc=cachedThumb.match(/data:image[^"')]+/);
+    if(thumbSrc){preview.src=thumbSrc[0];preview.hidden=false}
+    else preview.hidden=true;
+    preview.style.opacity='.62';
     status.textContent='正在繪製今天的天空…';
     post.querySelectorAll('[data-height]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.height===mode)));
     }
+    const prior10=cardQueue10;
+    let done10,canvas;
+    if(!thumbOnly)cardQueue10=new Promise(resolve=>done10=resolve);
     try{
+      if(!thumbOnly){
+        await new Promise(r=>setTimeout(r,55));
+        if(request!==version||!post.open)return;
+        await prior10;
+        if(request!==version||!post.open)return;
+      }
       if(!thumbOnly&&!WL.isAway()&&!liveSnapshot)await update(true);
       if(request!==version||!post.open)return;
+      // Load postcard artwork
       const cardTemp=degree.textContent,cardStamp=stamp.textContent;
-      const canvas=document.createElement('canvas'), w=lock?1290:1080, h=height;
+      canvas=document.createElement('canvas');
+      const w=lock?1290:1080, h=height;
       const scale=thumbOnly?68/w:1;
       canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
       const ctx=canvas.getContext('2d'), dark=info.dark==='yes',blue=info.blue==='yes';
       ctx.scale(scale,scale);
 if(WL.isAway()||localDay(Date.now())!==info.day||mode===1500||mode===1680){
- await special(ctx,w,h,mode,thumbOnly);
+ await special(ctx,w,h,mode,thumbOnly,()=>request===version);
  if(request===version){
- if(!thumbOnly)finish(canvas,request,mode);else post.querySelector('[data-height="'+mode+'"] i').style.backgroundImage='url('+canvas.toDataURL('image/jpeg',.85)+')'
+ if(!thumbOnly)await finish(canvas,request,mode);else post.querySelector('[data-height="'+mode+'"] i').style.backgroundImage='url('+canvas.toDataURL('image/jpeg',.85)+')'
 }return
 }
       const base=getComputedStyle(b),field=base.getPropertyValue('--field').trim(),skyColor=base.getPropertyValue('--sky').trim();
@@ -4839,9 +5186,13 @@ if(one('#sign6').value.trim())label(one('#sign6').value.trim(),34,lock?2186:soci
       }
       if(request===version&&thumbOnly){
         post.querySelector('[data-height="'+mode+'"] i').style.backgroundImage='url('+canvas.toDataURL('image/jpeg',.85)+')';
-      }else if(request===version){finish(canvas,request,mode)}
+      }else if(request===version){await finish(canvas,request,mode)}
 
     }catch(error){if(request!==version||thumbOnly)return;post.removeAttribute('aria-busy');status.textContent='圖片未能完成，請再試一次。';console.error(error)}
+    finally{
+      if(canvas)canvas.width=canvas.height=0;
+      if(done10)done10(prior10)
+    }
   }
   const formats=Array.from(post.querySelectorAll('[data-height]'));
   formats.forEach(btn=>{
@@ -4910,10 +5261,14 @@ for(const s of ['#nick6','#welcome6','#voice6'])one(s).oninput=()=>{
 setInterval(()=>{if(!document.hidden&&theme5.value==='auto')applyTheme5()},60000);
 one('#widget6').onclick=()=>{one('#sizes').open=false;
  const d=document.createElement('dialog');d.id='instructions6';d.style='margin:auto;max-width:min(430px,92vw);border-radius:20px;padding:24px;background:#14282f;color:#f6ecd9;line-height:1.8';
- d.innerHTML='<button style="float:right;color:inherit;background:none;border:none;font-size:24px" aria-label="關閉">×</button><h2>iPhone 小工具</h2><p>'+WL.full(WL.active())+' · <a style="color:#e8c795" href="https://apps.apple.com/tw/app/scriptable/id1405459188" target="_blank" rel="noopener">安裝 Scriptable ↗</a></p><p>① 複製下方程式。開啟 Scriptable，按 ＋ 貼上，命名並執行一次。</p><p>② 長按主畫面，新增 Scriptable 小型或中型小工具。長按小工具 → 編輯小工具 → Script 選取剛才的名稱。</p><p>③ 點小工具可開啟本地區。更新時間依 iOS 安排。僅需開啟網路，不需定位或金鑰。</p><button style="background:#e6d1a5;color:#10252b;padding:12px;border-radius:10px">複製小工具程式</button>';
- const code="// 天氣來信 · Scriptable / small + medium\nconst code='PLACE6',town='TOWN6',baseURL='https://huatan-now.show11805.workers.dev/',now=Date.now(),hour=3600000\nconst widget=new ListWidget(),wide=config.widgetFamily==='medium'||!config.runsInWidget\nconst date=t=>new Date(t+8*hour).toISOString(),clock=t=>date(t).slice(11,16)\nconst fm=FileManager.local(),path=fm.joinPath(fm.documentsDirectory(),'weather-letters-'+code+'.json')\nconst fetchFeed=async route=>{try{const req=new Request(baseURL+route);req.timeoutInterval=9;return await req.loadJSON()}catch(e){return null}}\nlet entry,old=false\ntry{entry=JSON.parse(fm.readString(path))}catch(e){}\nif(!entry||now-entry.saved>29*60000){\n let value\n if(code==='10007080'){\n   const data=await fetchFeed('now'),x=data&&data.current\n   if(x&&typeof x.temp==='number'&&now-x.t<75*60000)value={temp:x.temp,sky:x.sky||'',label:x.name+'站',t:x.t,series:data.feeds?.forecast?.value?.hours||[]}\n }else{\n   const [o,s]=await Promise.all([fetchFeed('tw/obs/'+code),fetchFeed('tw/short/'+code)])\n   const x=o?.data,t=Date.parse(x?.ObsTime?.DateTime),temp=Number(x?.WeatherElement?.AirTemperature)\n   const rows=n=>s?.data?.find(e=>e.ElementName===n)?.Time||[]\n   const series=rows('溫度').map(a=>({t:Date.parse(a.DataTime),temp:Number(a.ElementValue[0].Temperature)})).filter(a=>a.temp>-45&&a.temp<65)\n   const pt=series.find(a=>a.t<=now&&a.t>now-hour)\n   const sky=rows('天氣現象').find(a=>Date.parse(a.StartTime)<=now&&Date.parse(a.EndTime)>now)?.ElementValue[0].Weather||''\n   if(temp>-45&&temp<65&&t<=now&&now-t<75*60000)value={temp,sky,label:x.StationName+'站',t,series}\n   else if(pt)value={...pt,sky,label:'整點預報',series}\n }\n if(value){entry={...value,saved:now};try{fm.writeString(path,JSON.stringify(entry))}catch(e){}}\n else old=true\n}\nconst h=Number(clock(now).slice(0,2)),night=h<6||h>=18,gradient=new LinearGradient()\nconst lightMode=LIGHT6\ngradient.colors=lightMode?['#FFFFFF','#DFEAE9'].map(x=>new Color(x)):(night?['#132138','#244746']:['#295761','#57746B']).map(x=>new Color(x))\ngradient.locations=[0,1];widget.backgroundGradient=gradient;widget.setPadding(13,14,13,14)\nwidget.url='https://show11805.github.io/huatan-weather/?place='+code+'&share=1'\nwidget.refreshAfterDate=new Date(now+30*60000)\nfunction line(s,size,c='#FFF4DE',bold=false){\n const l=widget.addText(s);l.font=bold?Font.semiboldSystemFont(size):Font.systemFont(size);l.textColor=new Color(lightMode?(c===\"#FFE0A9\"?\"#785020\":\"#153844\"):c);l.lineLimit=1;l.minimumScaleFactor=.65\n}\nline((night?'☾':'☀')+'  天氣來信　'+town,13,'#FFE0A9',true)\nwidget.addSpacer()\nif(entry&&now-entry.t<6*hour){\n line(entry.temp+'°  '+entry.sky,wide?30:25)\n line((old||now-entry.t>75*60000?'舊資料 · ':'')+entry.label+' '+clock(entry.t),12)\n if(wide){const next=entry.series.filter(v=>v.t>now).slice(0,4);if(next.length)line(next.map(v=>clock(v.t).slice(0,2)+'時 '+v.temp+'°').join('　'),12)}\n}else line('資料待更新',16)\nwidget.addSpacer()\nline(night?'晚安，今天也辛苦了。':'把今天的天空，寄給你。',12,'#FFE0A9')\nif(config.runsInWidget)Script.setWidget(widget)\nelse await widget.presentMedium()\nScript.complete()\n" .replace('LIGHT6',String(['white','paper'].includes(document.documentElement.dataset.theme))).replace('PLACE6',WL.active()).replace('TOWN6',WL.places[WL.active()][1]);
+ d.innerHTML='<button style="float:right;color:inherit;background:none;border:none;font-size:24px" aria-label="關閉">×</button><h2 tabindex="-1" autofocus>iPhone 小工具</h2><p>預設地點 · '+WL.full(WL.prefs.base)+'</p><p>① <a href="https://apps.apple.com/tw/app/scriptable/id1405459188" target="_blank" rel="noopener" style="color:inherit">安裝 Scriptable</a>，複製下方程式，新增或覆蓋原有腳本，命名為「天氣來信」並執行一次。</p><p>② 在主畫面加入小型或中型 Scriptable 小工具，編輯小工具並選「天氣來信」。</p><p>③ 以後改預設地點時，點「同步到小工具」並允許開啟 Scriptable。只傳送地點代碼，不傳座標。小工具更新時間由 iOS 安排。</p><label style="display:flex;gap:10px;align-items:center;padding:10px 0"><input type="checkbox" id="autoWidget10">更改預設地點時開啟 Scriptable 同步</label><a class="send10" href="'+WL.widgetLink10(WL.prefs.base)+'">同步到小工具</a><button style="background:#e6d1a5;color:#10252b;padding:12px;border-radius:10px;margin-top:12px">複製小工具程式</button>';
+ const code="// 天氣來信 · Scriptable / small + medium\nconst towns=TOWNS10,initial='PLACE6'\nconst local=FileManager.local(),pref=local.joinPath(local.documentsDirectory(),'weather-letters-town10.json')\nlet code=initial\ntry{const record=JSON.parse(local.readString(pref));if(record.initial===initial&&Object.hasOwnProperty.call(towns,record.code))code=record.code}catch(e){}\nconst incoming=args.queryParameters?.place\nif(!config.runsInWidget&&typeof incoming==='string'&&Object.hasOwnProperty.call(towns,incoming)){\n local.writeString(pref,JSON.stringify({initial,code:incoming}));code=incoming\n}\nconst town=towns[code],baseURL='https://huatan-now.show11805.workers.dev/',now=Date.now(),hour=3600000\nconst widget=new ListWidget(),wide=config.widgetFamily==='medium'||!config.runsInWidget\nconst date=t=>new Date(t+8*hour).toISOString(),clock=t=>date(t).slice(11,16)\nconst fm=FileManager.local(),path=fm.joinPath(fm.documentsDirectory(),'weather-letters-'+code+'.json')\nconst fetchFeed=async route=>{try{const req=new Request(baseURL+route);req.timeoutInterval=9;return await req.loadJSON()}catch(e){return null}}\nlet entry,old=false\ntry{entry=JSON.parse(fm.readString(path))}catch(e){}\nif(!entry||now-entry.saved>29*60000){\n let value\n if(code==='10007080'){\n   const data=await fetchFeed('now'),x=data&&data.current\n   if(x&&typeof x.temp==='number'&&now-x.t<75*60000)value={temp:x.temp,sky:x.sky||'',label:x.name+'站',t:x.t,series:data.feeds?.forecast?.value?.hours||[]}\n }else{\n   const [o,s]=await Promise.all([fetchFeed('tw/obs/'+code),fetchFeed('tw/short/'+code)])\n   const x=o?.data,t=Date.parse(x?.ObsTime?.DateTime),temp=Number(x?.WeatherElement?.AirTemperature)\n   const rows=n=>s?.data?.find(e=>e.ElementName===n)?.Time||[]\n   const series=rows('溫度').map(a=>({t:Date.parse(a.DataTime),temp:Number(a.ElementValue[0].Temperature)})).filter(a=>a.temp>-45&&a.temp<65)\n   const pt=series.find(a=>a.t<=now&&a.t>now-hour)\n   const sky=rows('天氣現象').find(a=>Date.parse(a.StartTime)<=now&&Date.parse(a.EndTime)>now)?.ElementValue[0].Weather||''\n   if(temp>-45&&temp<65&&t<=now&&now-t<75*60000)value={temp,sky,label:x.StationName+'站',t,series}\n   else if(pt)value={...pt,sky,label:'整點預報',series}\n }\n if(value){entry={...value,saved:now};try{fm.writeString(path,JSON.stringify(entry))}catch(e){}}\n else old=true\n}\nconst h=Number(clock(now).slice(0,2)),night=h<6||h>=18,gradient=new LinearGradient()\nconst lightMode=LIGHT6\ngradient.colors=lightMode?['#FFFFFF','#DFEAE9'].map(x=>new Color(x)):(night?['#132138','#244746']:['#295761','#57746B']).map(x=>new Color(x))\ngradient.locations=[0,1];widget.backgroundGradient=gradient;widget.setPadding(13,14,13,14)\nwidget.url='https://show11805.github.io/huatan-weather/?place='+code+'&share=1'\nwidget.refreshAfterDate=new Date(now+30*60000)\nfunction line(s,size,c='#FFF4DE',bold=false){\n const l=widget.addText(s);l.font=bold?Font.semiboldSystemFont(size):Font.systemFont(size);l.textColor=new Color(lightMode?(c===\"#FFE0A9\"?\"#785020\":\"#153844\"):c);l.lineLimit=1;l.minimumScaleFactor=.65\n}\nline((night?'☾':'☀')+'  天氣來信　'+town,13,'#FFE0A9',true)\nwidget.addSpacer()\nif(entry&&now-entry.t<6*hour){\n line(entry.temp+'°  '+entry.sky,wide?30:25)\n line((old||now-entry.t>75*60000?'舊資料 · ':'')+entry.label+' '+clock(entry.t),12)\n if(wide){const next=entry.series.filter(v=>v.t>now).slice(0,4);if(next.length)line(next.map(v=>clock(v.t).slice(0,2)+'時 '+v.temp+'°').join('　'),12)}\n}else line('資料待更新',16)\nwidget.addSpacer()\nline(night?'晚安，今天也辛苦了。':'把今天的天空，寄給你。',12,'#FFE0A9')\nif(config.runsInWidget)Script.setWidget(widget)\nelse await widget.presentMedium()\nScript.complete()\n" .replace('LIGHT6',String(['white','paper'].includes(document.documentElement.dataset.theme))).replace('PLACE6',WL.prefs.base).replace('TOWNS10',JSON.stringify(Object.fromEntries(WL.ids.map(k=>[k,WL.places[k][1]]))));
  document.body.append(d);d.showModal();d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();
- d.lastChild.onclick=async e=>{let btn=e.currentTarget;try{await navigator.clipboard.writeText(code);btn.textContent='已複製'}catch{let t=document.createElement('textarea');d.append(t);t.value=code;t.select()}};
+ const auto=d.querySelector('#autoWidget10');
+ try{auto.checked=localStorage.getItem('letters.autoWidget10')==='true'}catch{}
+ auto.onchange=()=>{try{localStorage.setItem('letters.autoWidget10',String(auto.checked))}catch{auto.checked=false}};
+ d.lastChild.onclick=async e=>{try{localStorage.setItem('letters.widget10','true')}catch{}
+ document.querySelectorAll('.send10').forEach(a=>a.hidden=false);let btn=e.currentTarget;try{await navigator.clipboard.writeText(code);btn.textContent='已複製'}catch{let t=document.createElement('textarea');d.append(t);t.value=code;t.select()}};
 };
   preview.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();preview.click()}};
   one('#lockInfo').onchange=()=>renderCard(2796);

@@ -6,6 +6,8 @@ on:
     paths:
       - "out/report.html"
       - "manifest.webmanifest"
+      - "export_pages.py"
+      - "offline.js"
       - "icon.svg"
       - "icon-*.png"
       - "apple-touch-icon.png"
@@ -42,7 +44,7 @@ jobs:
       - name: Prepare static mobile site
         run: |
           mkdir -p _site
-          cp out/report.html _site/index.html
+          python3 -I export_pages.py _site
           if [ -f manifest.webmanifest ]; then cp manifest.webmanifest _site/; fi
           if [ -f icon.svg ]; then cp icon.svg _site/; fi
           cp favicon.ico apple-touch-icon.png icon-192.png icon-512.png _site/
