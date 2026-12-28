@@ -1,4 +1,5 @@
 name: Forecast verification
+run-name: ${{ inputs.cf_slot || github.workflow }}
 on:
   schedule:
     - cron: '30 19,1 * * *'
@@ -7,6 +8,11 @@ on:
     branches: [main]
     paths: ['.github/workflows/verify225.yml', 'private19/*225.mjs','private19/catalog225.json']
   workflow_dispatch:
+    inputs:
+      cf_slot:
+        description: Cloudflare UTC slot (leave empty for manual runs)
+        required: false
+        type: string
 permissions:
   contents: read
   id-token: write
@@ -14,8 +20,42 @@ concurrency:
   group: forecast-verification
   cancel-in-progress: false
 jobs:
+  clock_guard:
+    if: github.event_name == 'schedule'
+    permissions:
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      covered: ${{ steps.check.outputs.covered }}
+    steps:
+      - id: check
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+        shell: python
+        run: |
+          import datetime as dt, json, os, subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'+path],timeout=25))
+          def matches(f,v):
+              return any(p=='*' or int(p.split('-')[0])<=v<=int(p.split('-')[-1]) for p in f.split(','))
+          def slot(t):
+              for m in range(1440):
+                  d=t-dt.timedelta(minutes=m)
+                  if all(matches(f,v) for f,v in zip(os.environ['CRON'].split(),[d.minute,d.hour,d.day,d.month,d.isoweekday()%7])):
+                      return d.strftime('CF %Y-%m-%dT%H:%MZ')
+          created=api('runs/'+os.environ['GITHUB_RUN_ID'])['created_at']
+          key=slot(dt.datetime.fromisoformat(created.replace('Z','+00:00')))
+          runs=api('workflows/verify225.yml/runs?event=workflow_dispatch&branch=main&per_page=50')['workflow_runs']
+          if key and any(r['display_title']==key and r['conclusion']=='success' for r in runs):
+              print('Primary succeeded:',key)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('covered=yes',file=f)
   verify:
-    if: github.ref == 'refs/heads/main'
+    needs: clock_guard
+    if: >-
+      !cancelled() && needs.clock_guard.outputs.covered != 'yes' && (github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,5 +67,5 @@ jobs:
           node-version: '24'
       - run: node private19/job225.mjs
         env:
-          BULLETIN_ONLY: ${{ github.event.schedule == '25 9,21 * * *' }}
+          BULLETIN_ONLY: ${{ github.event.schedule == '25 9,21 * * *' || endsWith(inputs.cf_slot, ':25Z') }}
           CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
