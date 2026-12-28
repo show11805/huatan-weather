@@ -85,3 +85,23 @@ for(const h of [0,5,9,12,15,17,19,21])for(const t of [9,16,18,19.9,20,23,26,27,3
  n28++
 }
 console.log('PASS',n28,'future weather combinations')
+
+const night282=now+8*H
+const make282=(pop,from,at=night282)=>turns([{t:at+H,temp:18}], [{from,to:from+3*H,pop}],at,'10007010',{t:at,temp:23},[])
+for(const pop of [49,50,51,60,69,70,90]){
+ const same=make282(pop,night282+H),tom=make282(pop,night282+4*H)
+ assert.equal(same[0]==='rain',pop>=70)
+ for(const c of [same,tom]){
+  assert.equal(c.join('').includes('帶把傘'),pop>50)
+  assert.equal(c.join('').includes('摺疊傘'),pop===50)
+ }
+ if(pop>=50){
+  assert.match(same.join(''),/21:00–午夜/)
+  assert.match(tom.join(''),/明天凌晨 00:00–03:00/)
+  assert.doesNotMatch(tom[5],/今天|外套/)
+  assert.equal(tom[0]==='rain',pop>=70)
+ }
+}
+assert.doesNotMatch(make282(90,night282-3*H).join(''),/傘/)
+assert.doesNotMatch(make282(90,night282+9*H).join(''),/傘/)
+console.log('PASS rain thresholds, midnight, expiry and horizon')

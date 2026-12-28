@@ -55,8 +55,8 @@
    if(!old?.t||!old.p||card?.[0]==='storm')return card
    const {t,p}=pair.data
    const time=x=>(Math.floor((x+8*H)/(24*H))>Math.floor((now+8*H)/(24*H))?'明天':'')+new Date(x+8*H).toISOString().slice(11,16)
-   const wet=Object.keys(p).map(Number).filter(x=>x+3*H>now&&x<now+9*H&&p[x]>=50).sort((a,b)=>Number(p[b]>=70)-Number(p[a]>=70)||a-b)
-   const w=wet[0],rainUp=Number.isFinite(old.p[w])&&p[w]-old.p[w]>=30
+   const wet=rain282(rain,now),w=wet?.from
+   const rainUp=wet&&p[w]===wet.pop&&Number.isFinite(old.p[w])&&p[w]-old.p[w]>=30
    const times=Object.keys(t).map(Number).filter(x=>x>now&&x<=now+24*H&&Number.isFinite(old.t[x])).sort((a,b)=>a-b)
    const changed=times.find(x=>Math.abs(t[x]-old.t[x])>=3)
    const onset=values=>times.find(x=>times.some(y=>y<x&&x-y<=6*H&&values[y]-values[x]>=4.5&&
@@ -71,8 +71,8 @@
    }
    if(card&&/低約|高約|小叮嚀/.test(card[1])&&card[3]?.startsWith('現在'))return card
    if(card&&/低約|高約/.test(card[1])){
-     if(rainUp)return [...card.slice(0,5),rainNote+'，傘帶著喔。']
-     if(wet.length||!note)return card
+     if(rainUp&&!wet.next)return [...card.slice(0,5),wet.span+' '+rainNote+'\n'+(parseFloat(card[4])<23?wet.gear:wet.advice)]
+     if(wet||!note)return card
      const down=card[1].includes('低約')
      if(sooner&&down)return [...card.slice(0,5),note+'。']
      if(!changed||t[changed]>=34||down!==(t[changed]<old.t[changed]))return card
@@ -81,5 +81,5 @@
    if(!note)return card
    const x=sooner?early:changed,up=t[x]>old.t[x]
    return [up?'warm':'cold','天氣有變化',note,sooner?time(x)+' 約':'最新預報約',t[x]+'°C',
-     wet.length?'傘帶著喔，回家那段路別淋濕了。':care273(t[x])]
+     wet&&!wet.next?wet.note+'\n'+wet.advice:care273(t[x])]
  }

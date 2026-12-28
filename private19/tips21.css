@@ -87,3 +87,4 @@
 .memo21.rain .idea{font-size:clamp(16px,4.6vw,21px);margin:8px 0 0}
 @media(min-width:851px){.memo21.rain .say{max-width:13em}.memo21.rain .painting{width:16%}}
 @media(max-width:850px){.memo21.rain .painting{width:33%;align-items:flex-start;padding-top:14px}.memo21.rain .say{max-width:92%}}
+.memo21 .say span{white-space:pre-line;text-wrap:balance}

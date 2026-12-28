@@ -63,17 +63,10 @@
  function turns24(rows,rain,now,k,current,alerts,baseCard,official){
    if(baseCard?.[0]==='storm')return baseCard
    const today=Math.floor((now+8*H)/(24*H)),mid=today*24*H-8*H,h=(now-mid)/H
-   const choose=a=>a[(today+Number(k))%a.length]
    const clock=n=>(n<5?'凌晨':n<11?'早上':n<13?'中午':n<17?'下午':n<19?'傍晚':'晚上')+(n%12||12)+'點'
-   const periods=(Array.isArray(rain)?rain:[]).filter(p=>Number.isFinite(p?.from)&&Number.isFinite(p.to)&&p.to-p.from===3*H&&p.from%H===0&&p.pop>=50&&p.pop<=100&&Number.isFinite(p.pop)&&p.to>now&&p.from<now+9*H).sort((a,b)=>a.from-b.from)
-   const wet=periods.find(p=>p.pop>=70)||periods[0]
+   const wet=rain282(rain,now)
    const guarded=alerts.some(a=>a.start<=now&&a.end>now&&/風|雨|低溫/.test(a.label))
-   let rainCard
-   if(wet){
-     const start=(wet.from-mid)/H,end=start+3
-     const span=(start>=24?'明天':'')+clock(start%24)+'到'+(end===24?'午夜':(end%12||12)+'點')
-     rainCard=['rain','帶傘小提醒',span,'降雨機率',Math.round(wet.pop)+'%',choose(['折傘放包包裡，臨時下雨也方便。','今天出門，順手把傘帶上吧。','包包裡留個位置給折傘吧。'])]
-   }
+   const rainCard=wet&&['rain','降雨小提醒',wet.span,'降雨機率',wet.pop+'%',wet.advice]
    const list=rows.filter(x=>Number.isFinite(x?.temp)&&x.temp>=-40&&x.temp<=55&&Number.isFinite(x.t)&&x.t%H===0&&x.t>=mid&&x.t<mid+24*H).sort((a,b)=>a.t-b.t)
    const hour=t=>(t-mid)/H
    const reading=Number.isFinite(current?.t)&&now>=current.t&&now-current.t<30*60000&&Number.isFinite(current.temp)&&current.temp>=-40&&current.temp<=55?current:null
@@ -115,14 +108,23 @@
      card=[warm?'warm':'cold',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
    if(official&&baseCard?.[1]?.includes('氣象署')){
-     if(wet?.pop>=70){rainCard[1]='氣象署 · '+official;rainCard[5]='傘和保暖外套，出門一起帶上吧。';return rainCard}
-     return wet?[...baseCard.slice(0,5),'外套和折傘，出門一起帶上吧。']:baseCard
+     if(wet?.pop>=70){
+       rainCard[1]='氣象署 · '+official
+       rainCard[5]='帶把傘，保暖外套也別忘了。'
+       return rainCard
+     }
+     if(!wet||wet.next!==baseCard[2].startsWith('明天'))return baseCard
+     return [...baseCard.slice(0,5),wet.note+'\n'+wet.gear]
    }
    if(wet?.pop>=70||wet&&!card){
-     if(drop24)rainCard[5]=drop24+'，'+(change.to.temp>=23?'折傘帶著吧。':change.to.temp<=16?'傘和厚外套一起帶吧。':'折傘和外套一起帶吧。')
+     if(drop24&&wet.next)rainCard[5]=(drop24.startsWith('現在')?drop24:'今晚'+drop24.replace(/^晚上/,''))+'。\n'+(wet.pop>50?'明天出門帶把傘喔。':'摺疊傘可以先放包包裡。')
+     if(drop24&&!wet.next)rainCard[5]=drop24+'。\n'+(change.to.temp>=23?wet.advice:wet.gear)
      return rainCard
    }
-   if(wet&&card)card[5]=change.to.temp<23?'折傘和外套，今天都用得上。':'也有機會下雨，折傘帶著吧。'
+   if(wet&&card){
+     if(wet.next)return [...card.slice(0,5),wet.note+'\n'+wet.advice]
+     card[5]=wet.note+'\n'+(change.to.temp<23?wet.gear:wet.advice)
+   }
    return card||baseCard
  }
 
@@ -141,6 +143,18 @@
    if(t>=23)return chilly?'薄外套帶著，怕涼就披上。':'穿件輕便的衣服就很舒服。'
    if(t<16||chilly)return '怕冷的話，帶件厚一點的外套喔。'
    return t<20?'風一吹，外套穿著舒服些。':'薄外套放包包裡，怕涼就披上。'
+ }
+ function rain282(rain,now){
+   const midnight=Math.floor((now+8*H)/(24*H))*24*H-8*H
+   const list=(Array.isArray(rain)?rain:[]).filter(x=>Number.isFinite(x?.from)&&x.from%H===0&&x.to-x.from===3*H&&x.to>now&&x.from<now+9*H&&Number.isFinite(x.pop)&&x.pop>=50&&x.pop<=100).sort((a,b)=>a.from-b.from)
+   if(!list.length)return null
+   const {from,to,pop}=list.find(x=>x.pop>=70)||list[0]
+   const next=from>=midnight+24*H
+   const clock=t=>new Date(t+8*H).toISOString().slice(11,16)
+   const span=(next?(from<midnight+29*H?'明天凌晨 ':from<midnight+35*H?'明早 ':'明天 '):'')+clock(from)+'–'+(to===midnight+24*H?'午夜':(to>midnight+24*H&&!next?'明天 ':'')+clock(to))
+   const advice=pop>50?'出門帶把傘喔。':'摺疊傘可以先放包包裡。'
+   const gear=pop>50?'帶把傘，外套也別忘了喔。':'摺疊傘和外套，先帶著喔。'
+   return {from,pop,next,span,advice,gear,note:span+(next?' 降雨 ':' 降雨機率 ')+pop+'%'}
  }
  function salutation274(text,heading){
    const hello=/夜深了|早安|早呀|早啊|上午好|午安|下午好|傍晚好|傍晚了|向晚了|晚上好|晚安/
