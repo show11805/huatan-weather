@@ -198,6 +198,42 @@ from private19.stability23 import tune23
 page=tune23(page)
 from private19.flow24 import tune24
 page=tune24(page)
+page=re.sub(r'<details class="plain"><summary>(?:本週高低溫與降雨摘要|一週天氣概況)</summary>.*?</details>', '', page,flags=re.S)
+update('</head>','<style>'+(here/'letter25.css').read_text('utf8')+'</style></head>')
+update('<div class="vista">','<div id="mail25"><button type="button" id="read25" aria-haspopup="dialog"></button><button id="later25" type="button" aria-label="收起本期提醒" hidden>×</button></div><div class="vista">')
+update('<div class="cardTitle">風景郵局', '<button type="button" id="postal25">本週天氣來信</button><div class="cardTitle">風景郵局')
+update('<dialog id="post"', '<dialog id="letter25" aria-labelledby="heading25"><div class="strip25">天氣來信<button type="button" id="close25" autofocus aria-label="關閉週報">×</button></div><article tabindex="-1" id="body25"></article></dialog><dialog id="post"')
+update(' function init(){', (here/'letter25.js').read_text('utf8')+'\n function init(){\n   letter25()')
+
+update("   const prior=$('view6'),same=", "   $('mail25').remove()\n   const prior=$('view6'),same=")
+update("   refresh80();severity80(", "   $('view6').before($('mail25')||mailNode25)\n   refresh80();severity80(")
+update("   $('area6').replaceChildren(prev.fragment)", "   $('area6').replaceChildren(prev.fragment);$('view6').before(mailNode25)")
+update("   if(isAway())park95();", "   $('local6').querySelector('.vista').before(mailNode25);if(isAway())park95();")
+update("   $('mail25').remove()", "   if(mailNode25.parentNode===$('area6'))mailNode25.remove()")
+# Three choices per weekday and time slot. Keep the existing holiday and weather priority.
+import json
+gentle25=[
+ '早呀，昨晚睡得好嗎？|早安，今天也順順的喔。|早安，星期三了耶。|早安，願你今天一路都順順的。|星期五早安，這週辛苦啦。|新的一週，想先跟你說聲早。|早呀，今天出門還順嗎？|早安，今天還想再賴床一下嗎？|早呀，今天也替你加油喔。|早安，明天可以多睡一會兒啦。|早安，今天慢慢來就好。|早呀，希望你一路都是綠燈。|早安，今天也加油喔。|早呀，昨晚有睡飽嗎？|星期五啦，早安呀。',
+ '忙了一上午，辛苦啦。|午安，忙完一輪了嗎？|午安，今天還順利嗎？|中午啦，有空坐一下了嗎？|午安，這週辛苦你了。|午安，早上還好嗎？|中午啦，終於能喘口氣了。|忙了一個早上，辛苦了。|午安，今天也替你加油。|星期五的午休，特別舒服呢。|午安，今天過得怎麼樣？|上午辛苦啦，午休愉快。|午安，有空瞇一下嗎？|轉眼就中午了，上午還順嗎？|這禮拜快過完啦，辛苦了。',
+ '下午了，今天還順嗎？|這時間最容易想睡了。|下午好，今天過得還好嗎？|忙到現在，辛苦你啦。|週末快到了，今天還順利嗎？|星期一過一半啦，辛苦了。|下午啦，想不想喝杯茶？|這會兒，好適合靠著椅背歇一下。|下午了，今天過得真快。|星期五下午啦，辛苦了。|下午了，還好嗎？|這個下午，慢慢來也好。|週三下午啦，這週過一半了。|明天就星期五了耶。|快週末了，想好怎麼休息了嗎？',
+ '今天辛苦啦，路上慢慢來。|傍晚了，準備回家了嗎？|今天還順利嗎？回家路上小心喔。|忙了一天，辛苦你了。|星期五啦，這週辛苦了。|傍晚了，今天過得怎麼樣？|辛苦啦，希望你回家一路綠燈。|天快暗了，回家路上慢慢走。|今天也辛苦了，快到家了嗎？|週末到了，今晚可以慢慢來。|這一天過得還好嗎？|傍晚啦，今天還順嗎？|忙完啦？路上小心喔。|傍晚了，回家一路順風喔。|這週辛苦你了，回家路上小心。',
+ '晚安，今天辛苦你了。|晚上好，到家了嗎？|今天過得怎麼樣？|晚安，今晚睡個好覺喔。|這週辛苦啦，今晚慢慢過。|晚上了，終於能窩在沙發上啦。|今天過得還好嗎？晚安。|晚安，今天也辛苦了。|今晚過得還好嗎？|週末的晚上，終於可以放鬆啦。|晚安，今天還順利嗎？|今天辛苦啦，晚安。|晚上好，今天辛苦啦。|忙了一天，終於回到家了嗎？|晚安，明早可以多睡一會兒了。'
+]
+lines25=[x.split('|') for x in gentle25]
+assert all(len(row)==15 for row in lines25)
+for var,rows in [('work12',[r[:10] for r in lines25]),('daily14',[r[10:] for r in lines25]),("'工作地點':",[r[:3] for r in lines25])]:
+    marker=var if var.endswith(':') else 'const '+var+'='
+    begin=page.index('[',page.index(marker)+len(marker))
+    end=page.index(']]',begin)+2 if var.endswith(':') else page.index('\n]',begin)+2
+    page=page[:begin]+json.dumps(rows,ensure_ascii=False)+page[end:]
+for old,new in {
+ '週末傍晚，冰箱還有什麼菜？':'週末傍晚，時間過得好快。','初四，冰箱還有多少年菜？':'初四啦，這幾天睡得好嗎？','初四啦，瓜子還剩多少？':'初四早安，年假過得好嗎？',
+ '今天吃什麼菜？':'今天過得還好嗎？','下午了，冰箱還有水果嗎？':'下午好，今天還悠閒嗎？','家裡還有餅乾嗎？':'今天還好嗎？','中午啦，家裡有煮嗎？':'中午啦，今天過得還好嗎？','冰箱裡的涼茶，剛好可以裝一壺。':'天氣熱，帶瓶涼的在路上喝吧。',
+ '週一早安，今天上班加油！':'早安，希望你今天一路順順的。','週一早安，上班加油！':'早安，今天也替你加油。','今天上班也加油！':'今天也替你加油喔。','上班前，':'早上呀，','上班路上':'出門路上','上班外套':'出門外套','上班帶瓶水':'出門帶瓶水',
+ '明天要上班了，鬧鐘設好就早點睡吧。':'明早要早起，今晚好好睡喔。','明早要上班，東西放好就歇著吧。':'明早要早起，晚安啦。','明天上班要帶的，睡前放門口就好。':'明早要早起，鬧鐘有設好嗎？',"cue.includes('上班')":"cue.includes('明早要早起')",
+ '下班回家，':'回家的時候，','下班遇到雨':'回家遇到雨','下班了，別把傘留在公司喔。':'要回家啦？傘也帶上喔。','下班風涼':'傍晚風涼','下班帶把傘':'回家帶把傘','下班了嗎？':'到家了嗎？','今天工作還順嗎？':'今天過得還順嗎？','先把手邊的忙完，雨大就晚點走。':'雨大了，等小一點再走吧。','星期五啦，晚上吃什麼？':'星期五啦，這週辛苦你了。'
+}.items():
+    page=page.replace(old,new)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')

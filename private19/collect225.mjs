@@ -30,17 +30,27 @@ async function pool(items,n,fn){
  }}))
 }
 const cwa=async path=>(await get('https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+path,{headers:{Authorization:process.env.CWA_API_KEY}})).records
-export async function collect(keys,d,all=false){
+const weekFields='最高溫度,最低溫度,12小時降雨機率,天氣現象'
+async function weeklyCounty(i){
+ const r=await cwa('F-D0047-'+String(i*4+3).padStart(3,'0')+'?ElementName='+encodeURIComponent(weekFields))
+ return r.Locations[0].Location
+}
+export async function allWeeks(){
+ const out={}
+ await pool(cities.map((_,i)=>i),3,async i=>{for(const t of await weeklyCounty(i))out[t.Geocode]=t})
+ return out
+}
+export async function collect(keys,d,all=false,withWeek=false){
  const data={},stations={},history={},obs={},short={},week={},models={},met={},elev={}
  const raw=await get('https://codis.cwa.gov.tw/api/station_list').catch(()=>({data:[]}))
  for(const group of raw.data)for(const st of group.item)if(!st.stationEndDate)history[st.stationID]=group.stationAttribute==='auto'?'auto_C0':group.stationAttribute
  const counties=all?cities.map((_,i)=>i):[...new Set(keys.map(k=>places[k][0]))]
- const jobs=['O-A0001-001','O-A0003-001',...counties.flatMap(i=>[i*4+1,i*4+3])]
+ const jobs=['O-A0001-001','O-A0003-001',...counties.flatMap(i=>[i*4+1,i*4+3]),...(withWeek?cities.map((_,i)=>i).filter(i=>!counties.includes(i)).map(i=>i*4+3):[])]
  await pool(jobs,3,async n=>{
   if(typeof n==='string'){
    const j=await cwa(n);for(const s of j.Station)if(s.StationId&&s.GeoInfo)stations[s.StationId]=s;return
   }
-  const w=n%4===3,r=await cwa('F-D0047-'+String(n).padStart(3,'0')+'?ElementName='+encodeURIComponent(w?'最高溫度,最低溫度':'溫度,3小時降雨機率'))
+  const w=n%4===3,r=await cwa('F-D0047-'+String(n).padStart(3,'0')+'?ElementName='+encodeURIComponent(w?weekFields:'溫度,3小時降雨機率'))
   for(const t of r.Locations[0].Location)(w?week:short)[t.Geocode]=t
  })
  const coords=k=>k==='10007080'?[24.025,120.537]:places[k].slice(2,4)
@@ -99,9 +109,9 @@ export async function collect(keys,d,all=false){
  })
  const saved=Date.now()
  const ok=Object.values(data).filter(a=>a.h.some((v,i)=>at(d)+i*H>saved&&v.every(Number.isFinite))).length
- const audit={towns:Object.keys(places).length,short:Object.keys(places).filter(k=>short[k]?.WeatherElement.some(e=>e.ElementName==='溫度'&&e.Time.some(x=>Date.parse(x.DataTime)>saved&&num(x.ElementValue[0].Temperature)!=null))).length,week:Object.keys(places).filter(k=>week[k]?.WeatherElement.length===2&&week[k].WeatherElement.every(e=>e.Time.some(x=>Date.parse(x.StartTime)>saved))).length,ok,obs:Object.values(obs).filter(a=>Object.keys(a.v).length).length}
+ const audit={towns:Object.keys(places).length,short:Object.keys(places).filter(k=>short[k]?.WeatherElement.some(e=>e.ElementName==='溫度'&&e.Time.some(x=>Date.parse(x.DataTime)>saved&&num(x.ElementValue[0].Temperature)!=null))).length,week:Object.keys(places).filter(k=>week[k]?.WeatherElement.filter(e=>['最高溫度','最低溫度'].includes(e.ElementName)).length===2&&week[k].WeatherElement.filter(e=>['最高溫度','最低溫度'].includes(e.ElementName)).every(e=>e.Time.some(x=>Date.parse(x.StartTime)>saved))).length,ok,obs:Object.values(obs).filter(a=>Object.keys(a.v).length).length}
  console.log('Coverage',audit)
- return {d,saved,data,obs,audit}
+ return {d,saved,data,obs,audit,...(withWeek?{weekly25:week}:{})}
 }
 if(process.argv[2]==='audit'){
  const keys=[...fixed,'63000020','66000020','10007140','64000010','10015050','10010010']

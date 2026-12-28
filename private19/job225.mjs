@@ -1,6 +1,7 @@
+import {sendWeekly25} from './weekly225.mjs'
 import {changhuaRain} from './rain225.mjs'
 import {bulletins} from './cold225.mjs'
-import {collect,day,fixed,shift} from './collect225.mjs'
+import {allWeeks,collect,day,fixed,shift} from './collect225.mjs'
 import {score} from './score225.mjs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
@@ -28,7 +29,11 @@ try{
  if(process.env.BULLETIN_ONLY==='true'){
   // Reuse the afternoon bulletin. Never turn delayed morning jobs into extra collections.
   const hour=new Date(Date.now()+28800000).getUTCHours()
-  if(hour<16||!(await call({op:'audit'})).retry)process.exit(process.exitCode||0)
+  if(hour<16)process.exit(process.exitCode||0)
+  if(!(await call({op:'audit'})).retry){
+    await sendWeekly25(call,await allWeeks(),cold)
+    process.exit(process.exitCode||0)
+  }
   console.warn('::warning::Recovering missing forecast or daily analysis')
  }
  const {rows,obs}=await call({op:'start'})
@@ -47,7 +52,7 @@ try{
    }
   }catch{damaged.add(k)}
  }
- const s=await collect([...fixed,...custom],day(Date.now()))
+ const {weekly25,...s}=await collect([...fixed,...custom],day(Date.now()),false,true)
  s.bulletin=cold.out
  s.obs['10007010']={id:'A0G720',rain:changhuaRain(obs),v:Object.fromEntries(obs.filter(o=>Number.isFinite(o.temp)&&o.temp>=-45&&o.temp<=55).map(o=>[o.t,o.temp]))}
  const summary=score(s,archive,logs)
@@ -81,6 +86,7 @@ try{
  for(const d of Object.keys(recent))if(damaged.has('log:'+d)&&!Object.values(logs[d]).some(r=>Object.keys(r.points).length))delete recent[d]
  summary.ignored=[...damaged].filter(k=>k.startsWith('log:')&&!recent[k.slice(4)])
  const receipt=await call({op:'save',d:s.d,raw:pack(s),logs:recent,summary,protect,saveForecast,repair:!!repair})
+ await sendWeekly25(call,weekly25,cold)
  if(!receipt.ok||!receipt.audit?.saved)throw Error('Missing forecast receipt')
  if(receipt.audit.retry&&!protect)throw Error('Archive incomplete')
  console.log('Confirmed archive',s.d,'next-day slots',archivedSlots,'matched yesterday',samples)

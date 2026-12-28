@@ -1,0 +1,57 @@
+#mail25,#letter25,#postal25{--ink25:#f8edd8;--paper25:#132932;--edge25:#395059;--muted25:#b0c5c6;--accent25:#e4c18d;--panel25:#1c363c}
+html:is([data-theme=white],[data-theme=paper]) :is(#mail25,#letter25,#postal25){--ink25:#153c3b;--paper25:#fffefa;--edge25:#dddace;--muted25:#587071;--accent25:#865923;--panel25:#f4f4e9}
+#mail25{position:relative;margin:5px auto 12px;width:100%;color:var(--ink25);background:var(--paper25);border:1px solid var(--edge25);border-radius:15px;overflow:hidden;contain:layout paint}
+#mail25 button,#letter25 button,#postal25{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#body6 #mail25 #read25{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;text-align:left;margin:0;padding:12px 112px 12px 19px;min-height:81px;width:100%;background:none;border:0;color:inherit;box-shadow:none}
+#mail25 .line25{display:flex;align-items:center;gap:9px;font:600 14px/1.5 system-ui;color:var(--accent25);letter-spacing:.09em}
+#mail25 .env25{width:19px;height:19px}
+#mail25 small{font:500 12px/1.4 system-ui;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--muted25);white-space:nowrap}
+#mail25 strong{font:600 19px/1.45 "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;letter-spacing:.055em;text-wrap:balance}
+#mail25 .stamp25{position:absolute;right:35px;top:50%;transform:translateY(-50%);width:68px;color:var(--muted25)}
+#mail25 .arrow25{position:absolute;right:16px;top:50%;transform:translateY(-55%);color:var(--accent25);font:24px Georgia}
+#mail25.sealed25 .arrow25{display:none}
+#mail25.sealed25{border-color:var(--accent25);background:linear-gradient(110deg,var(--paper25),var(--panel25))}
+#body6 #mail25 #later25,#letter25 #close25{border:0;background:none;color:var(--muted25);font:23px/1 system-ui;width:44px;height:44px;min-height:44px;padding:0;margin:0;box-shadow:none}
+#mail25 #later25{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+#mail25 #later25[hidden]{display:none}
+#body6 #postal25{display:block;width:100%;border:1px solid var(--edge25);border-radius:11px;background:var(--panel25);color:var(--ink25);font:500 14px/1.5 system-ui;letter-spacing:.04em;min-height:45px;margin:8px 0 12px;padding:8px}
+#body6 #letter25{position:fixed;inset:0;margin:auto;padding:0;width:min(610px,calc(100% - 28px));height:auto;max-height:88vh;max-height:88dvh;overflow:hidden;color:var(--ink25);background:var(--paper25);border:1px solid var(--edge25);border-radius:22px;text-align:left;box-shadow:0 16px 45px #061e2533}
+#letter25::backdrop{background:#041d256b;backdrop-filter:none}
+#letter25 .strip25{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 26px;border-bottom:1px solid var(--edge25);color:var(--accent25);letter-spacing:.14em;font:600 14px/1.5 system-ui}
+#letter25 #body25{box-sizing:border-box;max-height:calc(88vh - 56px);max-height:calc(88dvh - 56px);overflow-y:auto;overscroll-behavior:contain;padding:26px 38px calc(30px + env(safe-area-inset-bottom));font:400 16px/1.86 system-ui;color:inherit;letter-spacing:.035em}
+#letter25 #body25 header{margin:0;padding:0 0 20px;display:block;background:none;color:var(--muted25);font:500 13px/1.6 system-ui;border-bottom:1px dashed var(--edge25)}
+#letter25 .stamp25{width:96px;float:right;color:var(--muted25)}
+#letter25 .cap25{font:600 11px/1.6 system-ui;letter-spacing:.13em;color:var(--accent25)}
+#letter25 #body25 h2,#letter25 #body25 h3{display:block;font:600 21px/1.55 "Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;letter-spacing:.06em;color:var(--ink25);padding:0;margin:0;border:0}
+#letter25 #body25 h2{font-size:29px;margin:6px 0}
+#letter25 #body25 h3 small{color:var(--muted25);font:500 14px system-ui;font-variant-numeric:tabular-nums}
+#letter25 #body25 p{margin:5px 0 0;line-height:1.85;font-size:16px;color:inherit}
+#letter25 .opening25{margin:22px 0}
+#letter25 .opening25 b{font:600 18px/1.7 "Noto Serif TC",serif}
+#letter25 .delta25,#letter25 #body25 .lead25{background:var(--panel25);color:var(--accent25);padding:13px 16px;border-radius:12px;font-size:17px}
+#letter25 #body25 section{margin:0;padding:19px 0;background:none;border:0;box-shadow:none;border-bottom:1px solid var(--edge25);border-radius:0}
+#letter25 #body25 .notes25{margin-top:24px}
+#letter25 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font:400 15px/1.7 system-ui}
+#letter25 dt{color:var(--accent25);font-weight:600}#letter25 dd{margin:0}
+#letter25 #body25 footer,#letter25 #body25 .note25{font:400 13px/1.8 system-ui;color:var(--muted25);text-align:left;padding:12px 0 0;margin:12px 0 0}
+html:has(#letter25[open]){overflow:hidden}
+@media(max-width:680px){
+ #body6 #mail25 #read25{padding:10px 87px 10px 14px;gap:4px;min-height:72px}
+ #mail25 .stamp25{width:52px;right:29px}
+ #mail25 .arrow25{right:11px}
+ #mail25 .line25{font-size:13px;gap:6px;letter-spacing:.04em}
+ #mail25 .env25{width:16px;height:16px}
+ #mail25 small{font-size:11px}
+ #mail25 strong{font-size:clamp(14px,4.15vw,17px);letter-spacing:.015em}
+ #mail25.sealed25 .stamp25{right:39px}
+ #letter25 #body25{padding:22px 20px calc(25px + env(safe-area-inset-bottom))}
+ #letter25 .stamp25{width:72px}
+ #letter25 #body25 h2{font-size:24px}
+ #letter25 #body25 h3{font-size:18px}
+ #letter25 .cap25{font-size:10px}
+ #letter25 dl{gap:9px 14px}
+}
+@media(max-width:360px){#mail25 .stamp25{display:none}#body6 #mail25 #read25{padding-right:41px}#letter25 .stamp25{width:54px}}
+
+#letter25 #body25:focus{outline:none}
+#letter25 #body25 .cue25{color:var(--accent25);font-size:15px;margin-top:6px}
