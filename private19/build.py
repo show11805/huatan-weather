@@ -236,6 +236,8 @@ for old,new in {
     page=page.replace(old,new)
 from private19.layout26 import polish26
 page=polish26(page)
+from private19.bridge261 import bridge261
+page=bridge261(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
