@@ -3,14 +3,14 @@ import fs from 'node:fs'
 const profile=JSON.parse(fs.readFileSync(new URL('./widget20.json',import.meta.url)))
 const dir=process.argv[2],html=fs.readFileSync(dir+'/index.html','utf8')
 const src=fs.readFileSync(dir+'/'+html.match(/main-[0-9a-f]{16}.js/)[0],'utf8')
-const a=src.indexOf('return `// 天氣來信 · Scriptable 20.0'),b=src.indexOf('\n`',a)
+const a=src.indexOf('return `// 天氣來信 · Scriptable 21.0'),b=src.indexOf('\n`',a)
 assert(a>0&&b>a)
 const generate=Function('towns','settings','document',src.slice(a,b+2))
 const home='10007080',other='10007010',names={[home]:['花壇鄉'],[other]:['彰化市']}
 const make=theme=>generate(names,{install:2,base:home,fixed:home,mode:'fixed'},{documentElement:{dataset:{theme}}})
 const AsyncFunction=(async()=>{}).constructor
 const pref='weather-letters-141.json',vault='letters19-天氣來信'
-let now=Date.now(),candidate,requests=[],fail='',offline=false,checks=0,shown,paired=0
+let measured=19,held=false,now=Date.now(),candidate,requests=[],fail='',offline=false,checks=0,shown,paired=0
 const keys=new Map([[vault,'existing'],[vault+'-install','1']]),files=new Map()
 files.set(pref,JSON.stringify({install:1,base:home,fixed:other,mode:'fixed'}))
 const fm={joinPath:(_,p)=>p,documentsDirectory:()=>'',readString:p=>files.get(p),writeString:(p,v)=>{if(fail==='disk'&&p.includes('widget20'))throw Error();files.set(p,v)},remove:p=>files.delete(p)}
@@ -36,7 +36,7 @@ const env={ListWidget:Widget,
  if(offline)throw Error()
  const meta=this.headers['X-Letters-Profile']?(checks++,{profile20:candidate}):{}
  if(path==='/now')return {...meta,current:{t:now,temp:24,name:'花壇'}}
- if(path.includes('/obs/'))return {...meta,data:{StationName:'彰師大',StationId:'A0G720',ObsTime:{DateTime:new Date(now).toISOString()},WeatherElement:{AirTemperature:'19'}}}
+ if(path.includes('/obs/'))return {...meta,quality21:{held},data:{StationName:'彰師大',StationId:'A0G720',ObsTime:{DateTime:new Date(now).toISOString()},WeatherElement:{AirTemperature:String(measured)}}}
  return {data:[{ElementName:'溫度',Time:[{DataTime:new Date(now+3600000).toISOString(),ElementValue:[{Temperature:'19'}]}]}]}
  }}
 }
@@ -74,4 +74,26 @@ assert.equal(JSON.parse(files.get(pref)).mode,'follow')
 env.args={widgetParameter:'固定'}
 assert.match(await run(),/固定/)
 assert.equal(paired,1)
+env.args={queryParameters:{place:home,fixed:other,mode:'fixed'}}
+now=Date.parse('2026-12-29T14:00:00+08:00')+10*day
+measured=24.5
+assert.match(await run(true),/24.5°/)
+env.args={}
+now+=600000;measured=15.1
+assert.match(await run(),/24.5°.*舊資料/)
+now+=600000;measured=24.3
+assert.match(await run(),/24.3°/)
+now+=600000;measured=27.6
+assert.match(await run(),/27.6°/)
+assert.equal(+shown.refreshAfterDate-now,600000)
+now+=600000;held=true
+assert.match(await run(),/待核對/)
+assert.equal(+shown.refreshAfterDate-now,900000)
+held=false;now=Date.parse('2027-01-11T03:00:00+08:00')
+await run()
+assert.equal(+shown.refreshAfterDate-now,1800000)
+offline=true;now+=1800000;await run();now+=1800000;await run()
+assert.equal(+shown.refreshAfterDate-now,3600000)
+assert.equal(paired,1)
+console.log('PASS 21.0 spike, recovery, held reading, adaptive refresh and offline backoff')
 console.log('PASS 19.x migration, authorization, fixed/follow, fallback, pin, cache, daily opt-in, validation, recovery, offline, dark/light, small/medium')

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
 const H=3600000,now=Date.parse('2026-12-28T14:00:00+08:00')
 const src=read('tips21.js')
-const {confirm29,grade29,complete29,select29,turns24,rain282}=Function('H','esc',read('trust29.js')+src.slice(src.indexOf(' function turns24'),src.indexOf(' function tips21('))+';return {confirm29,grade29,complete29,select29,turns24,rain282}')(H,String)
+const {confirm29,grade29,complete29,select29,turns24,rain282}=Function('H','esc',read('judge21.mjs').replace('export function','function')+read('trust29.js')+src.slice(src.indexOf(' function turns24'),src.indexOf(' function tips21('))+';return {confirm29,grade29,complete29,select29,turns24,rain282}')(H,String)
 const obs=(temp,offset=0,station='A')=>({t:now+offset*60000,temp,station})
 assert(confirm29(1,obs(24,-10),null,[],now))
 assert(!confirm29(1,obs(15),24,[],now))

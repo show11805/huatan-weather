@@ -7,9 +7,9 @@
    const supported=Number.isFinite(ref)&&Math.abs(x.temp-ref)<=3||
      Array.isArray(alerts)&&alerts.some(a=>a.start<=now&&now<a.end&&/雷雨|強降雨|低溫|颱風/.test(a.label))&&Math.abs(x.temp-old?.temp)<10||
      [...trust29.values()].some(y=>y.station!==x.station&&y.area&&x.area===y.area&&y.coords&&x.coords&&Math.hypot(y.coords[0]-x.coords[0],y.coords[1]-x.coords[1])<0.09&&Math.abs(y.t-x.t)<=600000&&Math.abs(y.temp-x.temp)<=2)
-   const jump=same&&x.t-old.t<=900000&&Math.abs(x.temp-old.temp)>=8&&!supported
-   const bounce=old&&!same&&now-old.t<1200000&&old.previous===x.station
-   if((jump||bounce)&&!(trial?.station===x.station&&trial.t<x.t&&x.t-trial.t<=1800000&&Math.abs(trial.temp-x.temp)<3)){
+   const verdict=judge21(x,old,trial,now,ref,supported)
+   if(verdict==='E')return false
+   if(verdict==='D'){
      if(!trial||trial.station!==x.station||trial.t<x.t)waiting29.set(k,x)
      return false
    }
@@ -18,11 +18,11 @@
    return true
  }
  function grade29(k,x,now,km){
-   if(!Number.isFinite(x?.t)||!Number.isFinite(x.temp)||x.t>now||now-x.t>=75*60000)return 'E'
+   const grade=judge21({...x,km},null,null,now)
+   if(grade==='E')return grade
    const pending=waiting29.get(k)
-   if(pending&&pending.t>=x.t&&now-pending.t<1800000)return 'D'
-   if(now-x.t>=30*60000||km>15)return 'C'
-   return now-x.t>=1200000||km>5?'B':'A'
+   if(trust29.get(k)?.held||pending&&pending.t>=x.t&&now-pending.t<1800000)return 'D'
+   return grade
  }
  function complete29(next,old,now,local){
    if(!old||old.error||!Number.isFinite(old.at)||now-old.at>=90*60000)return next

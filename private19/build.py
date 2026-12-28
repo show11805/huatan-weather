@@ -254,7 +254,8 @@ page=page.replace("if(x.temp<=16)return m>=rise-50&&m<660?'晨風有點涼，帶
 page=page.replace("if(temp>=32)return ['出門帶瓶水", "if(temp<20)return '外頭涼涼的，外套穿著舒服些。';if(temp>=30)return ['出門帶瓶水")
 from private19.widget20 import upgrade_widget
 from private19.release29 import upgrade29
-page=upgrade_widget(upgrade29(polish28(page)))
+from private19.upgrade21 import widget21
+page=widget21(upgrade_widget(upgrade29(polish28(page))))
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
