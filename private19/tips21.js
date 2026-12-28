@@ -92,34 +92,33 @@
    const temp=reading?.temp??here?.temp
    const future=list.filter(x=>x.t>now)
    let card,drop24=''
-   if(Number.isFinite(temp)&&h>=5&&h<10&&(temp<18||here?.feel!=null&&here.feel<18)){
-     const warming=future.filter(x=>x.t<=now+4*H&&hour(x.t)<=12&&x.temp-temp>=5)
-     const rising=warming.find(x=>x.temp>=20)||warming[0]
-     if(rising){
-       const safe=rising.temp>=20&&(!Number.isFinite(rising.feel)||rising.feel>=18)&&!guarded&&!wet&&!(reading?.wind>=6)&&!(rising.wind>=6)
-       const close=rising.t-now<=H&&rising.temp>=20
-       const title=close?'再過一會兒就暖了':safe?'早上涼，晚點會暖起來':'早上冷，晚點會暖一些'
-       const say=safe?choose(['外套挑件好穿脫的，裡面穿薄一點。','早上先穿件外套，晚點熱了就好脫。','薄上衣搭件外套，早上剛剛好。']):
-         choose(['晚點還是有點涼，外套先留著。','氣溫會回升，外套還用得上。','早上那件外套，先別急著收。'])
-       card=['warm','早上的穿搭',title,clock(hour(rising.t))+'左右約',Math.round(rising.temp)+'°C',say]
-     }
+   // Compare unrounded values within one Taiwan day, including today's measured peak.
+   const enough=(a,b)=>a-b>=4.5
+   const high=reading&&reading.t>=mid&&Number.isFinite(reading.high)&&reading.high>=temp&&reading.high<=55?reading.high:null
+   const peak={t:now,temp:high??temp,label:high>temp?'今天最高溫':'現在'}
+   const minimum=reading&&reading.t>=mid&&Number.isFinite(reading.low)&&reading.low>=-40&&reading.low<temp?reading.low:null
+   let low=minimum===null?{t:now,temp}:{t:now,temp:minimum,label:'今天最低溫'},rise,fall
+   for(const x of [reading&&{t:now,temp},...future].filter(Boolean)){
+     if(!Number.isFinite(peak.temp)||x.temp>peak.temp)Object.assign(peak,{...x,label:clock(hour(x.t))})
+     if(!Number.isFinite(low.temp)||x.temp<low.temp)low=x
+     if(!fall&&enough(peak.temp,x.temp))fall={from:{...peak},to:x}
+     if(!rise&&enough(x.temp,low.temp))rise={from:low,to:x}
    }
-   if(!card&&Number.isFinite(temp)&&h>=5&&h<21){
-     const candidates=future.filter(x=>x.t<=now+10*H||h<12&&hour(x.t)<=19)
-     const peak=list.filter(x=>x.t>=now&&hour(x.t)<=15).reduce((a,b)=>a.temp>=b.temp?a:b,{t:now,temp})
-     const falling=candidates.filter(x=>x.t>peak.t&&peak.temp-x.temp>=5&&x.temp<20)
-     const target=falling.find(x=>x.temp<=16)||falling[0]||candidates.find(x=>x.t>peak.t&&peak.temp>=34&&x.temp>=25&&x.temp<31&&peak.temp-x.temp>=5)
-     if(target){
-       const stillWarm=target.temp>=25,cool=target.temp>=18
-       const title=stillWarm?'晚點沒那麼熱了':cool?'晚點會涼不少':Math.round(peak.temp-target.temp)>=8?'晚點會變冷':'晚點會稍微變冷'
-       const thick=target.temp<=16||target.feel!=null&&target.feel<=14
-       const say=stillWarm?choose(['氣溫降一些，穿短袖還是舒服。','晚點還是暖，短袖就很剛好。']):thick?
-        choose(['今天帶件厚一點的外套，晚點穿。','怕冷的話，挑件暖一點的外套吧。']):choose(['薄外套帶著，晚點就用得上。','包包裡放件薄外套，晚點剛剛好。'])
-       const compare=peak.t===now?'現在':clock(hour(peak.t))
-       const delta=Math.round(peak.temp-target.temp)
-       drop24=clock(hour(target.t))+'左右，比'+compare+'低約 '+delta+'°C'
-       card=[stillWarm?'warm':'cold','比'+compare+'低約 '+delta+'°C',title,clock(hour(target.t))+'左右約',Math.round(target.temp)+'°C',say]
-     }
+   const down=fall&&(!rise||fall.to.t<=rise.to.t||rise.to.t===now&&h>=12&&fall.from.label==='今天最高溫'||h>=12&&fall.from.label==='今天最高溫'||h>=5&&hour(rise.to.t)>10&&fall.from.t===rise.to.t)
+   const change=down?fall:rise
+   if(change){
+     const {from,to}=change,done=to.t===now,delta=+Math.abs(to.temp-from.temp).toFixed(1)
+     const compare=from.label||(from.t===now?'現在':clock(hour(from.t)))
+     const when=done?'現在':clock(hour(to.t))+'左右'
+     const label='比'+compare+(down?'低':'高')+'約 '+delta+'°C'
+     const warm=to.temp>=25,thick=to.temp<=16||to.feel!=null&&to.feel<=14
+     const morning=h>=5&&h<10&&hour(to.t)<=12
+     const title=down?(done?(warm?'現在沒那麼熱了':'已經轉涼了'):warm?'晚點沒那麼熱了':to.temp>=18?'晚點會涼不少':delta>=8?'晚點會變冷':'晚點會稍微變冷'):
+       done?(to.temp>=34?'現在已經熱起來了':'氣溫已經回升了'):to.temp>=34?'晚點會熱起來':morning&&temp<18?'早上涼，晚點會暖起來':'晚點氣溫會回升'
+     const say=down?(warm?'晚點還是暖，短袖就很剛好。':thick?'怕冷的話，帶件暖一點的外套吧。':choose(['薄外套帶著，回家路上用得上。','傍晚風一吹，薄外套就派上用場了。'])):
+       to.temp>=30?'水壺帶著，渴了就能喝。':to.temp<20||guarded||reading?.wind>=6?'氣溫會回升，外套還用得上。':'外套挑件好穿脫的，暖了就能脫。'
+     drop24=when+'，'+label
+     card=[down&&!warm?'cold':'warm',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
    if(official&&baseCard?.[1]?.includes('氣象署')){
      if(wet?.pop>=70){rainCard[1]='氣象署 · '+official;rainCard[5]='傘和保暖外套，出門一起帶上吧。';return rainCard}
@@ -144,8 +143,8 @@
      const fresh=(v,m)=>v&&!v.error&&now-v.at>=-60000&&now-v.at<m*60000
      const prior=rendered21.get(hero),stampTime=Math.floor(now/60000)
      const official=cold225(now,k)
-     const current=away?(latest.e?{t:Date.parse(latest.sourceTime),temp:latest.temp,wind:valid(latest.e.WindSpeed,0,100)}:null):snapshot21?.current
-     const reading24=current?[current.t,current.temp,current.wind].join('|'):''
+     const current=away?(latest.e?{t:Date.parse(latest.sourceTime),temp:latest.temp,low:valid(latest.e.DailyExtreme?.DailyLow?.TemperatureInfo?.AirTemperature),high:valid(latest.e.DailyExtreme?.DailyHigh?.TemperatureInfo?.AirTemperature),wind:valid(latest.e.WindSpeed,0,100)}:null):snapshot21?.current
+     const reading24=current?[current.t,current.temp,current.low,current.high,current.wind].join('|'):''
      if(prior&&prior.reading24===reading24&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old)return
      const alerts=!fresh(a,30)?[]:away?(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards||[]).map(x=>({start:Date.parse(x.validTime.startTime),end:Date.parse(x.validTime.endTime),label:x.info.phenomena+x.info.significance})):a.value||[]
      const rows=!fresh(s,180)?[]:away?val(s,'溫度').map(x=>{
@@ -172,7 +171,7 @@
      const rain=!fresh(s,180)?[]:away?val(s,'3小時降雨機率').map(x=>({
        from:Date.parse(x.StartTime),to:Date.parse(x.EndTime),pop:valid(x.ElementValue?.[0]?.ProbabilityOfPrecipitation,0,100)
      })):s.value.rain
-     if(fresh(s,180))card=turns24(rows,rain,now,k,current,alerts,card,official)
+     if(fresh(s,180)||current)card=turns24(rows,fresh(s,180)?rain:[],now,k,current,alerts,card,official)
      const remember=node=>rendered21.set(hero,{reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
      const [kind,label,title,line,value,say]=card,stamp=card.join('|')
