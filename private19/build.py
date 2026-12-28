@@ -247,6 +247,7 @@ html=index.read_text('utf8')
 main23=re.search(r'main-[0-9a-f]{16}\.js',html).group()
 packed23=(out/main23).read_text('utf8')
 assert f'name="letters-site" content="{site}"' in html
+assert 'function view261(' in packed23 and 'prior27.get(s)' in packed23, 'Missing forecast continuity checks'
 assert f'Scriptable {widget} 小型' in packed23
 assert '/settings-access' in (here/'owner-entry.js').read_text('utf8') and 'huatan-now.show11805' not in packed23
 assert all((out/asset).is_file() for asset in re.findall(r'(?:letters|towns)-[0-9a-f]{16}\.(?:css|js)',html))
