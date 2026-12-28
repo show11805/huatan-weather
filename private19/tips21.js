@@ -46,20 +46,16 @@
      const wind=Number.isFinite(feel)&&feel<=16&&feel<=temp-4
      if(!gap&&!extreme&&!wind)continue
      if(temp>=25&&temp<34&&gap<0&&!wind)continue
-     const warm=extreme?temp>=34:!wind&&gap>0
-     const compare=temp<34&&gap&&(gap>0)===warm
-     const ref=Math.abs(diff)>=4?['昨天','今天','明天'][n]+slot(h):'前三天這時候'
-     const line=compare?'比'+ref+(warm?'高':'低'):wind?'體感約':'氣溫約'
-     const value=compare?Math.abs(gap):Math.round(wind?feel:temp)
+     const line='預報氣溫約',value=+temp.toFixed(1)
      const score=(extreme?10:0)+Math.min(10,Math.abs(gap))+(wind?2:0)-(n===2?16:0)+(h>=6&&h<=18?1:0)+(temp>=34?temp-33:0)
      const title=comfort273(temp)
-     candidates.push({score,card:[temp>=23?'warm':'cold',['今天的小叮嚀','明天的小叮嚀','後天先知道'][n],when+title,line,value+'°C',care273(temp,feel)]})
+     candidates.push({score,card:[temp>=23?'warm':'cold',[slot(h)+'的小叮嚀','明天的小叮嚀','後天先知道'][n],when+title,line,value+'°C',care273(temp,feel)]})
    }
    for(let i=0;i<3;i++){
      const list=[...byTime].filter(([t])=>t>=mid+i*D&&t<mid+(i+1)*D)
      if(list.length<4||!list.some(([t])=>+hm(t).slice(0,2)<10)||!list.some(([t])=>+hm(t).slice(0,2)>=12))continue
      const temps=list.map(([,v])=>v.temp),range=Math.round(Math.max(...temps)-Math.min(...temps))
-     if(range>=10)candidates.push({score:i===2?-12:4,card:['range','穿搭小叮嚀',['今天','明天','後天'][i]+'溫差有點大','高低溫差約',range+'°C',care273(Math.min(...temps))]})
+     if(range>=10)candidates.push({score:i===2?-12:4,card:['range','穿搭小叮嚀',['今天','明天','後天'][i]+'溫差有點大','預報低溫約',Math.min(...temps)+'°C',care273(Math.min(...temps))]})
    }
    return candidates.sort((a,b)=>b.score-a.score)[0]?.card
  }
@@ -103,7 +99,7 @@
      const {from,to}=change,done=to.t===now,delta=+Math.abs(to.temp-from.temp).toFixed(1)
      const compare=from.label||(from.t===now?'現在':clock(hour(from.t)))
      const when=done?'現在':clock(hour(to.t))+'左右'
-     const label=done&&h>=12&&from.label==='今天最低溫'&&to.temp<23?(h<17?'下午':h<19?'傍晚':'晚上')+'的小叮嚀':'比'+compare+(down?'低':'高')+'約 '+delta+'°C'
+     const label=done?(h<5?'凌晨':h<11?'早上':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上')+'的小叮嚀':'比'+compare+(down?'低':'高')+'約 '+delta+'°C'
      const feel=done?reading?.feel??here?.feel:to.feel
      const wind=done?reading?.wind:to.wind
      const tone=comfort273(to.temp)
@@ -112,7 +108,7 @@
        to.temp>=30?(down?'降溫後還是':'晚點會')+tone:down&&to.temp<18?(delta>=8?'晚點會變冷':'晚點會稍微變冷'):
        down?'晚點降溫，感覺'+tone:to.temp<23?'氣溫回升，還是'+tone:'晚點'+tone
      const say=care273(to.temp,feel,wind,guarded)
-     drop24=label.includes('叮嚀')?'':when+'，'+label
+     drop24=when+'約 '+(+to.temp.toFixed(1))+'°C'
      card=[down&&!warm?'cold':'warm',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
    if(official&&baseCard?.[1]?.includes('氣象署')){
@@ -142,6 +138,12 @@
    if(t>=23)return chilly?'薄外套帶著，怕涼就披上。':'穿件輕便的衣服就很舒服。'
    if(t<16||chilly)return '怕冷的話，帶件厚一點的外套喔。'
    return t<20?'風一吹，外套穿著舒服些。':'薄外套放包包裡，怕涼就披上。'
+ }
+ function salutation274(text,heading){
+   const hello=/早安|早呀|午安|下午好|傍晚好|晚上好|晚安/
+   if(!hello.test(heading)||!text)return text
+   const clean=text.replace(/^(早安|早呀|午安|下午好|傍晚好|晚上好|晚安)[呀啊喔啦]?[，。！、\s]+/,'').replace(/[，。！\s]+(早安|早呀|午安|下午好|傍晚好|晚上好|晚安)[呀啊喔啦]?[。！]?$/,'。').trim()
+   return clean||'今天過得還好嗎？'
  }
  function tips21(snapshot){
    if(snapshot)snapshot21=snapshot
@@ -194,7 +196,8 @@
      }catch{}
      const remember=node=>rendered21.set(hero,{reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
-     const [kind,label,title,line,value,say]=card,stamp=card.join('|')
+     const [kind,context,title,line,value,say]=card,stamp=card.join('|')
+     const label=/^比.+[低高]約/.test(context)?'今天的小叮嚀':context
      if(old?.dataset.key===stamp){remember(old);return}
      const el=document.createElement('aside')
      el.className='memo21 '+kind;el.dataset.key=stamp

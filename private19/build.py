@@ -238,6 +238,12 @@ from private19.layout26 import polish26
 page=polish26(page)
 from private19.bridge261 import bridge261
 page=bridge261(page)
+page=page.replace('split14(esc(poemText),','split14(esc(salutation274(poemText,greeting())),')
+page=page.replace(' return {tips21,',' return {salutation274,tips21,')
+page=page.replace(' WL.letter90(WL.home,current12)', ''' const clean274=WL.salutation274(words.textContent,one('#hello').textContent)
+ if(clean274!==words.textContent)words.textContent=WL.split14(clean274,'\\n')
+ WL.letter90(WL.home,current12)''')
+assert 'WL.salutation274(' in page and 'salutation274,tips21,' in page
 page=page.replace("temp<y?'別忘了添衣。'", "temp<y&&temp<20?'別忘了添衣。'").replace("昨天的暖意退了，今天多帶一件。","今天的氣溫比昨天低一些。")
 page=page.replace("比一小時前涼了 ","比一小時前降了 ").replace("+'°，出門多帶件外套。'", "+'°。'")
 page=page.replace("'暖了 ':'涼了 '","'升了 ':'降了 '").replace("?'暖':'涼'","?'升':'降'")

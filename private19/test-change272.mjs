@@ -49,8 +49,7 @@ for(const h of [1,6,11,15,19,22])for(const temp of [10,16,19,22,26,29,30,34,36])
  const c=turns([],[{from,to:from+3*H,pop}],t,'10007010',current,[])
  assert(c)
  if(pop===70)assert.equal(c[0],'rain')
- else if(sign>0&&h>=12&&temp<23)assert.match(c[1],/小叮嚀/)
- else assert.match(c[1],/4.5°C/)
+ else {assert.match(c[1],/小叮嚀/);assert.equal(c[4],temp+'°C')}
  assert.doesNotMatch(c[5],/晚點|氣溫會回升|暖了就能脫|傍晚/)
  if(temp>=30)assert.doesNotMatch(c.join(''),/外套|偏涼|涼不少/)
  if(temp<20)assert.doesNotMatch(c.join(''),/回暖|暖了|偏暖|熱起來|短袖/)
@@ -58,3 +57,18 @@ for(const h of [1,6,11,15,19,22])for(const temp of [10,16,19,22,26,29,30,34,36])
  checks++
 }
 console.log('PASS observed language',checks)
+const clean=Function(source.slice(source.indexOf(' function salutation274'),source.indexOf(' function tips21('))+';return salutation274')()
+assert.equal(clean('晚安，今天辛苦你了。','晚安，瑞諺。'),'今天辛苦你了。')
+assert.equal(clean('今天辛苦啦，晚安。','晚安。'),'今天辛苦啦。')
+for(const d of [4.4,4.5,4.6])for(const sign of [-1,1]){
+ const t=now+H,temp=20+sign*d
+ const c=turns([{t,temp}],[],now,'66000230',{t:now,temp:20},[])
+ assert.equal(!!c,d>=4.5)
+ if(c)assert.equal(c[4],Number(temp.toFixed(1))+'°C')
+}
+const advice=Function('H','hm',source.slice(source.indexOf(' function advice21'),source.indexOf(' function tips21('))+';return advice21')(H,()=> '20:00')
+const night=now+8*H
+const card=advice([{t:night,temp:18}],[],now+5*H,'66000230',{[night-24*H]:12})
+assert.equal(card[4],'18°C')
+assert.doesNotMatch(card.join(''),/昨天|6°C/)
+console.log('PASS Wuri 18 C, greetings, 4.4/4.5/4.6')
