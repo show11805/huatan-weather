@@ -1,5 +1,5 @@
 import {sendWeekly25} from './weekly225.mjs'
-import {changhuaRain} from './rain225.mjs'
+import {recoverChanghua} from './recover283.mjs'
 import {bulletins} from './cold225.mjs'
 import {allWeeks,collect,day,fixed,shift} from './collect225.mjs'
 import {analyze27} from './quality27.mjs'
@@ -55,7 +55,7 @@ try{
  }
  const {weekly25,...s}=await collect([...fixed,...custom],day(Date.now()),false,true)
  s.bulletin=cold.out
- s.obs['10007010']={id:'A0G720',rain:changhuaRain(obs),v:Object.fromEntries(obs.filter(o=>Number.isFinite(o.temp)&&o.temp>=-45&&o.temp<=55).map(o=>[o.t,o.temp]))}
+ recoverChanghua(s,obs,archive)
  const summary=score(s,archive,logs)
  try{analyze27(s,archive,logs,summary)}catch{console.warn('::warning::Quality diagnostics deferred')}
  // Daily logs retain matched amounts. Do not duplicate hourly gauge arrays in raw snapshots.
