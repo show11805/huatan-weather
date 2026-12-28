@@ -91,7 +91,7 @@
    const here=list.find(x=>x.t===now-now%H)
    const temp=reading?.temp??here?.temp
    const future=list.filter(x=>x.t>now)
-   let card
+   let card,drop24=''
    if(Number.isFinite(temp)&&h>=5&&h<10&&(temp<18||here?.feel!=null&&here.feel<18)){
      const warming=future.filter(x=>x.t<=now+4*H&&hour(x.t)<=12&&x.temp-temp>=5)
      const rising=warming.find(x=>x.temp>=20)||warming[0]
@@ -111,12 +111,14 @@
      const target=falling.find(x=>x.temp<=16)||falling[0]||candidates.find(x=>x.t>peak.t&&peak.temp>=34&&x.temp>=25&&x.temp<31&&peak.temp-x.temp>=5)
      if(target){
        const stillWarm=target.temp>=25,cool=target.temp>=18
-       const label=hour(target.t)>=17?'晚一點的天氣':'今天的穿搭'
-       const title=stillWarm?'晚點沒那麼熱了':cool?'晚點會涼不少':peak.temp-target.temp>=8?'晚點會變冷':'晚點會稍微變冷'
+       const title=stillWarm?'晚點沒那麼熱了':cool?'晚點會涼不少':Math.round(peak.temp-target.temp)>=8?'晚點會變冷':'晚點會稍微變冷'
        const thick=target.temp<=16||target.feel!=null&&target.feel<=14
        const say=stillWarm?choose(['氣溫降一些，穿短袖還是舒服。','晚點還是暖，短袖就很剛好。']):thick?
         choose(['今天帶件厚一點的外套，晚點穿。','怕冷的話，挑件暖一點的外套吧。']):choose(['薄外套帶著，晚點就用得上。','包包裡放件薄外套，晚點剛剛好。'])
-       card=[stillWarm?'warm':'cold',label,title,clock(hour(target.t))+'左右約',Math.round(target.temp)+'°C',say]
+       const compare=peak.t===now?'現在':clock(hour(peak.t))
+       const delta=Math.round(peak.temp-target.temp)
+       drop24=clock(hour(target.t))+'左右，比'+compare+'低約 '+delta+'°C'
+       card=[stillWarm?'warm':'cold','比'+compare+'低約 '+delta+'°C',title,clock(hour(target.t))+'左右約',Math.round(target.temp)+'°C',say]
      }
    }
    if(official&&baseCard?.[1]?.includes('氣象署')){
@@ -124,7 +126,7 @@
      return wet?[...baseCard.slice(0,5),'外套和折傘，出門一起帶上吧。']:baseCard
    }
    if(wet?.pop>=70||wet&&!card){
-     if(card?.[0]==='cold')rainCard[5]=card[5].includes('厚')||card[5].includes('暖')?'晚點會冷，傘和厚外套一起帶吧。':'晚點轉涼，折傘和外套一起帶吧。'
+     if(drop24)rainCard[5]=drop24+'，'+(card[0]==='warm'?'折傘帶著吧。':/厚|暖/.test(card[5])?'傘和厚外套一起帶吧。':'折傘和外套一起帶吧。')
      return rainCard
    }
    if(wet&&card)card[5]=card[0]==='cold'?'折傘和外套，今天都用得上。':'也有機會下雨，折傘帶著吧。'
