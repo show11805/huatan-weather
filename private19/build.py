@@ -239,7 +239,7 @@ page=polish26(page)
 from private19.bridge261 import bridge261
 from private19.release28 import polish28
 import subprocess
-subprocess.run(["node",str(here/"test-change272.mjs")],check=True)
+
 page=bridge261(page)
 page=page.replace('split14(esc(poemText),','split14(esc(salutation274(poemText,greeting())),')
 page=page.replace(' return {tips21,',' return {salutation274,tips21,')
@@ -267,6 +267,7 @@ assert 'function change272(' in packed23 and 'function warning272(' in packed23,
 assert 'const enough=(a,b)=>a-b>=4.5' in packed23, 'Missing same-day threshold'
 assert 'function view261(' in packed23 and 'prior27.get(s)' in packed23, 'Missing forecast continuity checks'
 assert f'Scriptable {widget} 小型' in packed23
+subprocess.run(['node',str(here/'preflight283.mjs'),str(out)],check=True)
 subprocess.run(['node',str(here/'test-widget20.mjs'),str(out)],check=True)
 assert '/settings-access' in (here/'owner-entry.js').read_text('utf8') and 'huatan-now.show11805' not in packed23
 assert all((out/asset).is_file() for asset in re.findall(r'(?:letters|towns)-[0-9a-f]{16}\.(?:css|js)',html))
