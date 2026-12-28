@@ -34,7 +34,7 @@
    const byTime=new Map(rows.filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.temp)&&x.temp>=-40&&x.temp<=55).map(x=>[x.t,x]))
    const candidates=[]
    for(const [t,{temp,feel}] of byTime){
-     if(t<now-H||t>=mid+3*D)continue
+     if(t<Math.max(mid,now-H)||t>=mid+3*D)continue
      const n=Math.floor((t-mid)/D),h=Math.floor((t-mid-n*D)/H)
      const when=['今天','明天','後天'][n]+slot(h)
      const before=byTime.get(t-D)?.temp??history[t-D]
@@ -110,7 +110,7 @@
    if(official&&baseCard?.[1]?.includes('氣象署')){
      if(wet?.pop>=70){
        rainCard[1]='氣象署 · '+official
-       rainCard[5]='帶把傘，保暖外套也別忘了。'
+       rainCard[5]=wet.next===baseCard[2].startsWith('明天')?wet.gear:wet.advice
        return rainCard
      }
      if(!wet||wet.next!==baseCard[2].startsWith('明天'))return baseCard
@@ -152,8 +152,9 @@
    const next=from>=midnight+24*H
    const clock=t=>new Date(t+8*H).toISOString().slice(11,16)
    const span=(next?(from<midnight+29*H?'明天凌晨 ':from<midnight+35*H?'明早 ':'明天 '):'')+clock(from)+'–'+(to===midnight+24*H?'午夜':(to>midnight+24*H&&!next?'明天 ':'')+clock(to))
-   const advice=pop>50?'出門帶把傘喔。':'摺疊傘可以先放包包裡。'
-   const gear=pop>50?'帶把傘，外套也別忘了喔。':'摺疊傘和外套，先帶著喔。'
+   const localHour=(now-midnight)/H,startHour=(from-midnight)/H
+   const advice=pop>50?(next?'明天出門帶把傘喔。':localHour>=19?'還要出門的話，帶把傘喔。':startHour>=16?'帶把傘，回家那段路別淋濕了。':localHour<11&&startHour>=12?'早上先帶把傘，下午可能用得上。':'出門帶把傘喔。'):'摺疊傘可以先放包包裡。'
+   const gear=pop>50?(localHour>=19&&!next?'還要出門的話，帶把傘，外套也帶著喔。':'帶把傘，外套也別忘了喔。'):'摺疊傘和外套，先帶著喔。'
    return {from,pop,next,span,advice,gear,note:span+(next?' 降雨 ':' 降雨機率 ')+pop+'%'}
  }
  function salutation274(text,heading){
@@ -173,7 +174,7 @@
    const away=isAway(),k=active,hero=away?$('view6'):$('local6')?.querySelector('.vista')
    if(!hero)return
    const old=hero.nextElementSibling?.matches('.memo21')?hero.nextElementSibling:null
-   if(!toggle21.checked){document.querySelectorAll('[data-change272]').forEach(n=>n.remove());rendered21.delete(hero);old?.remove();return}
+   if(!toggle21.checked){if($('reason29'))$('reason29').textContent='小叮嚀已關閉';document.querySelectorAll('[data-change272]').forEach(n=>n.remove());rendered21.delete(hero);old?.remove();return}
    try{
      const now=Date.now(),feeds=snapshot21?.feeds,s=away?latest.s:feeds?.forecast,a=away?latest.alerts:feeds?.alerts
      const fresh=(v,m)=>v&&!v.error&&now-v.at>=-60000&&now-v.at<m*60000
@@ -184,19 +185,24 @@
        const rh=away?valid(latest.e.RelativeHumidity,0,100):current.rh
        if(Number.isFinite(rh)&&Number.isFinite(current.wind))current.feel=current.temp+.33*rh/100*6.105*Math.exp(17.27*current.temp/(237.7+current.temp))-.7*current.wind-4
      }
-     const reading24=current?[current.t,current.temp,current.low,current.high,current.wind,current.feel].join('|'):''
-     if(prior&&prior.reading24===reading24&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old)return
+     const km=away?(latest.km28??places[k][6]):current?.near28?.km
+     const station=away?latest.station28:current?.station
+     const grade=grade29(k,current,now,km)
+     const reading=grade==='A'||grade==='B'?{...current,sky:km>5?'':away?latest.e?.Weather:current.sky}:null
+     if(reading&&(trust29.get(k)?.changed===reading.t||km>5||Math.floor((reading.t+8*H)/(24*H))!==Math.floor((now+8*H)/(24*H)))){delete reading.low;delete reading.high}
+     const reading24=grade+'|'+station+'|'+(current?[current.t,current.temp,current.low,current.high,current.wind,current.feel,current.sky].join('|'):'')
+     if(prior&&prior.reading24===reading24&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old&&prior.words===hero.querySelector('.mood-line')?.textContent)return
      const alerts=!fresh(a,30)?[]:away?(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards||[]).map(x=>({start:Date.parse(x.validTime.startTime),end:Date.parse(x.validTime.endTime),label:x.info.phenomena+x.info.significance})):a.value||[]
      const rows=!fresh(s,180)?[]:away?val(s,'溫度').map(x=>{
        const t=Date.parse(x.DataTime)
        return {t,temp:valid(x.ElementValue[0].Temperature,-40,55),wind:valid(point(s,'風速','WindSpeed',t),0,100),feel:valid(point(s,'體感溫度','ApparentTemperature',t),-60,75)}
      }):s.value.hours
-     const key='hours21.'+k+(away&&latest.station28&&latest.station28!==places[k][5]?'.'+latest.station28:''),hist=get(key,{})
+     const key='hours21.'+k+'.'+(station||'forecast'),hist=get(key,{})
      const obs=away?[[Date.parse(latest.sourceTime),latest.e?latest.temp:null]]:snapshot21?.history||[]
      let dirty=false
-     for(const [t,temp] of obs)if(Number.isFinite(temp)&&t%H===0&&t<=now&&now-t<4*24*H&&hist[t]!==temp){hist[t]=temp;dirty=true}
+     for(const [t,temp] of (reading?obs:[]))if(Number.isFinite(temp)&&t%H===0&&t<=now&&now-t<4*24*H&&hist[t]!==temp){hist[t]=temp;dirty=true}
      if(dirty){for(let t in hist)if(now-t>4*24*H)delete hist[t];set(key,hist)}
-     let card=advice21(rows,alerts,now,k,hist)
+     let card=advice21(rows,alerts,now,k,reading?hist:{})
      if(official&&card?.[0]!=='storm'){
        const next=new Date(now+8*H).getUTCHours()>=17
        const start=Math.floor((now+8*H)/(24*H))*24*H-8*H+(next?24*H:0)
@@ -211,13 +217,24 @@
      const rain=!fresh(s,180)?[]:away?val(s,'3小時降雨機率').map(x=>({
        from:Date.parse(x.StartTime),to:Date.parse(x.EndTime),pop:valid(x.ElementValue?.[0]?.ProbabilityOfPrecipitation,0,100)
      })):s.value.rain
-     if(fresh(s,180)||current)card=turns24(rows,fresh(s,180)?rain:[],now,k,current,alerts,card,official)
+     if(fresh(s,180)||current)card=turns24(rows,fresh(s,180)?rain:[],now,k,reading,alerts,card,official)
      try{
        const warning=warning272(k,fresh(a,30)&&(!away||Array.isArray(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards))?a:null,alerts,now,away?$('area6')?.querySelector('.warn6'):$('warning5'))
        if(fresh(s,180))card=change272(k,s.at,rows,rain,now,card,official)
        if(warning&&card?.[0]==='storm')card=[card[0],warning,...card.slice(2)]
      }catch{}
-     const remember=node=>rendered21.set(hero,{reading24,k,s,a,official,time:stampTime,node})
+     const wet29=rain282(rain,now)
+     card=select29(card,reading,wet29,now,alerts,official)
+     explain29(k,grade,reading||current,card,wet29,away?latest.e&&latest.source?.split(' ')[0]:current?.name)
+     if(card&&!alerts.some(a=>a.start<=now&&a.end>now)){
+       const words=hero.querySelector('.mood-line'),line=words?.textContent||'',note=card.join('')
+       const repeated=['傘','外套','水壺'].some(v=>line.includes(v)&&note.includes(v))
+       if(repeated&&!/節|聖誕|跨年|元旦|元宵|除夕/.test(line)&&prefs.voice!=='brief'&&prefs.voice!=='poet'){
+         const h=new Date(now+8*H).getUTCHours()
+         words.textContent=h<5?'希望你今晚睡得舒服。':h<11?'希望你一路都是綠燈。':h<14?'忙了一上午，辛苦啦。':h<18?'今天過得還好嗎？':'今天辛苦你了。'
+       }
+     }
+     const remember=node=>rendered21.set(hero,{words:hero.querySelector('.mood-line')?.textContent,reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
      const [,context,title,line,value,say]=card,stamp=card.join('|')
      const degree=/°C$/.test(value)?parseFloat(value):NaN

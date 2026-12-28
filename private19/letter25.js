@@ -162,6 +162,8 @@
        if(!v?.days||!Object.entries(v.days).some(valid26)||!Number.isFinite(v.at)||
           v.at>Date.now()+60000||Date.now()-v.at>36*H||memory.get(k)?.at>v.at)throw Error('incomplete week')
        for(const item of Object.entries(v.days))if(item[0]>=iso(Date.now()+8*H)&&!valid26(item))delete v.days[item[0]]
+       const previous29=memory.get(k)
+       if(previous29&&Date.now()-previous29.at<6*H&&Object.entries(previous29.days).some(item=>valid26(item)&&!v.days[item[0]]))return
        throttle26.delete(k);retry26=0
        if(memory.get(k)?.at===v.at&&model?.k===k&&model.at===v.at){memory.get(k).checked=next=Date.now()+1800000;return}
        v.checked=Date.now()+30*60000;memory.delete(k);memory.set(k,v)
