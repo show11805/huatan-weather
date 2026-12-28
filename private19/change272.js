@@ -74,11 +74,11 @@
      if(wet.length||!note)return card
      const down=card[1].includes('低約')
      if(sooner&&down)return [...card.slice(0,5),note+'。']
-     if(!changed||down!==(t[changed]<old.t[changed]))return card
+     if(!changed||t[changed]>=34||down!==(t[changed]<old.t[changed]))return card
      return [...card.slice(0,5),time(changed)+(down?' 比原先預估涼一些。':' 比原先預估暖一些。')]
    }
    if(!note)return card
    const x=sooner?early:changed,up=t[x]>old.t[x]
    return [up?'warm':'cold','天氣有變化',note,sooner?time(x)+' 約':'最新預報約',t[x]+'°C',
-     wet.length?'傘帶著喔，回家那段路別淋濕了。':up?(t[x]>=30?'水壺裝滿點，今天用得上。':'外套挑件好穿脫的，暖了就能脫。'):t[x]>=25?'雖然降了些，晚點還是暖喔。':'回家那段路會涼些，薄外套帶著喔。']
+     wet.length?'傘帶著喔，回家那段路別淋濕了。':up?(t[x]>=30?'水壺裝滿點，今天用得上。':t[x]<18?'氣溫調高了些，外套還用得上。':'外套挑件好穿脫的，暖了就能脫。'):t[x]>=34?'降溫後還是熱，水壺帶著喔。':t[x]>=25?'雖然降了些，晚點還是暖喔。':t[x]<=16?'怕冷的話，帶件暖一點的外套吧。':'風一吹會涼些，薄外套帶著喔。']
  }

@@ -38,3 +38,20 @@ assert.equal(run('both',[20],10,base,now-H),base)
 assert.equal(change('expired',now-14*H,rows([30]),[],now,null),null)
 assert.equal(run('expired',[20],10,null),null)
 console.log('PASS one temperature difference, high rain, official priority, previous edition expiry')
+const text=readFileSync(new URL('./tips21.js',import.meta.url),'utf8')
+const turns=Function('H',text.slice(text.indexOf(' function turns24'),text.indexOf(' function tips21('))+';return turns24')(H)
+let checks=0
+for(const h of [1,6,11,15,19,22])for(const temp of [10,16,19,22,26,29,30,34,36])for(const sign of [-1,1])for(const pop of [0,50,70]){
+ const t=now+(h-12)*H
+ const current={t,temp,high:temp+(sign<0?4.5:0),low:temp-(sign>0?4.5:0)}
+ const from=t-h%3*H
+ const c=turns([],[{from,to:from+3*H,pop}],t,'10007010',current,[])
+ assert(c)
+ if(pop===70)assert.equal(c[0],'rain')
+ else assert.match(c[1],/4.5°C/)
+ assert.doesNotMatch(c[5],/晚點|氣溫會回升|暖了就能脫|傍晚/)
+ if(temp>=30)assert.doesNotMatch(c[5],/外套/)
+ if(temp<=16)assert.doesNotMatch(c[5],/短袖|脫/)
+ checks++
+}
+console.log('PASS observed language',checks)

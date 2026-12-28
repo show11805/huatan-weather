@@ -247,6 +247,7 @@ html=index.read_text('utf8')
 main23=re.search(r'main-[0-9a-f]{16}\.js',html).group()
 packed23=(out/main23).read_text('utf8')
 assert f'name="letters-site" content="{site}"' in html
+assert 'function change272(' in packed23 and 'function warning272(' in packed23, 'Missing revision notices'
 assert 'const enough=(a,b)=>a-b>=4.5' in packed23, 'Missing same-day threshold'
 assert 'function view261(' in packed23 and 'prior27.get(s)' in packed23, 'Missing forecast continuity checks'
 assert f'Scriptable {widget} 小型' in packed23

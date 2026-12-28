@@ -54,10 +54,10 @@
      const score=(extreme?10:0)+Math.min(10,Math.abs(gap))+(wind?2:0)-(n===2?16:0)+(h>=6&&h<=18?1:0)+(temp>=34?temp-33:0)
      const d=new Date(t+8*H),rest=restPlan10(d),off=rest.weekend||rest.now||holidays10(d).length
      let phrase=warm?'薄上衣配件小外套，剛剛好。|厚外套可以先掛回衣櫃啦。|短袖搭件薄外套，熱了也好脫。':'厚外套這下派得上用場了。|熱熱的豆漿，這時候喝最舒服。|圍巾也可以一起拿出來啦。'
-     if(temp>=34)phrase='冰箱裡的涼茶，剛好可以裝一壺。|水壺裝滿，路上有涼水喝。|冰涼的西瓜，這時候吃最對味。'
+     if(temp>=34)phrase='出門帶瓶涼水，路上喝幾口。|水壺裝滿，路上有涼水喝。|冰涼的西瓜，這時候吃最對味。'
      else if(warm&&temp<22)phrase='外套先留著，早晚還用得上。|穿件好脫的外套，熱了也方便。|薄毛衣配外套，穿脫比較方便。'
      else if(!warm&&temp>=20)phrase='怕涼的話，包包裡放件薄外套吧。|薄外套帶著，路上吹風也舒服。'
-     else if(!warm&&h<10)phrase=off?'這種早晨，最想窩在被子裡了。|早餐來碗熱粥，暖呼呼的。|熱牛奶配烤吐司，剛剛好。':'上班路上，穿件擋風的外套吧。|送孩子上學的話，小外套也帶上吧。|早餐來杯熱豆漿，暖暖手。'
+     else if(!warm&&h<10)phrase=off?'這種早晨，最想窩在被子裡了。|早餐來碗熱粥，暖呼呼的。|熱牛奶配烤吐司，剛剛好。':'早上風涼，穿件擋風的外套吧。|送孩子上學的話，小外套也帶上吧。|早餐來杯熱豆漿，暖暖手。'
      else if(!warm&&h>=17)phrase='晚餐來碗熱湯，剛剛好。|晚上那件厚外套用得上囉。|回家路上，外套拉鍊拉高一點吧。'
      const title=warm?(temp>=34?'會很熱喔':gap>=6?'暖不少囉':'會暖一些'):compare&&temp>=18?'會涼一些':compare?(gap>=-7?'會稍微變冷':'會變冷'):wind?'吹風會更涼':'氣溫偏低'
      candidates.push({score,card:[warm?'warm':'cold',['今天的小叮嚀','明天的小叮嚀','後天先知道'][n],when+title,line,value+'°C',pick(phrase)]})
@@ -113,10 +113,10 @@
      const label='比'+compare+(down?'低':'高')+'約 '+delta+'°C'
      const warm=to.temp>=25,thick=to.temp<=16||to.feel!=null&&to.feel<=14
      const morning=h>=5&&h<10&&hour(to.t)<=12
-     const title=down?(done?(warm?'現在沒那麼熱了':'已經轉涼了'):warm?'晚點沒那麼熱了':to.temp>=18?'晚點會涼不少':delta>=8?'晚點會變冷':'晚點會稍微變冷'):
+     const title=down&&to.temp>=34?(done?'降溫後還是熱':'晚點降溫後還是熱'):down?(done?(warm?'現在沒那麼熱了':'已經轉涼了'):warm?'晚點沒那麼熱了':to.temp>=18?'晚點會涼不少':delta>=8?'晚點會變冷':'晚點會稍微變冷'):
        done?(to.temp>=34?'現在已經熱起來了':'氣溫已經回升了'):to.temp>=34?'晚點會熱起來':morning&&temp<18?'早上涼，晚點會暖起來':'晚點氣溫會回升'
-     const say=down?(warm?'晚點還是暖，短袖就很剛好。':thick?'怕冷的話，帶件暖一點的外套吧。':choose(['薄外套帶著，回家路上用得上。','傍晚風一吹，薄外套就派上用場了。'])):
-       to.temp>=30?'水壺帶著，渴了就能喝。':to.temp<20||guarded||reading?.wind>=6?(done?'雖然暖了些，外套先留著喔。':'氣溫會回升，外套還用得上。'):'外套挑件好穿脫的，暖了就能脫。'
+     const say=down?(to.temp>=30?'水壺帶著，渴了就能喝。':warm?(done?'現在穿短袖還是舒服。':'晚點還是暖，短袖就很剛好。'):thick?'怕冷的話，帶件暖一點的外套吧。':choose(['薄外套帶著，回家路上用得上。','風一吹，薄外套就派上用場了。'])):
+       to.temp>=30?'水壺帶著，渴了就能喝。':to.temp<20||guarded||reading?.wind>=6?(done?'雖然暖了些，外套先留著喔。':'氣溫會回升，外套還用得上。'):done?'覺得暖了，外套可以先收進包包裡。':'外套挑件好穿脫的，暖了就能脫。'
      drop24=when+'，'+label
      card=[down&&!warm?'cold':'warm',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
@@ -125,10 +125,10 @@
      return wet?[...baseCard.slice(0,5),'外套和折傘，出門一起帶上吧。']:baseCard
    }
    if(wet?.pop>=70||wet&&!card){
-     if(drop24)rainCard[5]=drop24+'，'+(card[0]==='warm'?'折傘帶著吧。':/厚|暖/.test(card[5])?'傘和厚外套一起帶吧。':'折傘和外套一起帶吧。')
+     if(drop24)rainCard[5]=drop24+'，'+(change.to.temp>=25?'折傘帶著吧。':change.to.temp<=16?'傘和厚外套一起帶吧。':'折傘和外套一起帶吧。')
      return rainCard
    }
-   if(wet&&card)card[5]=card[0]==='cold'?'折傘和外套，今天都用得上。':'也有機會下雨，折傘帶著吧。'
+   if(wet&&card)card[5]=change.to.temp<20?'折傘和外套，今天都用得上。':'也有機會下雨，折傘帶著吧。'
    return card||baseCard
  }
 
