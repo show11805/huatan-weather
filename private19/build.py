@@ -252,7 +252,8 @@ page=page.replace("比一小時前涼了 ","比一小時前降了 ").replace("+'
 page=page.replace("'暖了 ':'涼了 '","'升了 ':'降了 '").replace("?'暖':'涼'","?'升':'降'")
 page=page.replace("if(x.temp<=16)return m>=rise-50&&m<660?'晨風有點涼，帶件外套再出門。':'有點涼，薄外套用得上。';","if(x.temp<16)return '外頭冷，外套穿厚一點喔。';if(x.temp<20)return '外頭涼涼的，外套穿著舒服些。';")
 page=page.replace("if(temp>=32)return ['出門帶瓶水", "if(temp<20)return '外頭涼涼的，外套穿著舒服些。';if(temp>=30)return ['出門帶瓶水")
-page=polish28(page)
+from private19.widget20 import upgrade_widget
+page=upgrade_widget(polish28(page))
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
@@ -266,6 +267,7 @@ assert 'function change272(' in packed23 and 'function warning272(' in packed23,
 assert 'const enough=(a,b)=>a-b>=4.5' in packed23, 'Missing same-day threshold'
 assert 'function view261(' in packed23 and 'prior27.get(s)' in packed23, 'Missing forecast continuity checks'
 assert f'Scriptable {widget} 小型' in packed23
+subprocess.run(['node',str(here/'test-widget20.mjs'),str(out)],check=True)
 assert '/settings-access' in (here/'owner-entry.js').read_text('utf8') and 'huatan-now.show11805' not in packed23
 assert all((out/asset).is_file() for asset in re.findall(r'(?:letters|towns)-[0-9a-f]{16}\.(?:css|js)',html))
 assert html.count('</body>')==1 and 'id="btn-refresh"' in html
