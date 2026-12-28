@@ -173,7 +173,7 @@ update("local75.classList.remove('wait75');status75.remove();","clearTimeout(slo
 import json
 release=json.loads((here/'release.json').read_text('utf8'))
 site,widget=release['site'],release['widget']
-update(' const stamps135=new WeakMap()', ' /* site '+site+' */\n'+(here/'tips21.js').read_text('utf8')+'\n const stamps135=new WeakMap()')
+update(' const stamps135=new WeakMap()', ' /* site '+site+' */\n'+(here/'change272.js').read_text('utf8')+'\n'+(here/'tips21.js').read_text('utf8')+'\n const stamps135=new WeakMap()')
 update(' return {prepareTheme20,quiet175,edition16',' return {tips21,prepareTheme20,quiet175,edition16')
 update("    one('#week .wd')?.classList.toggle('today',!stale);restore18();invalidate20();","    one('#week .wd')?.classList.toggle('today',!stale);if(!WL.isAway())WL.tips21(liveSnapshot);restore18();invalidate20();")
 update('   refresh80();age175()', '   refresh80();age175();tips21()')

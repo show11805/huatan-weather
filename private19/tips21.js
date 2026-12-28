@@ -116,7 +116,7 @@
      const title=down?(done?(warm?'現在沒那麼熱了':'已經轉涼了'):warm?'晚點沒那麼熱了':to.temp>=18?'晚點會涼不少':delta>=8?'晚點會變冷':'晚點會稍微變冷'):
        done?(to.temp>=34?'現在已經熱起來了':'氣溫已經回升了'):to.temp>=34?'晚點會熱起來':morning&&temp<18?'早上涼，晚點會暖起來':'晚點氣溫會回升'
      const say=down?(warm?'晚點還是暖，短袖就很剛好。':thick?'怕冷的話，帶件暖一點的外套吧。':choose(['薄外套帶著，回家路上用得上。','傍晚風一吹，薄外套就派上用場了。'])):
-       to.temp>=30?'水壺帶著，渴了就能喝。':to.temp<20||guarded||reading?.wind>=6?'氣溫會回升，外套還用得上。':'外套挑件好穿脫的，暖了就能脫。'
+       to.temp>=30?'水壺帶著，渴了就能喝。':to.temp<20||guarded||reading?.wind>=6?(done?'雖然暖了些，外套先留著喔。':'氣溫會回升，外套還用得上。'):'外套挑件好穿脫的，暖了就能脫。'
      drop24=when+'，'+label
      card=[down&&!warm?'cold':'warm',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
@@ -137,7 +137,7 @@
    const away=isAway(),k=active,hero=away?$('view6'):$('local6')?.querySelector('.vista')
    if(!hero)return
    const old=hero.nextElementSibling?.matches('.memo21')?hero.nextElementSibling:null
-   if(!toggle21.checked){rendered21.delete(hero);old?.remove();return}
+   if(!toggle21.checked){document.querySelectorAll('[data-change272]').forEach(n=>n.remove());rendered21.delete(hero);old?.remove();return}
    try{
      const now=Date.now(),feeds=snapshot21?.feeds,s=away?latest.s:feeds?.forecast,a=away?latest.alerts:feeds?.alerts
      const fresh=(v,m)=>v&&!v.error&&now-v.at>=-60000&&now-v.at<m*60000
@@ -172,6 +172,11 @@
        from:Date.parse(x.StartTime),to:Date.parse(x.EndTime),pop:valid(x.ElementValue?.[0]?.ProbabilityOfPrecipitation,0,100)
      })):s.value.rain
      if(fresh(s,180)||current)card=turns24(rows,fresh(s,180)?rain:[],now,k,current,alerts,card,official)
+     try{
+       const warning=warning272(k,fresh(a,30)&&(!away||Array.isArray(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards))?a:null,alerts,now,away?$('area6')?.querySelector('.warn6'):$('warning5'))
+       if(fresh(s,180))card=change272(k,s.at,rows,rain,now,card,official)
+       if(warning&&card?.[0]==='storm')card=[card[0],warning,...card.slice(2)]
+     }catch{}
      const remember=node=>rendered21.set(hero,{reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
      const [kind,label,title,line,value,say]=card,stamp=card.join('|')
