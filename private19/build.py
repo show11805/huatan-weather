@@ -234,6 +234,8 @@ for old,new in {
  '下班回家，':'回家的時候，','下班遇到雨':'回家遇到雨','下班了，別把傘留在公司喔。':'要回家啦？傘也帶上喔。','下班風涼':'傍晚風涼','下班帶把傘':'回家帶把傘','下班了嗎？':'到家了嗎？','今天工作還順嗎？':'今天過得還順嗎？','先把手邊的忙完，雨大就晚點走。':'雨大了，等小一點再走吧。','星期五啦，晚上吃什麼？':'星期五啦，這週辛苦你了。'
 }.items():
     page=page.replace(old,new)
+from private19.layout26 import polish26
+page=polish26(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')

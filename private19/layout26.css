@@ -1,0 +1,100 @@
+/* Keep controls in document flow, including when system type is enlarged. */
+#body6 #top #warning5[hidden],#below6 #nowCare[hidden],#below6 #nowTip:empty,#light #little[hidden]{display:none!important}
+#body6 #top nav{position:static!important;inset:auto;display:grid;grid-template-columns:repeat(4,1fr);margin:16px auto 8px;box-shadow:none;backdrop-filter:none;max-width:100%;border-radius:12px;overflow:hidden}
+#body6 #top nav a{display:grid;place-items:center;min-height:44px;letter-spacing:.08em;text-decoration:none}
+#body6.interim #top nav{display:none}
+#body6 #top :is(#tabs6 button,#mode61,#sizes>summary,#post6,#choose6,#refresh,#refresh6),#body6 #sizes button{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#body6 #top :is(#mode61,#sizes>summary,#post6,#choose6,#refresh,#refresh6){min-width:44px}
+#body6 #top #tabs6{column-gap:5px}
+#body6 :is(#top,#letter25,#below6) :is(button,summary,a):active{background-color:#819d981e!important}
+#body6 :is(button,summary,a):focus-visible{outline:2px solid var(--accent61);outline-offset:-3px}
+#body6 #sizes :is(label,summary,button){line-height:1.55}
+#body6 #top .vista{isolation:isolate}
+#body6 #top .vista .mood-line{line-height:1.69!important;line-break:strict;letter-spacing:.052em;text-wrap:balance}
+#body6 #top .words :is(h2,#hello){letter-spacing:.085em}
+#body6 :is(.reading,.degrees,.row6,.times6,#slots5,.days6,#metrics,#week,#body25,.solar80){font-variant-numeric:tabular-nums}
+#body6 #top .reading :is(#feels,.feel6){font-weight:450;letter-spacing:.064em}
+#body6 #top .reading :is(#stamp,small){letter-spacing:.036em;line-height:1.6}
+#body6 #top .vista .degrees{font-kerning:none;line-height:1.06}
+#body6 #top .vista .grain90{display:none}
+#body6 #below6 .moment{display:block;margin-block:25px 10px;padding-block:0;min-height:0}
+#body6 #below6 .moment :is(#nowCare,#nowTip){line-height:1.8;text-wrap:pretty}
+#body6 #light #little{margin:24px auto 4px;padding:14px 0 0;max-width:440px}
+#body6 #light #little time:before{display:none}
+#body6 #light #little time{font-variant-numeric:tabular-nums}
+#body6 #light .solar{margin-top:8px}
+#body6 #below6 .duet{gap:10px 32px;margin:24px 0 0;align-items:start}
+#body6 .duet :is(#today,#tomorrow){padding:0;margin:0;min-height:0;scroll-margin-top:12px}
+#body6 .duet section:has(>.expand61:not([open]))>h2{display:none}
+#body6 .duet .expand61{padding:0;margin:0}
+#body6 .duet .expand61>summary{padding:15px 3px;line-height:1.65;min-height:48px;font-size:15px;letter-spacing:.04em;color:var(--ink61)}
+#body6 #week,#body6 #light{scroll-margin-top:12px}
+#body6 #week .wrow,#body6 #area6 .days6{line-height:1.58}
+#body6 #mail25,#body6 #letter25{--accent25:#dbbd8c;--edge25:#384d52;--paper25:#152a31;--ink25:#f6efdf;--muted25:#bdd1cf}
+html:is([data-theme=white],[data-theme=paper]) #body6 :is(#mail25,#letter25){--accent25:#875625;--edge25:#e1ddd1;--paper25:#fffefb;--ink25:#183638;--muted25:#536667;--panel25:#f6f4eb}
+html[data-theme=white] #body6{background-color:#fff;--ink61:#183638;--accent61:#875625}
+html[data-theme=white] #body6 #top .vista :is(.words,.reading,#stamp,#feels,.age62){color:#143338!important;text-shadow:none!important}
+html[data-theme=white] #body6 #top .vista:after{pointer-events:none}
+#body6 #mail25 .stamp25{opacity:.9}
+#body6 #mail25:not(.sealed25) .stamp25{opacity:.76}
+#body6 #mail25 .line25{min-width:0;flex-wrap:wrap;row-gap:2px}
+#body6 #mail25 #read25 strong{line-height:1.52;text-wrap:pretty;white-space:normal;overflow:visible}
+#body6 #letter25 #body25{overscroll-behavior:contain}
+#body6 #letter25 #body25 section{padding-block:23px}
+#body6 #letter25 #body25 p{line-break:strict;text-wrap:pretty;line-height:1.83;letter-spacing:.024em}
+#body6 #letter25 #body25 h3 small{white-space:nowrap;margin-inline-start:4px;letter-spacing:.02em}
+#letter25 #body25 .rain26{display:inline-block;white-space:nowrap;color:var(--muted25);font-size:.94em}
+#body6 #letter25 #body25 .cue25{margin-top:9px;color:var(--accent25)}
+@media(min-width:960px){
+ #body6 #below6 #week,#body6 #area6 .forecast20{max-width:900px;margin-inline:auto}
+ #body6 #top #area6 :is(.legend61,.days6){grid-template-columns:1fr 1.65fr 2fr 1fr}
+ #body6 #below6 .moment{display:grid;grid-template-columns:30% 1fr;gap:2px 24px;align-items:center}
+ #body6 #below6 .moment :is(#nowCare,#nowTip,#change85,#yester5){grid-column:2}
+ #body6 #below6 .moment :is(#nowCare,#nowTip){grid-row:1/3}
+}
+@media(max-width:680px){
+ #body6 #top #mail25 #read25{padding-block:10px;min-height:72px}
+ #body6 #letter25 #body25 h3{letter-spacing:.03em}
+ #body6 #top .reading :is(#stamp,small){font-size:13px}
+ #body6 #top .vista .mood-line{letter-spacing:.04em}
+ #body6 #below6 .moment{margin-block:20px 8px}
+ #body6 #week .week-curve:not(:focus-within){content-visibility:auto;contain-intrinsic-size:auto 200px}
+}
+@media(max-width:380px){
+ #body6 #mail25 small{display:none}
+ #body6 #mail25 .stamp25{display:none}
+ #body6 #mail25 #read25{padding-right:45px}
+}
+
+#body6 #top #sizes:not([open]) .fs{display:none!important}
+#body6 #backtop{position:static;display:block;margin:8px auto 24px;min-width:44px;min-height:44px}
+#body6 #backtop[hidden],body#body6.away6 #backtop{display:none!important}
+#body6 #top nav:after{display:none}
+#body6 #top .vista .reading{contain:layout}
+
+#body6 .duet section>h2{display:none}
+#body6 #below6 .duet .expand61[open]>summary{color:var(--accent61)!important}
+@media(max-width:850px){
+ #body6 #week .week-curve:not(:focus-within){contain-intrinsic-size:auto 160px}
+ #body6 #light:not(:focus-within){content-visibility:auto;contain-intrinsic-size:auto 880px}
+ #body6 #top .vista :is(.mood-line,#stamp,.age62,.words,.reading){text-shadow:none!important}
+}
+
+/* A complete SVG already paints its sky. Keep the original background on fallback views. */
+#body6 #top :is(#local6 .vista,#area6 #view6):has(>img.print12){
+ background:#263948!important;box-shadow:none!important
+}
+html:is([data-theme=white],[data-theme=paper]) #body6 #top :is(#local6 .vista,#area6 #view6):has(>img.print12){background:#edf0ed!important}
+#body6 #top :is(#local6 .vista,#area6 #view6):has(>img.print12)::before,
+#body6 #top :is(#local6 .vista,#area6 #view6):has(>img.print12)::after{content:none!important;display:none!important}
+#body6 #top :is(#local6 .vista,#area6 #view6)>img.print12{border-radius:0!important;backface-visibility:visible}
+#body6 #top :is(#local6 .vista,#area6 #view6) :is(.words,.reading,.words *, .reading *){text-shadow:none!important;isolation:auto;filter:none}
+#body6 #top :is(#local6 .vista,#area6 #view6) .degrees sup{margin-inline-start:.11em;top:.24em}
+
+#body6 #area6 .links26{display:flex;align-items:stretch;margin:16px 0 10px;background:#7f9e9b12;border-block:1px solid #96a59836;border-radius:12px;overflow:hidden}
+#body6 #area6 .links26 button{flex:1;min-width:0;min-height:44px;touch-action:manipulation;letter-spacing:.08em;background:transparent;color:var(--ink61);font:500 15px/1.5 system-ui;border:0;box-shadow:none;padding:6px 2px}
+#body6 #area6 .links26 button:active{background:#819d981e}
+#body6 #area6 :is(#period800,#period801,.forecast20,.solar80){scroll-margin-block-start:15px}
+#body6 #letter25 #body25 .temp26{display:inline-block;white-space:nowrap}
+#body6 #letter25 #body25 .cue25{line-break:strict;text-wrap:balance}
+#body6 #letter25 #body25 h3{line-break:strict;text-wrap:balance}

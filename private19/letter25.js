@@ -1,7 +1,7 @@
  const mailNode25=$('mail25')
  // One issue per Taiwan week. UI stays usable when background data is unavailable.
  const letter25=(()=>{
-  const D=86400000,root=$('mail25'),read=$('read25'),modal=$('letter25'),article=$('body25')
+  const D=86400000,root=$('mail25'),later=$('later25'),read=$('read25'),modal=$('letter25'),article=$('body25')
   const iso=t=>new Date(t).toISOString().slice(0,10),md25=t=>iso(t).slice(5).replace('-','/'),label=t=>'週'+'日一二三四五六'[new Date(t).getUTCDay()]
   let epoch=0,task=null,next=0,current='',model=null,timer,base='',prev='',opened='',memory=new Map()
   const locationName=k=>k==='10007080'?'花壇':places[k][1]
@@ -27,7 +27,7 @@
     const list=days.filter(v=>v.ready&&v.t>=day),changes=[]
     for(const x of list){
       const diff=source.changes?.[x.d]
-      if(!diff||now-diff[0]>36*H||!Array.isArray(diff[1]))continue
+      if(!diff||now-diff[0]>36*H||!Array.isArray(diff[1])||!diff[1].slice(0,2).every(Number.isFinite))continue
       const [lo,hi,pop,,cold]=diff[1]
       const temp=(n,l)=>x.tag+l+'比原先'+(n>0?'高':'低')+Math.abs(n)+'°C'
       if(x.cold&&x.cold!==cold)changes.push(x.tag+'有'+x.cold+'影響')
@@ -46,20 +46,29 @@
     const festive=days.map(x=>x.holiday).filter(Boolean)
     return {k,id,date,year,no,day,sun,days,list,changes,hot,low,wet,dry,headline,drop,fall,at:ok?source.at:0,fest:festive.find(f=>f==='元旦')||festive[0],month:new Date(monday).getUTCMonth()+1}
   }
+  const editions26=new Map()
+  let displayed26='',retry26=0
+  const throttle26=new Map()
   function draw(){
-    model=data(active,Date.now())
+    const now=Date.now(),raw=memory.get(active),saved=editions26.get(active),minute=Math.floor(now/60000)
+    if(saved&&saved.raw===raw&&saved.minute===minute&&(!raw||now-raw.at<=36*H))model=saved.model
+    else{
+      model=data(active,now)
+      editions26.delete(active);editions26.set(active,{minute,model,raw})
+      if(editions26.size>4)editions26.delete(editions26.keys().next().value)
+    }
     const {k,id,sun,headline,date,fest,month}=model
     const seen=opened===id||get('opened25','')===id
     const invite=sun&&!seen&&get('later25','')!==id&&prev!==id
     const title=(sun?'下週':'本週')+'天氣來信'
-    const key=[k,id,seen,invite,headline,title,fest].join('|')
+    const key=[k,id,seen,invite,headline,title,fest,model.changes.length].join('|')
     if(root.dataset.key===key)return
     root.dataset.key=key
     root.classList.toggle('sealed25',invite)
-    $('later25').hidden=!invite
-    $('postal25').textContent=title+'　'+date+'　›'
-    read.innerHTML='<span class="line25">'+env(seen)+esc(invite?'下週'+locationName(k)+'天氣的信到了':title)+(invite?'':'<small>'+date+'</small>')+'</span><strong>'+esc(invite?'打開看看下週天氣來信':headline)+'</strong>'+stamp(fest,month,seen)+'<span class="arrow25">›</span>'
-    read.setAttribute('aria-label',read.innerText.replace(/\s+/g,' ')+'，閱讀完整週報')
+    later.hidden=!invite
+    const caption=title+'　'+date+'　›';if($('postal25').textContent!==caption)$('postal25').textContent=caption
+    read.innerHTML='<span class="line25">'+env(seen)+esc(invite?'下週'+locationName(k)+'天氣的信到了':title)+(invite?'':'<small>'+(model.changes.length?'已更新':date)+'</small>')+'</span><strong>'+esc(invite?'打開看看下週天氣來信':headline)+'</strong>'+stamp(fest,month,seen)+'<span class="arrow25">›</span>'
+    read.setAttribute('aria-label',read.textContent.replace(/\s+/g,' ')+'，閱讀完整週報')
   }
   function letter(x){
    const {id,k,sun,date,year,no,day,days,list,changes,hot,low,wet,dry,headline,drop,fall,at,fest,month}=x
@@ -94,7 +103,8 @@
    }
    const segments=groups.map(g=>{
     const a=g[0],pop=g.map(x=>x.pop).filter(Number.isFinite)
-    return '<section><h3>'+tag(a)+(g.length>1?' ～ '+tag(g.at(-1)):'')+'</h3><p>'+esc((a.cold?a.cold+'影響，':'')+(a.wx?a.wx+'。':'')+'高溫約 '+range(g,'hi')+'，低溫約 '+range(g,'lo')+'。'+(pop.length?'降雨機率最高 '+Math.max(...pop)+'%。':''))+'</p>'+(cues.has(g)?'<p class="cue25">'+esc(cues.get(g))+'</p>':'')+'</section>'
+    const rain=pop.length?'<span class="rain26">降雨機率最高 '+Math.max(...pop)+'%。</span>':''
+    return '<section><h3>'+tag(a)+(g.length>1?' ～ '+tag(g.at(-1)):'')+'</h3><p>'+esc((a.cold?a.cold+'影響，':'')+(a.wx?a.wx+'。':''))+'<span class="temp26">低溫約 '+range(g,'lo')+'，</span><span class="temp26">白天高溫約 '+range(g,'hi')+'。</span>'+rain+'</p>'+(cues.has(g)?'<p class="cue25">'+esc(cues.get(g))+'</p>':'')+'</section>'
    }).join('')
    const notes=hot?[['較暖的一天',hot.tag+'，高溫約 '+hot.hi+'°C'],['早晚穿搭',low.tag+'低溫約 '+low.lo+'°C，'+(low.lo<=16?'暖外套先留著':low.lo<21?'薄外套帶著':'輕便短袖就好')],['帶傘日',wet.length?wet.map(v=>v.tag).join('、'):list.some(x=>x.pop==null)?'部分時段待補':'目前沒有達 50% 的時段'],['洗曬衣物',dry.length?dry.slice(0,3).map(v=>v.tag).join('、')+'有陽光，降雨機率較低':'目前還沒有明顯適合的日子'],['降溫幅度',drop?fall.tag+'白天比前一天低 '+drop+'°C':'目前沒有明顯降溫']]:[]
    const missing=days.filter(v=>v.t>=day&&!v.ready).map(v=>v.tag)
@@ -107,7 +117,11 @@
   }
   function open(){
    draw();const v=model
-   article.innerHTML=letter(v)
+   const key=[v.k,v.id,v.at,v.day,v.sun,v.sun&&new Date(Date.now()+8*H).getUTCHours(),v.headline,v.changes.join(),prefs.welcome,prefs.nick,Math.floor(Date.now()/3600000)].join('|')
+   if(key!==displayed26){
+     article.innerHTML=letter(v)
+     displayed26=key
+   }
    if(!modal.open)modal.showModal()
    modal.scrollTop=0;article.scrollTop=0;article.focus({preventScroll:true})
    if(v.list.length){opened=v.id;set('opened25',opened);draw()}
@@ -117,7 +131,7 @@
    if(document.hidden||ask10)return
    const k=active,now=Date.now()
    if(k!==current){
-     current=k;epoch++;clearTimeout(timer);task?.abort();task=null;next=0
+     current=k;retry26=throttle26.get(k)?.count||0;epoch++;clearTimeout(timer);task?.abort();task=null;next=0
      if(memory.has(k))next=memory.get(k).checked||0
      if(!memory.has(k)){
        const cache=get('weekly25',null)
@@ -127,6 +141,7 @@
    const issueKey=Math.floor((now+8*H)/H)
    if(model&&model.k===k&&base!==issueKey&&new Date(now+8*H).getUTCDay()===0&&new Date(now+8*H).getUTCHours()===17)next=0
    if(base!==issueKey||model?.k!==k){base=issueKey;draw()}
+   if((throttle26.get(k)?.until||0)>now)return
    if(task||now<next&&!force||!navigator.onLine||window.lettersEconomy23&&!force)return
    next=now+30*60000
    const seq=++epoch
@@ -137,9 +152,18 @@
      const controller=task=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000)
      try{
        const r=await fetch('/letter25/'+k,{signal:controller.signal,priority:'low'})
+       if(r.status===401||r.status===403||r.status===429){throttle26.set(k,{until:Date.now()+1800000,count:2});return}
        if(!r.ok)throw Error()
        const v=await r.json()
-       if(seq!==epoch||active!==k||!v?.days||!Number.isFinite(v.at)||v.at>Date.now()+60000||Date.now()-v.at>36*H||memory.get(k)?.at>v.at)return
+       if(seq!==epoch||active!==k)return
+       const valid26=([date,row])=>date>=iso(Date.now()+8*H)&&Array.isArray(row)&&row.length>=2&&
+         row.slice(0,2).every(t=>Number.isFinite(t)&&t>=-40&&t<=55)&&row[0]<=row[1]&&
+         (row[2]==null||Number.isFinite(row[2])&&row[2]>=0&&row[2]<=100)
+       if(!v?.days||!Object.entries(v.days).some(valid26)||!Number.isFinite(v.at)||
+          v.at>Date.now()+60000||Date.now()-v.at>36*H||memory.get(k)?.at>v.at)throw Error('incomplete week')
+       for(const item of Object.entries(v.days))if(item[0]>=iso(Date.now()+8*H)&&!valid26(item))delete v.days[item[0]]
+       throttle26.delete(k);retry26=0
+       if(memory.get(k)?.at===v.at&&model?.k===k&&model.at===v.at){memory.get(k).checked=next=Date.now()+1800000;return}
        v.checked=Date.now()+30*60000;memory.delete(k);memory.set(k,v)
        if(memory.size>4)memory.delete(memory.keys().next().value)
        if(k===prefs.base||k===home&&!prefs.base)set('weekly25',{k,data:v})
@@ -148,15 +172,27 @@
        if(seq!==epoch||active!==k)return
        draw()
        if(modal.open&&model.k===k&&!article.querySelector('section')&&model.list.length)open()
-     }catch{if(seq===epoch)next=Date.now()+5*60000}
+     }catch{if(seq===epoch){next=Date.now()+[2,8,30][Math.min(2,retry26++)]*60000;throttle26.set(k,{until:next,count:retry26})}}
      finally{clearTimeout(timeout);if(task===controller)task=null}
    },force?0:450)
   }
   read.onclick=open
-  $('later25').onclick=()=>{prev=model.id;set('later25',prev);draw()}
+  later.onclick=()=>{prev=model.id;set('later25',prev);draw()}
   $('postal25').onclick=()=>{$('post').close();open()}
   $('close25').onclick=()=>modal.close()
-  modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()})
+  const outside26=e=>{
+    const r=modal.getBoundingClientRect()
+    return e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)
+  }
+  let down26
+  modal.addEventListener('pointerdown',e=>{down26=e.isPrimary&&e.button===0&&outside26(e)?e:null})
+  modal.addEventListener('pointercancel',()=>{down26=null})
+  modal.addEventListener('pointermove',e=>{if(down26&&Math.hypot(e.clientX-down26.clientX,e.clientY-down26.clientY)>9)down26=null})
+  modal.addEventListener('click',e=>{
+    if(down26&&outside26(e)&&Math.hypot(e.clientX-down26.clientX,e.clientY-down26.clientY)<10)modal.close()
+    down26=null
+  })
+  modal.addEventListener('close',()=>{down26=null})
   document.addEventListener('wake24',()=>refresh())
   addEventListener('connected18',()=>refresh(true))
   everyMinute18(()=>refresh())
