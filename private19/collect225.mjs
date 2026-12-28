@@ -1,3 +1,4 @@
+import {inspect27} from './quality27.mjs'
 import {forecastRain,codisRain} from './rain225.mjs'
 import fs from 'node:fs'
 import cat from './catalog225.json' with {type:'json'}
@@ -50,7 +51,7 @@ export async function collect(keys,d,all=false,withWeek=false){
   if(typeof n==='string'){
    const j=await cwa(n);for(const s of j.Station)if(s.StationId&&s.GeoInfo)stations[s.StationId]=s;return
   }
-  const w=n%4===3,r=await cwa('F-D0047-'+String(n).padStart(3,'0')+'?ElementName='+encodeURIComponent(w?weekFields:'溫度,3小時降雨機率'))
+  const w=n%4===3,r=await cwa('F-D0047-'+String(n).padStart(3,'0')+'?ElementName='+encodeURIComponent(w?weekFields:'溫度,體感溫度,3小時降雨機率'))
   for(const t of r.Locations[0].Location)(w?week:short)[t.Geocode]=t
  })
  const coords=k=>k==='10007080'?[24.025,120.537]:places[k].slice(2,4)
@@ -91,7 +92,10 @@ export async function collect(keys,d,all=false,withWeek=false){
     const l=Date.parse(x.StartTime),r=Date.parse(x.EndTime),high=e.ElementName==='最高溫度',value=num(x.ElementValue[0][high?'MaxTemperature':'MinTemperature'])
     if(value!==null&&r-l===12*H&&l>=base&&l<base+168*H)periods.push([(l-base)/H,high?1:0,value])
   }
-  data[k]={pairing,h:Object.values(h),periods,pop:forecastRain(q?.WeatherElement,base)}
+  const start=Math.floor(Date.now()/H)*H
+  const feel=new Set((q?.WeatherElement?.find(e=>e.ElementName==='體感溫度')?.Time||[]).filter(r=>num(r.ElementValue?.[0]?.ApparentTemperature)!==null).map(r=>Date.parse(r.DataTime)))
+  const feelGaps=Array.from({length:6},(_,i)=>start+(i+1)*H).filter(t=>!feel.has(t)).length
+  data[k]={check:inspect27(s,rows,start),feelGaps,pairing,h:Object.values(h),periods,pop:forecastRain(q?.WeatherElement,base)}
  }
  await pool(keys,2,async k=>{
   const id=data[k].pairing.id

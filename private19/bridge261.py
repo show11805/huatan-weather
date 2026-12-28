@@ -68,4 +68,28 @@ const pulse18=new EventTarget()""")
       if(feel.textContent!==label)feel.textContent=label
     }
     const prefix=x?.station===""")
+    # Display-only prior issue. Weak keys allow the existing feed cache to evict it.
+    swap(' function view261(',''' const prior27=new WeakMap()
+ function view261(''')
+    swap('        keep91(path,v);return v','''        if(kind==='short'&&old&&old!==v&&old.at<v.at&&Date.now()-old.at<90*60000)prior27.set(v,{at:old.at,data:old.data})
+        if(kind==='obs'&&old&&Date.parse(old.data?.ObsTime?.DateTime)>Date.parse(v.data?.ObsTime?.DateTime))return old
+        keep91(path,v);return v''')
+    swap("   const next=base+H, canUse=",'''   const prior=prior27.get(s),safe=prior&&now-prior.at<90*60000
+   const next=base+H, canUse=''')
+    swap('   if(canUse&&(!label', '''   if(safe){
+     const prefix=hm(prior.at)+' 查詢 · '
+     if(!label){
+       const prev=sky(point(prior,'天氣現象','Weather',now))
+       if(prev)label=prefix+'預報 '+prev
+     }
+     if(!apparent){
+       const value=valid(point(prior,'體感溫度','ApparentTemperature',base),-60,75)
+       if(value!==null)apparent=prefix+'預報體感 '+value+'°'
+     }
+     if(temp===null){
+       temp=valid(point(prior,'溫度','Temperature',base))
+       if(temp!==null)source=prefix+'預報 '+hm(base)
+     }
+   }
+   if(canUse&&(!label''')
     return page

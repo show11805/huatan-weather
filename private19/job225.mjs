@@ -2,6 +2,7 @@ import {sendWeekly25} from './weekly225.mjs'
 import {changhuaRain} from './rain225.mjs'
 import {bulletins} from './cold225.mjs'
 import {allWeeks,collect,day,fixed,shift} from './collect225.mjs'
+import {analyze27} from './quality27.mjs'
 import {score} from './score225.mjs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
@@ -56,6 +57,7 @@ try{
  s.bulletin=cold.out
  s.obs['10007010']={id:'A0G720',rain:changhuaRain(obs),v:Object.fromEntries(obs.filter(o=>Number.isFinite(o.temp)&&o.temp>=-45&&o.temp<=55).map(o=>[o.t,o.temp]))}
  const summary=score(s,archive,logs)
+ try{analyze27(s,archive,logs,summary)}catch{console.warn('::warning::Quality diagnostics deferred')}
  // Daily logs retain matched amounts. Do not duplicate hourly gauge arrays in raw snapshots.
  for(const o of Object.values(s.obs))delete o.rain
  const total=Object.keys(s.data).length
@@ -81,11 +83,24 @@ try{
  const quality={at:s.saved,total,rainSites,archivedRain:Math.max(0,...existing.map(completeRain),(newSlot||repair)&&saveForecast?rainSites:0),tomorrow:archivedSlots,samples,forecast:s.audit.ok,paired:paired.length,observed,damaged:damaged.size}
  const incomplete=s.audit.ok<total||observed<paired.length||damaged.size>0
  const protect=!saveForecast||observed<Math.ceil(paired.length*.8)
+ quality.review27=Object.keys(summary.monitor27?.issues||{}).length
+ quality.missing27=!summary.monitor27
  summary.quality=quality
  const recent=Object.fromEntries([1,2,3,4].map(n=>{const d=shift(s.d,-n);return [d,pack(logs[d])]}))
  for(const d of Object.keys(recent))if(damaged.has('log:'+d)&&!Object.values(logs[d]).some(r=>Object.keys(r.points).length))delete recent[d]
  summary.ignored=[...damaged].filter(k=>k.startsWith('log:')&&!recent[k.slice(4)])
- const receipt=await call({op:'save',d:s.d,raw:pack(s),logs:recent,summary,protect,saveForecast,repair:!!repair})
+ const payload={op:'save',d:s.d,raw:pack(s),logs:recent,summary,protect,saveForecast,repair:!!repair}
+ // Leave room for the original archive even if optional diagnostics grow.
+ if(Buffer.byteLength(JSON.stringify(payload))>470000){
+  delete summary.monitor27
+  for(const w of Object.values(summary.windows))delete w.q27
+  quality.missing27=true
+  for(const d of Object.keys(recent)){
+   for(const rec of Object.values(logs[d])){delete rec.q27;delete rec.weekSaved}
+   recent[d]=pack(logs[d])
+  }
+ }
+ const receipt=await call(payload)
  await sendWeekly25(call,weekly25,cold)
  if(!receipt.ok||!receipt.audit?.saved)throw Error('Missing forecast receipt')
  if(receipt.audit.retry&&!protect)throw Error('Archive incomplete')

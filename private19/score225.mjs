@@ -45,7 +45,11 @@ export function score(s,archive,logs){
     const t=at(a.d)+h*H,end=t+12*H
     if(t<=a.saved||end<=at(d)||end>at(d)+24*H)continue
     const values=Array.from({length:12},(_,i)=>obs[t+i*H])
-    if(values.every(Number.isFinite))rec.week[[a.d,t,high]]=x-(high?Math.max:Math.min)(...values)
+    if(values.every(Number.isFinite)){
+     const key=[a.d,t,high]
+     rec.week[key]=x-(high?Math.max:Math.min)(...values)
+     ;(rec.weekSaved??={})[key]=a.saved
+    }
    }
    daily[k]=rec
   }
