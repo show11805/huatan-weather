@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const H=3600000,now=Date.parse('2026-12-28T12:00:00+08:00')
 const db=new Map()
-const [change,warn]=Function('H','get','set',readFileSync(new URL('./change272.js',import.meta.url),'utf8')+';return [change272,warning272]')(H,k=>db.get(k),(k,v)=>db.set(k,v))
+const source=readFileSync(new URL('./tips21.js',import.meta.url),'utf8')
+const [change,warn]=Function('H','get','set',source.slice(source.indexOf(' function care273'),source.indexOf(' function tips21('))+readFileSync(new URL('./change272.js',import.meta.url),'utf8')+';return [change272,warning272]')(H,k=>db.get(k),(k,v)=>db.set(k,v))
 const rows=a=>a.map((temp,i)=>({t:now+(i+1)*H,temp}))
 const rain=pop=>[{from:now,to:now+3*H,pop}]
 const run=(k,v,p=10,c,at=now)=>change(k,at,rows(v),rain(p),now,c)
@@ -48,9 +49,11 @@ for(const h of [1,6,11,15,19,22])for(const temp of [10,16,19,22,26,29,30,34,36])
  const c=turns([],[{from,to:from+3*H,pop}],t,'10007010',current,[])
  assert(c)
  if(pop===70)assert.equal(c[0],'rain')
+ else if(sign>0&&h>=12&&temp<23)assert.match(c[1],/小叮嚀/)
  else assert.match(c[1],/4.5°C/)
  assert.doesNotMatch(c[5],/晚點|氣溫會回升|暖了就能脫|傍晚/)
- if(temp>=30)assert.doesNotMatch(c[5],/外套/)
+ if(temp>=30)assert.doesNotMatch(c.join(''),/外套|偏涼|涼不少/)
+ if(temp<20)assert.doesNotMatch(c.join(''),/回暖|暖了|偏暖|熱起來|短袖/)
  if(temp<=16)assert.doesNotMatch(c[5],/短袖|脫/)
  checks++
 }

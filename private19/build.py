@@ -238,6 +238,11 @@ from private19.layout26 import polish26
 page=polish26(page)
 from private19.bridge261 import bridge261
 page=bridge261(page)
+page=page.replace("temp<y?'別忘了添衣。'", "temp<y&&temp<20?'別忘了添衣。'").replace("昨天的暖意退了，今天多帶一件。","今天的氣溫比昨天低一些。")
+page=page.replace("比一小時前涼了 ","比一小時前降了 ").replace("+'°，出門多帶件外套。'", "+'°。'")
+page=page.replace("'暖了 ':'涼了 '","'升了 ':'降了 '").replace("?'暖':'涼'","?'升':'降'")
+page=page.replace("if(x.temp<=16)return m>=rise-50&&m<660?'晨風有點涼，帶件外套再出門。':'有點涼，薄外套用得上。';","if(x.temp<16)return '外頭冷，外套穿厚一點喔。';if(x.temp<20)return '外頭涼涼的，外套穿著舒服些。';")
+page=page.replace("if(temp>=32)return ['出門帶瓶水", "if(temp<20)return '外頭涼涼的，外套穿著舒服些。';if(temp>=30)return ['出門帶瓶水")
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')

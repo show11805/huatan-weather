@@ -42,7 +42,7 @@
       if(list[i].t-list[i-1].t===D&&diff>drop){fall=list[i];drop=diff}
     }
     const wet=list.filter(x=>x.pop>=50),dry=list.filter(x=>x.pop!=null&&x.pop<=20&&/晴/.test(x.wx)&&!/雨/.test(x.wx))
-    const headline=changes[0]||(!list.length?'這週的預報還在等氣象署更新':drop>=4?fall.tag+'白天比前一天低約 '+drop+'°C':wet.length?wet[0].tag+'出門，折傘放包包裡':hot.hi>=34?hot.tag+'上看 '+hot.hi+'°C，白天偏熱':low.lo<=16?low.tag+'低溫約 '+low.lo+'°C，外套帶著':hot.tag+'白天約 '+hot.hi+'°C，'+(hot.hi>=26?'有點暖':'早晚留件外套'))
+    const headline=changes[0]||(!list.length?'這週的預報還在等氣象署更新':drop>=4?fall.tag+'白天比前一天低約 '+drop+'°C':wet.length?wet[0].tag+'出門，折傘放包包裡':hot.hi>=34?hot.tag+'上看 '+hot.hi+'°C，白天偏熱':low.lo<=16?low.tag+'低溫約 '+low.lo+'°C，外套帶著':hot.tag+'白天約 '+hot.hi+'°C，'+(comfort273(hot.hi)))
     const festive=days.map(x=>x.holiday).filter(Boolean)
     return {k,id,date,year,no,day,sun,days,list,changes,hot,low,wet,dry,headline,drop,fall,at:ok?source.at:0,fest:festive.find(f=>f==='元旦')||festive[0],month:new Date(monday).getUTCMonth()+1}
   }
@@ -76,8 +76,8 @@
    const who=locationName(k),title=(sun?'下週':'本週')+'天氣來信'
    const greeting=sun?nick+(new Date(Date.now()+8*H).getUTCHours()>=19?'週日晚安。':'週日傍晚好。'):nick+'幫你看了看'+who+'這週的天氣。'
    const first=list[0],intro=!first?'預報還沒到齊，晚點再來看。':
-    drop>=4&&fall!==first?fall.tag+'會轉涼，'+hot.tag+'白天最暖。':
-    first.lo<=16?first.tag+'早晚偏涼，'+(first.hi-first.lo>=8?'白天就暖多了。':'低溫約 '+first.lo+'°C。'):
+    drop>=4&&fall!==first?fall.tag+'白天降溫，'+hot.tag+'氣溫最高。':
+    first.lo<=16?first.tag+'早晚'+comfort273(first.lo)+'，白天約 '+first.hi+'°C。':
     first.pop>=50?first.tag+'有機會下雨。':first.tag+'白天約 '+first.hi+'°C。'
    const groups=[]
    for(const item of list){
@@ -96,7 +96,7 @@
    if(rainy)offer(rainy,'rain',rainy.some(v=>v.lo<=15)?['天冷又有雨，怕你回來一路濕答答，傘帶著喔。','傘帶著喔，回家那段路別淋濕了。']:['傘放包包裡吧，怕你回來剛好碰上雨。','傘帶著喔，回家那段路別淋濕了。'])
    for(const g of groups){
      const a=g[0]
-     if(a.lo<=17&&a.hi-a.lo>=8)offer(g,'coat',['怕你早上冷，中午又熱，穿件好脫的外套剛剛好。','早上怕你冷，中午又怕你熱，外套挑件好脫的喔。'])
+     if(a.lo<=17&&a.hi-a.lo>=8)offer(g,'coat',['早晚溫差大，外套挑件好穿脫的喔。','早上涼，外套先帶著，白天再看看。'])
      else if(a.lo<=15)offer(g,'coat',['回來晚的話，穿那件暖一點的外套喔。','早上被窩外面會有點冷，外套先放床邊吧。'])
      else if(a.hi>=32)offer(g,'hot',['這幾天熱，怕你路上渴，帶瓶涼的喔。','外頭熱，走騎樓那邊會涼快些喔。'])
      else if(dry.includes(a))offer(g,'sun',['趁有太陽曬曬被子，晚上就有你喜歡的陽光味了。','這天曬個被子，晚上蓋起來香香的。'])
@@ -106,7 +106,7 @@
     const rain=pop.length?'<span class="rain26">降雨機率最高 '+Math.max(...pop)+'%。</span>':''
     return '<section><h3>'+tag(a)+(g.length>1?' ～ '+tag(g.at(-1)):'')+'</h3><p>'+esc((a.cold?a.cold+'影響，':'')+(a.wx?a.wx+'。':''))+'<span class="temp26">低溫約 '+range(g,'lo')+'，</span><span class="temp26">白天高溫約 '+range(g,'hi')+'。</span>'+rain+'</p>'+(cues.has(g)?'<p class="cue25">'+esc(cues.get(g))+'</p>':'')+'</section>'
    }).join('')
-   const notes=hot?[['較暖的一天',hot.tag+'，高溫約 '+hot.hi+'°C'],['早晚穿搭',low.tag+'低溫約 '+low.lo+'°C，'+(low.lo<=16?'暖外套先留著':low.lo<21?'薄外套帶著':'輕便短袖就好')],['帶傘日',wet.length?wet.map(v=>v.tag).join('、'):list.some(x=>x.pop==null)?'部分時段待補':'目前沒有達 50% 的時段'],['洗曬衣物',dry.length?dry.slice(0,3).map(v=>v.tag).join('、')+'有陽光，降雨機率較低':'目前還沒有明顯適合的日子'],['降溫幅度',drop?fall.tag+'白天比前一天低 '+drop+'°C':'目前沒有明顯降溫']]:[]
+   const notes=hot?[['最高溫的一天',hot.tag+'，高溫約 '+hot.hi+'°C'],['早晚穿搭',low.tag+'低溫約 '+low.lo+'°C，'+(low.lo<=16?'暖外套先留著':low.lo<23?'薄外套帶著':'穿輕便一點')],['帶傘日',wet.length?wet.map(v=>v.tag).join('、'):list.some(x=>x.pop==null)?'部分時段待補':'目前沒有達 50% 的時段'],['洗曬衣物',dry.length?dry.slice(0,3).map(v=>v.tag).join('、')+'有陽光，降雨機率較低':'目前還沒有明顯適合的日子'],['降溫幅度',drop?fall.tag+'白天比前一天低 '+drop+'°C':'目前沒有明顯降溫']]:[]
    const missing=days.filter(v=>v.t>=day&&!v.ready).map(v=>v.tag)
    return '<header>'+stamp(fest,month,true)+'<div class="cap25">WEATHER LETTERS　/　'+year+' · '+String(no).padStart(2,'0')+'</div><h2 id="heading25">'+title+'</h2><div>'+esc(cities[places[k][0]]+' '+places[k][1])+'　'+date+'</div></header>'+
     '<div class="opening25"><b>'+esc(greeting)+'</b><p>'+esc(intro)+'</p></div>'+

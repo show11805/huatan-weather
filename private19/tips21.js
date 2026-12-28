@@ -49,24 +49,17 @@
      const warm=extreme?temp>=34:!wind&&gap>0
      const compare=temp<34&&gap&&(gap>0)===warm
      const ref=Math.abs(diff)>=4?['昨天','今天','明天'][n]+slot(h):'前三天這時候'
-     const line=compare?'比'+ref+(warm?'暖':'冷'):wind?'體感約':'氣溫約'
+     const line=compare?'比'+ref+(warm?'高':'低'):wind?'體感約':'氣溫約'
      const value=compare?Math.abs(gap):Math.round(wind?feel:temp)
      const score=(extreme?10:0)+Math.min(10,Math.abs(gap))+(wind?2:0)-(n===2?16:0)+(h>=6&&h<=18?1:0)+(temp>=34?temp-33:0)
-     const d=new Date(t+8*H),rest=restPlan10(d),off=rest.weekend||rest.now||holidays10(d).length
-     let phrase=warm?'薄上衣配件小外套，剛剛好。|厚外套可以先掛回衣櫃啦。|短袖搭件薄外套，熱了也好脫。':'厚外套這下派得上用場了。|熱熱的豆漿，這時候喝最舒服。|圍巾也可以一起拿出來啦。'
-     if(temp>=34)phrase='出門帶瓶涼水，路上喝幾口。|水壺裝滿，路上有涼水喝。|冰涼的西瓜，這時候吃最對味。'
-     else if(warm&&temp<22)phrase='外套先留著，早晚還用得上。|穿件好脫的外套，熱了也方便。|薄毛衣配外套，穿脫比較方便。'
-     else if(!warm&&temp>=20)phrase='怕涼的話，包包裡放件薄外套吧。|薄外套帶著，路上吹風也舒服。'
-     else if(!warm&&h<10)phrase=off?'這種早晨，最想窩在被子裡了。|早餐來碗熱粥，暖呼呼的。|熱牛奶配烤吐司，剛剛好。':'早上風涼，穿件擋風的外套吧。|送孩子上學的話，小外套也帶上吧。|早餐來杯熱豆漿，暖暖手。'
-     else if(!warm&&h>=17)phrase='晚餐來碗熱湯，剛剛好。|晚上那件厚外套用得上囉。|回家路上，外套拉鍊拉高一點吧。'
-     const title=warm?(temp>=34?'會很熱喔':gap>=6?'暖不少囉':'會暖一些'):compare&&temp>=18?'會涼一些':compare?(gap>=-7?'會稍微變冷':'會變冷'):wind?'吹風會更涼':'氣溫偏低'
-     candidates.push({score,card:[warm?'warm':'cold',['今天的小叮嚀','明天的小叮嚀','後天先知道'][n],when+title,line,value+'°C',pick(phrase)]})
+     const title=comfort273(temp)
+     candidates.push({score,card:[temp>=23?'warm':'cold',['今天的小叮嚀','明天的小叮嚀','後天先知道'][n],when+title,line,value+'°C',care273(temp,feel)]})
    }
    for(let i=0;i<3;i++){
      const list=[...byTime].filter(([t])=>t>=mid+i*D&&t<mid+(i+1)*D)
      if(list.length<4||!list.some(([t])=>+hm(t).slice(0,2)<10)||!list.some(([t])=>+hm(t).slice(0,2)>=12))continue
      const temps=list.map(([,v])=>v.temp),range=Math.round(Math.max(...temps)-Math.min(...temps))
-     if(range>=10)candidates.push({score:i===2?-12:4,card:['range','穿搭小叮嚀',['今天','明天','後天'][i]+'溫差有點大','高低溫差約',range+'°C',pick('薄外套早晚都用得上。|裡面穿薄一點，再搭件外套。|薄上衣搭外套，熱了就能脫。')]})
+     if(range>=10)candidates.push({score:i===2?-12:4,card:['range','穿搭小叮嚀',['今天','明天','後天'][i]+'溫差有點大','高低溫差約',range+'°C',care273(Math.min(...temps))]})
    }
    return candidates.sort((a,b)=>b.score-a.score)[0]?.card
  }
@@ -110,14 +103,16 @@
      const {from,to}=change,done=to.t===now,delta=+Math.abs(to.temp-from.temp).toFixed(1)
      const compare=from.label||(from.t===now?'現在':clock(hour(from.t)))
      const when=done?'現在':clock(hour(to.t))+'左右'
-     const label='比'+compare+(down?'低':'高')+'約 '+delta+'°C'
-     const warm=to.temp>=25,thick=to.temp<=16||to.feel!=null&&to.feel<=14
-     const morning=h>=5&&h<10&&hour(to.t)<=12
-     const title=down&&to.temp>=34?(done?'降溫後還是熱':'晚點降溫後還是熱'):down?(done?(warm?'現在沒那麼熱了':'已經轉涼了'):warm?'晚點沒那麼熱了':to.temp>=18?'晚點會涼不少':delta>=8?'晚點會變冷':'晚點會稍微變冷'):
-       done?(to.temp>=34?'現在已經熱起來了':'氣溫已經回升了'):to.temp>=34?'晚點會熱起來':morning&&temp<18?'早上涼，晚點會暖起來':'晚點氣溫會回升'
-     const say=down?(to.temp>=30?'水壺帶著，渴了就能喝。':warm?(done?'現在穿短袖還是舒服。':'晚點還是暖，短袖就很剛好。'):thick?'怕冷的話，帶件暖一點的外套吧。':choose(['薄外套帶著，回家路上用得上。','風一吹，薄外套就派上用場了。'])):
-       to.temp>=30?'水壺帶著，渴了就能喝。':to.temp<20||guarded||reading?.wind>=6?(done?'雖然暖了些，外套先留著喔。':'氣溫會回升，外套還用得上。'):done?'覺得暖了，外套可以先收進包包裡。':'外套挑件好穿脫的，暖了就能脫。'
-     drop24=when+'，'+label
+     const label=done&&h>=12&&from.label==='今天最低溫'&&to.temp<23?(h<17?'下午':h<19?'傍晚':'晚上')+'的小叮嚀':'比'+compare+(down?'低':'高')+'約 '+delta+'°C'
+     const feel=done?reading?.feel??here?.feel:to.feel
+     const wind=done?reading?.wind:to.wind
+     const tone=comfort273(to.temp)
+     const warm=to.temp>=23
+     const title=done?(h>=17&&h<19&&tone==='偏涼'?'傍晚還是涼涼的':'現在'+tone):
+       to.temp>=30?(down?'降溫後還是':'晚點會')+tone:down&&to.temp<18?(delta>=8?'晚點會變冷':'晚點會稍微變冷'):
+       down?'晚點降溫，感覺'+tone:to.temp<23?'氣溫回升，還是'+tone:'晚點'+tone
+     const say=care273(to.temp,feel,wind,guarded)
+     drop24=label.includes('叮嚀')?'':when+'，'+label
      card=[down&&!warm?'cold':'warm',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
    if(official&&baseCard?.[1]?.includes('氣象署')){
@@ -125,13 +120,29 @@
      return wet?[...baseCard.slice(0,5),'外套和折傘，出門一起帶上吧。']:baseCard
    }
    if(wet?.pop>=70||wet&&!card){
-     if(drop24)rainCard[5]=drop24+'，'+(change.to.temp>=25?'折傘帶著吧。':change.to.temp<=16?'傘和厚外套一起帶吧。':'折傘和外套一起帶吧。')
+     if(drop24)rainCard[5]=drop24+'，'+(change.to.temp>=23?'折傘帶著吧。':change.to.temp<=16?'傘和厚外套一起帶吧。':'折傘和外套一起帶吧。')
      return rainCard
    }
-   if(wet&&card)card[5]=change.to.temp<20?'折傘和外套，今天都用得上。':'也有機會下雨，折傘帶著吧。'
+   if(wet&&card)card[5]=change.to.temp<23?'折傘和外套，今天都用得上。':'也有機會下雨，折傘帶著吧。'
    return card||baseCard
  }
 
+ function comfort273(t){
+   if(t>=34)return '很熱'
+   if(t>=30)return '有點熱'
+   if(t>=27)return '偏暖'
+   if(t>=23)return '舒適'
+   if(t>=20)return '微涼'
+   return t>=16?'偏涼':t>12?'偏冷':'很冷'
+ }
+ function care273(t,feel,wind,guarded){
+   const chilly=Number.isFinite(feel)&&feel<=15||wind>=6||guarded
+   if(t>=30)return '水壺裝滿一點，路上喝幾口吧。'
+   if(t>=27)return '穿件透氣的短袖，走起來舒服些。'
+   if(t>=23)return chilly?'薄外套帶著，怕涼就披上。':'穿件輕便的衣服就很舒服。'
+   if(t<16||chilly)return '怕冷的話，帶件厚一點的外套喔。'
+   return t<20?'風一吹，外套穿著舒服些。':'薄外套放包包裡，怕涼就披上。'
+ }
  function tips21(snapshot){
    if(snapshot)snapshot21=snapshot
    const away=isAway(),k=active,hero=away?$('view6'):$('local6')?.querySelector('.vista')
@@ -143,8 +154,12 @@
      const fresh=(v,m)=>v&&!v.error&&now-v.at>=-60000&&now-v.at<m*60000
      const prior=rendered21.get(hero),stampTime=Math.floor(now/60000)
      const official=cold225(now,k)
-     const current=away?(latest.e?{t:Date.parse(latest.sourceTime),temp:latest.temp,low:valid(latest.e.DailyExtreme?.DailyLow?.TemperatureInfo?.AirTemperature),high:valid(latest.e.DailyExtreme?.DailyHigh?.TemperatureInfo?.AirTemperature),wind:valid(latest.e.WindSpeed,0,100)}:null):snapshot21?.current
-     const reading24=current?[current.t,current.temp,current.low,current.high,current.wind].join('|'):''
+     const current=away?(latest.e?{t:Date.parse(latest.sourceTime),temp:latest.temp,low:valid(latest.e.DailyExtreme?.DailyLow?.TemperatureInfo?.AirTemperature),high:valid(latest.e.DailyExtreme?.DailyHigh?.TemperatureInfo?.AirTemperature),wind:valid(latest.e.WindSpeed,0,100)}:null):snapshot21?.current?{...snapshot21.current}:null
+     if(current){
+       const rh=away?valid(latest.e.RelativeHumidity,0,100):current.rh
+       if(Number.isFinite(rh)&&Number.isFinite(current.wind))current.feel=current.temp+.33*rh/100*6.105*Math.exp(17.27*current.temp/(237.7+current.temp))-.7*current.wind-4
+     }
+     const reading24=current?[current.t,current.temp,current.low,current.high,current.wind,current.feel].join('|'):''
      if(prior&&prior.reading24===reading24&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old)return
      const alerts=!fresh(a,30)?[]:away?(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards||[]).map(x=>({start:Date.parse(x.validTime.startTime),end:Date.parse(x.validTime.endTime),label:x.info.phenomena+x.info.significance})):a.value||[]
      const rows=!fresh(s,180)?[]:away?val(s,'溫度').map(x=>{
@@ -165,7 +180,7 @@
        if(card?.[0]==='cold'&&card[2].startsWith(when)&&/凌晨|清晨|早上/.test(card[2]))card[1]=label
        else if(temps.length&&Math.min(...temps)<=18){
          const phrases=['早餐來杯熱豆漿，暖暖手。','那件擋風的外套，早上用得上囉。','早上想來碗熱呼呼的粥。']
-         card=['cold',label,when+'早上偏冷','預報低溫約',Math.round(Math.min(...temps))+'°C',phrases[Math.floor(start/(24*H))%3]]
+         card=['cold',label,when+'早上'+comfort273(Math.min(...temps)),'預報低溫約',Math.round(Math.min(...temps))+'°C',phrases[Math.floor(start/(24*H))%3]]
        }
      }
      const rain=!fresh(s,180)?[]:away?val(s,'3小時降雨機率').map(x=>({
