@@ -72,3 +72,16 @@ const card=advice([{t:night,temp:18}],[],now+5*H,'66000230',{[night-24*H]:12})
 assert.equal(card[4],'18°C')
 assert.doesNotMatch(card.join(''),/昨天|6°C/)
 console.log('PASS Wuri 18 C, greetings, 4.4/4.5/4.6')
+
+let n28=0
+for(const h of [0,5,9,12,15,17,19,21])for(const t of [9,16,18,19.9,20,23,26,27,30,34,37])for(const d of [-5,-4.5,4.5,5])for(const rain of [0,50,70])for(const wind of [0,3,8]){
+ const at=now+(h-12)*H
+ const card=turns([{t:at+H,temp:t,wind}], [{from:at,to:at+3*H,pop:rain}],at,'68000050',{t:at,temp:t-d},[])
+ assert(card)
+ if(rain===70)assert.equal(card[0],'rain')
+ else assert.equal(card[4],t+'°C')
+ if(t>=30)assert.doesNotMatch(card.join(''),/外套|偏涼/)
+ if(t<20)assert.doesNotMatch(card.join(''),/有點熱|很熱|偏暖/)
+ n28++
+}
+console.log('PASS',n28,'future weather combinations')

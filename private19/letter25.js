@@ -29,7 +29,7 @@
       const diff=source.changes?.[x.d]
       if(!diff||now-diff[0]>36*H||!Array.isArray(diff[1])||!diff[1].slice(0,2).every(Number.isFinite))continue
       const [lo,hi,pop,,cold]=diff[1]
-      const temp=(n,l)=>x.tag+l+'比原先'+(n>0?'高':'低')+Math.abs(n)+'°C'
+      const temp=(n,l)=>x.tag+l+'預報調整為 '+(l==='高溫'?x.hi:x.lo)+'°C'
       if(x.cold&&x.cold!==cold)changes.push(x.tag+'有'+x.cold+'影響')
       else if(Math.abs(x.lo-lo)>=3)changes.push(temp(x.lo-lo,'低溫'))
       else if(Math.abs(x.hi-hi)>=3)changes.push(temp(x.hi-hi,'高溫'))
@@ -42,7 +42,7 @@
       if(list[i].t-list[i-1].t===D&&diff>drop){fall=list[i];drop=diff}
     }
     const wet=list.filter(x=>x.pop>=50),dry=list.filter(x=>x.pop!=null&&x.pop<=20&&/晴/.test(x.wx)&&!/雨/.test(x.wx))
-    const headline=changes[0]||(!list.length?'這週的預報還在等氣象署更新':drop>=4?fall.tag+'白天比前一天低約 '+drop+'°C':wet.length?wet[0].tag+'出門，折傘放包包裡':hot.hi>=34?hot.tag+'上看 '+hot.hi+'°C，白天偏熱':low.lo<=16?low.tag+'低溫約 '+low.lo+'°C，外套帶著':hot.tag+'白天約 '+hot.hi+'°C，'+(comfort273(hot.hi)))
+    const headline=changes[0]||(!list.length?'這週的預報還在等氣象署更新':drop>=4?fall.tag+'白天約 '+fall.hi+'°C，'+comfort273(fall.hi):wet.length?wet[0].tag+'降雨機率 '+wet[0].pop+'%':hot.hi>=34?hot.tag+'上看 '+hot.hi+'°C，白天偏熱':low.lo<=16?low.tag+'低溫約 '+low.lo+'°C，外套帶著':hot.tag+'白天約 '+hot.hi+'°C，'+(comfort273(hot.hi)))
     const festive=days.map(x=>x.holiday).filter(Boolean)
     return {k,id,date,year,no,day,sun,days,list,changes,hot,low,wet,dry,headline,drop,fall,at:ok?source.at:0,fest:festive.find(f=>f==='元旦')||festive[0],month:new Date(monday).getUTCMonth()+1}
   }
@@ -82,7 +82,7 @@
    const groups=[]
    for(const item of list){
      const g=groups.at(-1),a=g?.[0]
-     if(a&&!item.holiday&&!a.holiday&&g.length<3&&item.t-g.at(-1).t===D&&item.wx===a.wx&&item.cold===a.cold&&Math.abs(item.hi-a.hi)<=2&&Math.abs(item.lo-a.lo)<=2&&(item.pop>=50)===(a.pop>=50))g.push(item)
+     if(a&&!item.holiday&&!a.holiday&&g.length<3&&item.t-g.at(-1).t===D&&item.wx===a.wx&&item.cold===a.cold&&Math.abs(item.hi-a.hi)<=2&&Math.abs(item.lo-a.lo)<=2&&g.every(v=>comfort273(v.lo)===comfort273(item.lo)&&comfort273(v.hi)===comfort273(item.hi)&&Math.abs(v.hi-item.hi)<=2&&Math.abs(v.lo-item.lo)<=2&&v.pop!=null&&item.pop!=null&&Math.abs(v.pop-item.pop)<30&&(v.pop>=50)===(item.pop>=50)&&(v.pop>=70)===(item.pop>=70)))g.push(item)
      else groups.push([item])
    }
    const range=(g,key)=>{const arr=g.map(v=>v[key]),a=Math.min(...arr),b=Math.max(...arr);return a===b?a+'°C':a+' 至 '+b+'°C'}
@@ -98,8 +98,8 @@
      const a=g[0]
      if(a.lo<=17&&a.hi-a.lo>=8)offer(g,'coat',['早晚溫差大，外套挑件好穿脫的喔。','早上涼，外套先帶著，白天再看看。'])
      else if(a.lo<=15)offer(g,'coat',['回來晚的話，穿那件暖一點的外套喔。','早上被窩外面會有點冷，外套先放床邊吧。'])
-     else if(a.hi>=32)offer(g,'hot',['這幾天熱，怕你路上渴，帶瓶涼的喔。','外頭熱，走騎樓那邊會涼快些喔。'])
-     else if(dry.includes(a))offer(g,'sun',['趁有太陽曬曬被子，晚上就有你喜歡的陽光味了。','這天曬個被子，晚上蓋起來香香的。'])
+     else if(a.hi>=34)offer(g,'hot',['這天熱，水壺裝滿再出門喔。','外頭熱，走騎樓那邊會涼快些喔。'])
+     else if(a.hi>=20&&dry.includes(a))offer(g,'sun',['趁有太陽曬曬被子，晚上就有你喜歡的陽光味了。','這天曬個被子，晚上蓋起來香香的。'])
    }
    const segments=groups.map(g=>{
     const a=g[0],pop=g.map(x=>x.pop).filter(Number.isFinite)

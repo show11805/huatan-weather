@@ -84,17 +84,19 @@
    // Compare unrounded values within one Taiwan day, including today's measured peak.
    const enough=(a,b)=>a-b>=4.5
    const high=reading&&reading.t>=mid&&Number.isFinite(reading.high)&&reading.high>=temp&&reading.high<=55?reading.high:null
-   const peak={t:now,temp:high??temp,label:high>temp?'今天最高溫':'現在'}
-   const minimum=reading&&reading.t>=mid&&Number.isFinite(reading.low)&&reading.low>=-40&&reading.low<temp?reading.low:null
-   let low=minimum===null?{t:now,temp}:{t:now,temp:minimum,label:'今天最低溫'},rise,fall
-   for(const x of [reading&&{t:now,temp},...future].filter(Boolean)){
-     if(!Number.isFinite(peak.temp)||x.temp>peak.temp)Object.assign(peak,{...x,label:clock(hour(x.t))})
+   let peak={t:now,temp},low=peak,change
+   for(const x of future){
+     if(enough(peak.temp,x.temp)){change={from:peak,to:x};break}
+     if(enough(x.temp,low.temp)){change={from:low,to:x};break}
+     if(!Number.isFinite(peak.temp)||x.temp>peak.temp)peak=x
      if(!Number.isFinite(low.temp)||x.temp<low.temp)low=x
-     if(!fall&&enough(peak.temp,x.temp))fall={from:{...peak},to:x}
-     if(!rise&&enough(x.temp,low.temp))rise={from:low,to:x}
    }
-   const down=fall&&(!rise||fall.to.t<=rise.to.t||rise.to.t===now&&h>=12&&fall.from.label==='今天最高溫'||h>=12&&fall.from.label==='今天最高溫'||h>=5&&hour(rise.to.t)>10&&fall.from.t===rise.to.t)
-   const change=down?fall:rise
+   if(!change&&reading&&reading.t>=mid){
+     const min=reading.low
+     if(high!==null&&enough(high,temp))change={from:{temp:high,label:'今天最高溫'},to:{t:now,temp}}
+     else if(Number.isFinite(min)&&min>=-40&&enough(temp,min))change={from:{temp:min,label:'今天最低溫'},to:{t:now,temp}}
+   }
+   const down=change&&change.to.temp<change.from.temp
    if(change){
      const {from,to}=change,done=to.t===now,delta=+Math.abs(to.temp-from.temp).toFixed(1)
      const compare=from.label||(from.t===now?'現在':clock(hour(from.t)))
@@ -107,9 +109,10 @@
      const title=done?(h>=17&&h<19&&tone==='偏涼'?'傍晚還是涼涼的':'現在'+tone):
        to.temp>=30?(down?'降溫後還是':'晚點會')+tone:down&&to.temp<18?(delta>=8?'晚點會變冷':'晚點會稍微變冷'):
        down?'晚點降溫，感覺'+tone:to.temp<23?'氣溫回升，還是'+tone:'晚點'+tone
-     const say=care273(to.temp,feel,wind,guarded)
+     const gap=Number.isFinite(feel)&&Math.abs(feel-to.temp)>=4&&Math.abs(feel-to.temp)<=12
+     const say=gap?(done?'體感估計':'預報體感')+'約 '+Math.round(feel)+'°C，'+(feel<20?'外套先帶著喔。':feel>=30?'水壺帶著喔。':'穿得輕便些就好。'):care273(to.temp,feel,wind,guarded)
      drop24=when+'約 '+(+to.temp.toFixed(1))+'°C'
-     card=[down&&!warm?'cold':'warm',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
+     card=[warm?'warm':'cold',label,title,when+'約',+to.temp.toFixed(1)+'°C',say]
    }
    if(official&&baseCard?.[1]?.includes('氣象署')){
      if(wet?.pop>=70){rainCard[1]='氣象署 · '+official;rainCard[5]='傘和保暖外套，出門一起帶上吧。';return rainCard}
@@ -140,10 +143,16 @@
    return t<20?'風一吹，外套穿著舒服些。':'薄外套放包包裡，怕涼就披上。'
  }
  function salutation274(text,heading){
-   const hello=/早安|早呀|午安|下午好|傍晚好|晚上好|晚安/
-   if(!hello.test(heading)||!text)return text
-   const clean=text.replace(/^(早安|早呀|午安|下午好|傍晚好|晚上好|晚安)[呀啊喔啦]?[，。！、\s]+/,'').replace(/[，。！\s]+(早安|早呀|午安|下午好|傍晚好|晚上好|晚安)[呀啊喔啦]?[。！]?$/,'。').trim()
-   return clean||'今天過得還好嗎？'
+   const hello=/夜深了|早安|早呀|早啊|上午好|午安|下午好|傍晚好|傍晚了|向晚了|晚上好|晚安/
+   if(!text)return text
+   if(/辛苦/.test(heading)&&/辛苦/.test(text))return '回家路上，祝你一路綠燈。'
+   if(!hello.test(heading)&&!/辛苦/.test(heading))return text
+   const clean=text.replace(/^(夜深了|早安|早呀|早啊|上午好|午安|下午好|傍晚好|傍晚了|向晚了|晚上好|晚安)[呀啊喔啦]?[，。！、\s]+/,'').replace(/[，。！\s]+(夜深了|早安|早呀|早啊|上午好|午安|下午好|傍晚好|傍晚了|向晚了|晚上好|晚安)[呀啊喔啦]?[。！]?$/,'。').trim()
+   if(!clean||/冰箱|鬧鐘|早起|還沒睡|晚餐吃|午餐吃|睡飽/.test(clean)){
+     const lines=/早|上午/.test(heading)?['希望你一路都是綠燈。','今天也順順的喔。']: /晚安|夜深/.test(heading)?['祝你今晚好眠。','希望今晚睡得舒服。']:['今天過得還好嗎？','忙到現在，辛苦啦。']
+     return lines[Math.floor((Date.now()+28800000)/86400000)%2]
+   }
+   return clean
  }
  function tips21(snapshot){
    if(snapshot)snapshot21=snapshot
@@ -168,7 +177,7 @@
        const t=Date.parse(x.DataTime)
        return {t,temp:valid(x.ElementValue[0].Temperature,-40,55),wind:valid(point(s,'風速','WindSpeed',t),0,100),feel:valid(point(s,'體感溫度','ApparentTemperature',t),-60,75)}
      }):s.value.hours
-     const key='hours21.'+k,hist=get(key,{})
+     const key='hours21.'+k+(away&&latest.station28&&latest.station28!==places[k][5]?'.'+latest.station28:''),hist=get(key,{})
      const obs=away?[[Date.parse(latest.sourceTime),latest.e?latest.temp:null]]:snapshot21?.history||[]
      let dirty=false
      for(const [t,temp] of obs)if(Number.isFinite(temp)&&t%H===0&&t<=now&&now-t<4*24*H&&hist[t]!==temp){hist[t]=temp;dirty=true}
@@ -181,7 +190,7 @@
        const label='氣象署 · '+official+'影響',when=next?'明天':'今天'
        if(card?.[0]==='cold'&&card[2].startsWith(when)&&/凌晨|清晨|早上/.test(card[2]))card[1]=label
        else if(temps.length&&Math.min(...temps)<=18){
-         const phrases=['早餐來杯熱豆漿，暖暖手。','那件擋風的外套，早上用得上囉。','早上想來碗熱呼呼的粥。']
+         const phrases=['早上出門，外套先帶著喔。','那件擋風的外套，早上用得上囉。','早上還涼，外套穿著舒服些。']
          card=['cold',label,when+'早上'+comfort273(Math.min(...temps)),'預報低溫約',Math.round(Math.min(...temps))+'°C',phrases[Math.floor(start/(24*H))%3]]
        }
      }
@@ -196,11 +205,15 @@
      }catch{}
      const remember=node=>rendered21.set(hero,{reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
-     const [kind,context,title,line,value,say]=card,stamp=card.join('|')
+     const [,context,title,line,value,say]=card,stamp=card.join('|')
+     const degree=/°C$/.test(value)?parseFloat(value):NaN
+     const thermal=['cold','warm'].includes(card[0])&&Number.isFinite(degree)&&!context.includes('氣象署')
+     const kind=thermal?(degree<23?'cold':'warm'):card[0]
      const label=/^比.+[低高]約/.test(context)?'今天的小叮嚀':context
      if(old?.dataset.key===stamp){remember(old);return}
      const el=document.createElement('aside')
      el.className='memo21 '+kind;el.dataset.key=stamp
+     if(thermal&&degree>=20&&degree<27)el.dataset.band='mild'
      const icon=kind==='rain'?'<path d="M12 3v2m0 8v6a2 2 0 0 0 4 0M3 13a9 8 0 0 1 18 0q-3-2-6 0-3-2-6 0-3-2-6 0Z"/>':kind==='storm'?'<path d="M18 3C10 2 5 6 5 12c0 6 9 8 12 3 3-5-4-9-7-5-2 3 2 6 4 3M6 21c8 1 13-3 13-9 0-5-6-8-10-5"/>':kind==='cold'?'<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/>':'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>'
      const art24=kind==='rain'?'<svg viewBox="0 0 150 150" fill="none" aria-hidden="true"><g fill="currentColor" opacity=".12"><circle cx="86" cy="72" r="53"/><ellipse cx="85" cy="132" rx="46" ry="3"/></g><g stroke="currentColor" stroke-linecap="round"><path d="M42 26l-4 9m28-23-5 12m44-6-5 11m26-4-3 7M28 84l-6 14m27 1-2 6m70-14-4 10m24-34-4 9M64 110l-3 7m75-8-5 11" opacity=".55" stroke-width="2"/><g transform="rotate(13 84 72)"><path d="M84 31v80c0 15 19 13 19 1" stroke-width="3"/><path fill="var(--bg)" d="M32 77C38 21 130 21 136 77Q124 68 110 77Q97 68 84 77Q71 68 58 77Q45 68 32 77Z"/><path fill="currentColor" opacity=".52" d="M32 77Q45 68 58 77Q61 40 84 35Q41 35 32 77M84 35V77Q97 68 110 77Q108 41 84 35"/><path d="M58 77Q60 44 84 35Q108 44 110 77"/></g></g></svg>':''
      el.innerHTML='<div class="painting" aria-hidden="true">'+art24+'</div><div><div class="ruby"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none">'+icon+'</svg>'+label+'</div><div class="idea">'+title+'</div></div>'+(line?'<div class="diff21">'+line+' <strong>'+value+'</strong></div>':'')+'<div><div class="say"><span>'+say+'</span></div>'+(kind==='storm'?'<div class="buttons21"><a target="_blank" rel="noopener" href="https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_WARN.html">颱風動態 ↗</a><a target="_blank" rel="noopener" href="https://www.dgpa.gov.tw/typh/">停班停課 ↗</a></div>':'')+'</div>'

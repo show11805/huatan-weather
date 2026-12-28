@@ -14,7 +14,7 @@ const letters201=(()=>{
   widgetNotice=valid(old)&&newer(script,old)&&localStorage.getItem('letters.widgetReady180')==='true'
   if(!widgetNotice)localStorage.setItem(widgetKey,script)
  }catch{}
- let last=0,timer,task,available='',widgetNext='',busy=false,manual=false,muted='',mode='',success='',stage=0,deferred=false
+ let last=0,timer,task,available='',widgetNext='',busy=false,manual=false,muted='',mode='',stage=0,deferred=false
  const blocked=()=>document.hidden||panel.open||!!document.querySelector('dialog[open]')
  const quiet=()=>{
   if(manual)return false
@@ -25,14 +25,6 @@ const letters201=(()=>{
  function render(){
   if(busy)return
   if(blocked()){card.hidden=true;return}
-  if(success){
-   title.textContent='已更新至 '+success
-   sub.textContent='今天的天氣來信，準備好了。'
-   actions.hidden=true;line('');card.hidden=false
-   success=''
-   setTimeout(()=>{if(actions.hidden){card.hidden=true;render()}},3500)
-   return
-  }
   if(!available&&widgetNotice){
    try{if(Number(localStorage.getItem('letters.widget.later.'+script))>Date.now()){card.hidden=true;return}}catch{}
    mode='widget'
@@ -160,7 +152,7 @@ const letters201=(()=>{
  const url=new URL(location.href),target=url.searchParams.get('updated')
  if(target){
   try{
-   if(sessionStorage.getItem(once)===target&&site===target)success=target
+   if(sessionStorage.getItem(once)===target&&site===target)widgetNotice=false
    if(sessionStorage.getItem(once)===target&&newer(target,site)){
     available=target
     state.textContent='尚未切換至新版，請確認網路後重試。'
@@ -169,13 +161,13 @@ const letters201=(()=>{
   }catch{}
   url.searchParams.delete('updated');history.replaceState(null,'',url)
  }
- const reconsider=()=>{if(available||success||widgetNotice)render()}
+ const reconsider=()=>{if(available||widgetNotice)render()}
  panel.addEventListener('toggle',reconsider)
  document.addEventListener('close',reconsider,true)
  document.addEventListener('toggle',e=>{if(e.target.tagName==='DIALOG')reconsider()},true)
  addEventListener('storage',e=>{if(e.key===key){manual=false;muted='';render()}})
  addEventListener('scroll',()=>{if(deferred&&scrollY<40){deferred=false;render()}},{passive:true})
- document.addEventListener('visibilitychange',()=>{if(available||success)render();schedule(5000,hour/2)})
+ document.addEventListener('visibilitychange',()=>{if(available)render();schedule(5000,hour/2)})
  addEventListener('pageshow',e=>{if(e.persisted){busy=install.disabled=later.disabled=false;schedule(5000,hour/2)}reconsider()})
  addEventListener('pagehide',()=>clearTimeout(timer))
  addEventListener('online',()=>schedule(6000,hour/2))
