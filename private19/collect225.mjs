@@ -1,3 +1,4 @@
+import {forecastRain,codisRain} from './rain225.mjs'
 import fs from 'node:fs'
 import cat from './catalog225.json' with {type:'json'}
 export const {places,cities,fixed}=cat
@@ -39,7 +40,7 @@ export async function collect(keys,d,all=false){
   if(typeof n==='string'){
    const j=await cwa(n);for(const s of j.Station)if(s.StationId&&s.GeoInfo)stations[s.StationId]=s;return
   }
-  const w=n%4===3,r=await cwa('F-D0047-'+String(n).padStart(3,'0')+'?ElementName='+encodeURIComponent(w?'最高溫度,最低溫度':'溫度'))
+  const w=n%4===3,r=await cwa('F-D0047-'+String(n).padStart(3,'0')+'?ElementName='+encodeURIComponent(w?'最高溫度,最低溫度':'溫度,3小時降雨機率'))
   for(const t of r.Locations[0].Location)(w?week:short)[t.Geocode]=t
  })
  const coords=k=>k==='10007080'?[24.025,120.537]:places[k].slice(2,4)
@@ -80,7 +81,7 @@ export async function collect(keys,d,all=false){
     const l=Date.parse(x.StartTime),r=Date.parse(x.EndTime),high=e.ElementName==='最高溫度',value=num(x.ElementValue[0][high?'MaxTemperature':'MinTemperature'])
     if(value!==null&&r-l===12*H&&l>=base&&l<base+168*H)periods.push([(l-base)/H,high?1:0,value])
   }
-  data[k]={pairing,h:Object.values(h),periods}
+  data[k]={pairing,h:Object.values(h),periods,pop:forecastRain(q?.WeatherElement,base)}
  }
  await pool(keys,2,async k=>{
   const id=data[k].pairing.id
@@ -94,7 +95,7 @@ export async function collect(keys,d,all=false){
    if(temp===null||!/(T\d\d:00:00|T23:59:00)$/.test(x.DataTime))continue
    v[Date.parse(x.DataTime+'+08:00')]=temp
   }
-  obs[k]={id,v}
+  obs[k]={id,v,rain:codisRain(s.dts)}
  })
  const saved=Date.now()
  const ok=Object.values(data).filter(a=>a.h.some((v,i)=>at(d)+i*H>saved&&v.every(Number.isFinite))).length

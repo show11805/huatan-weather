@@ -1,3 +1,4 @@
+import {changhuaRain} from './rain225.mjs'
 import {bulletins} from './cold225.mjs'
 import {collect,day,fixed,shift} from './collect225.mjs'
 import {score} from './score225.mjs'
@@ -24,7 +25,12 @@ try{
   console.warn('::warning::Incomplete official text coverage')
   if(process.env.BULLETIN_ONLY==='true')process.exitCode=1
  }
- if(process.env.BULLETIN_ONLY==='true')process.exit(process.exitCode||0)
+ if(process.env.BULLETIN_ONLY==='true'){
+  // Reuse the afternoon bulletin. Never turn delayed morning jobs into extra collections.
+  const hour=new Date(Date.now()+28800000).getUTCHours()
+  if(hour<16||!(await call({op:'audit'})).retry)process.exit(process.exitCode||0)
+  console.warn('::warning::Recovering missing forecast or daily analysis')
+ }
  const {rows,obs}=await call({op:'start'})
  const archive=[],logs={},damaged=new Set()
  let custom=[]
@@ -43,20 +49,42 @@ try{
  }
  const s=await collect([...fixed,...custom],day(Date.now()))
  s.bulletin=cold.out
- s.obs['10007010']={id:'A0G720',v:Object.fromEntries(obs.filter(o=>Number.isFinite(o.temp)&&o.temp>=-45&&o.temp<=55).map(o=>[o.t,o.temp]))}
+ s.obs['10007010']={id:'A0G720',rain:changhuaRain(obs),v:Object.fromEntries(obs.filter(o=>Number.isFinite(o.temp)&&o.temp>=-45&&o.temp<=55).map(o=>[o.t,o.temp]))}
  const summary=score(s,archive,logs)
+ // Daily logs retain matched amounts. Do not duplicate hourly gauge arrays in raw snapshots.
+ for(const o of Object.values(s.obs))delete o.rain
  const total=Object.keys(s.data).length
  const paired=Object.keys(s.data).filter(k=>!s.data[k].pairing.reason)
  const observed=paired.filter(k=>Object.keys(s.obs[k]?.v||{}).some(t=>+t>=Date.parse(shift(s.d,-1)+'T00:00:00+08:00')&&+t<Date.parse(s.d+'T00:00:00+08:00'))).length
- const quality={at:s.saved,total,forecast:s.audit.ok,paired:paired.length,observed,damaged:damaged.size}
+ const nextCount=item=>paired.reduce((n,k)=>n+[8,12,15,21].filter(h=>{
+   const x=item.data[k]?.h[24+h]
+   return x?.length===5&&x.every(Number.isFinite)
+ }).length,0)
+ const tomorrow=nextCount(s)
+ const samples=paired.reduce((n,k)=>n+Object.keys(logs[shift(s.d,-1)]?.[k]?.points||{}).length,0)
+ const previous=archive.filter(a=>a.d===s.d).sort((a,b)=>b.saved-a.saved)[0]
+ const slot=new Date(s.saved+28800000).getUTCHours()<8?'a':'b'
+ const existing=archive.filter(a=>a.d===s.d)
+ const newSlot=!rows.some(r=>r.k==='raw:'+s.d+':'+slot)
+ const completeRain=item=>paired.filter(k=>item.data[k]?.pop?.slice(8).filter(Number.isFinite).length===8).length
+ const repair=!newSlot&&previous&&(tomorrow>nextCount(previous)||completeRain(s)>completeRain(previous))&&!rows.some(r=>r.k==='raw:'+s.d+':c')
+ const saveForecast=tomorrow>0&&s.audit.ok>=Math.ceil(total*.9)&&paired.length>=Math.ceil(fixed.length*.8)
+ const archivedSlots=Math.max(0,...existing.map(nextCount),(newSlot||repair)&&saveForecast?tomorrow:0)
+ const rainSites=completeRain(s)
+ console.log('Complete tomorrow rain forecasts',rainSites,'of',paired.length)
+ if(rainSites<paired.length)console.warn('::warning::Partial three-hour precipitation coverage')
+ const quality={at:s.saved,total,rainSites,archivedRain:Math.max(0,...existing.map(completeRain),(newSlot||repair)&&saveForecast?rainSites:0),tomorrow:archivedSlots,samples,forecast:s.audit.ok,paired:paired.length,observed,damaged:damaged.size}
  const incomplete=s.audit.ok<total||observed<paired.length||damaged.size>0
- const protect=s.audit.ok<Math.ceil(total*.9)||paired.length<Math.ceil(fixed.length*.8)||observed<Math.ceil(paired.length*.8)
+ const protect=!saveForecast||observed<Math.ceil(paired.length*.8)
  summary.quality=quality
  const recent=Object.fromEntries([1,2,3,4].map(n=>{const d=shift(s.d,-n);return [d,pack(logs[d])]}))
  for(const d of Object.keys(recent))if(damaged.has('log:'+d)&&!Object.values(logs[d]).some(r=>Object.keys(r.points).length))delete recent[d]
  summary.ignored=[...damaged].filter(k=>k.startsWith('log:')&&!recent[k.slice(4)])
- if(!(await call({op:'save',d:s.d,raw:pack(s),logs:recent,summary,protect})).ok)throw Error('Storage failed')
+ const receipt=await call({op:'save',d:s.d,raw:pack(s),logs:recent,summary,protect,saveForecast,repair:!!repair})
+ if(!receipt.ok||!receipt.audit?.saved)throw Error('Missing forecast receipt')
+ if(receipt.audit.retry&&!protect)throw Error('Archive incomplete')
+ console.log('Confirmed archive',s.d,'next-day slots',archivedSlots,'matched yesterday',samples)
  if(incomplete)console.warn('::warning::Incomplete coverage, scheduled recovery pending')
  if(protect)throw Error('Insufficient comparable coverage')
  console.log('Archive verified')
-}catch(e){console.error(/^Archive \d+$/.test(e.message)?e.message:'Verification job incomplete');process.exitCode=1}
+}catch(e){console.error(/^(Archive \d+|Missing forecast receipt|Archive incomplete|Insufficient comparable coverage|OIDC unavailable)$/.test(e.message)?e.message:'Verification job incomplete');process.exitCode=1}

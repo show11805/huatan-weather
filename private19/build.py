@@ -196,6 +196,8 @@ from private19.performance22 import tune22
 page=tune22(page)
 from private19.stability23 import tune23
 page=tune23(page)
+from private19.flow24 import tune24
+page=tune24(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
