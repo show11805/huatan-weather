@@ -135,7 +135,7 @@
      if(memory.has(k))next=memory.get(k).checked||0
      if(!memory.has(k)){
        const cache=get('weekly25',null)
-       if(cache?.k===k&&cache.data?.days&&now-cache.data.at<36*H)memory.set(k,cache.data)
+       if(cache?.k===k&&cache.data?.days&&now-cache.data.at<36*H){memory.set(k,cache.data);remember31(k,cache.data)}
      }
    }
    const issueKey=Math.floor((now+8*H)/H)
@@ -172,6 +172,8 @@
        if(document.hidden){base='';return}
        if(!force)await quiet175()
        if(seq!==epoch||active!==k)return
+       remember31(k,v)
+       if(v.comparison31||previous29?.comparison31)tips21()
        draw()
        if(modal.open&&model.k===k&&!article.querySelector('section')&&model.list.length)open()
      }catch{if(seq===epoch){next=Date.now()+[2,8,30][Math.min(2,retry26++)]*60000;throttle26.set(k,{until:next,count:retry26})}}

@@ -55,12 +55,21 @@ export function compose25(week,old,cold,now){
  }
  return {groups,count}
 }
-export async function sendWeekly25(call,week,cold){
+export async function sendWeekly25(call,week,cold,comparison){
  try{
    const old=await call({op:'prior25'})
    const {groups,count}=compose25(week,old,cold,Date.now())
    if(count<1)throw Error()
-   const result=await call({op:'weekly25',groups})
+   for(const [i,group] of Object.entries(groups))for(const [k,item] of Object.entries(group)){
+    const ref=comparison?comparison[k]:old[i]?.[k]?.comparison31
+    if(ref)item.comparison31=ref
+    else delete item.comparison31
+   }
+   const packet={op:'weekly25',groups}
+   if(Buffer.byteLength(JSON.stringify(packet))>490000){
+    for(const group of Object.values(packet.groups))for(const item of Object.values(group))delete item.comparison31
+   }
+   const result=await call(packet)
    if(!result.ok)throw Error()
    console.log('Weekly forecasts refreshed',count,'of',Object.keys(places).length)
    if(count<Object.keys(places).length)console.warn('::warning::Weekly coverage partial')

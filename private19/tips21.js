@@ -169,6 +169,41 @@
    }
    return clean
  }
+ const evidence31=new Map()
+ function remember31(k,v){
+   const next=v?.comparison31
+   if(!next){evidence31.delete(k);return}
+   if(evidence31.size>=6&&!evidence31.has(k))evidence31.delete(evidence31.keys().next().value)
+   evidence31.set(k,next)
+ }
+ function deviation31(model,station,hist,reading,now){
+   if(!model||model.id!==station||!reading||reading.t>now||now-reading.t>=1800000||!Number.isFinite(reading.temp))return
+   const h=Math.floor(now/H)*H
+   if(reading.t<h)return
+   const day=new Date(h+8*H).toISOString().slice(0,10)
+   const hour=new Date(h+8*H).getUTCHours()
+   if(hour<1)return
+   const rows=model.days?.[day]
+   let sign=0,agree=true,supported=true
+   for(const i of [hour-1,hour]){
+     const r=rows?.[i],v=hist[h-(hour-i)*H]
+     if(!Array.isArray(r)||r.length!==4||![v,...r].every(Number.isFinite)||v< -45||v>55||r[0]< -45||r[0]>55||Math.abs(r[1]-r[0])>5)return
+     const delta=v-r[0]
+     if(Math.abs(delta)<=2||sign&&sign!==Math.sign(delta)||i===hour&&Math.abs(reading.temp-r[0])<=2)return
+     sign=Math.sign(delta)
+     if(i===hour&&sign*(reading.temp-r[0])<=2)return
+     agree=agree&&r[sign<0?2:3]>=3
+     supported=supported&&sign*(v-r[1])>2
+   }
+   return {sign,agree,supported}
+ }
+ function note31(signal,x,words){
+   const t=x.temp
+   if(!signal||t>=23&&t<27||t<23&&signal.sign>0||t>=27&&signal.sign<0)return null
+   if((t<23&&/炎熱|悶熱|好熱|很熱|偏熱|有點熱|暖和|回暖|變暖|暖些|暖了|短袖|水壺/.test(words.replace(/手還暖嗎|保暖|暖暖包|暖手/g,"")))||(t>=27&&/好冷|很冷|偏冷|有點冷|偏涼|涼涼|轉涼|有點涼|外套|保暖/.test(words)))return null
+   if(Number.isFinite(x.feel)&&(t<23&&x.feel>=26||t>=27&&x.feel<23))return null
+   return [t<23?'cold':'warm','連續兩個整點實測',t<16?'比昨天預報的冷些':t<23?'比昨天預報的涼些':t>=34?'比昨天預報的熱':t>=30?'比昨天預報的熱些':'比昨天預報的暖些','現在約',t.toFixed(1)+'°C',care273(t,x.feel,x.wind)]
+ }
  function tips21(snapshot){
    if(snapshot)snapshot21=snapshot
    const away=isAway(),k=active,hero=away?$('view6'):$('local6')?.querySelector('.vista')
@@ -190,8 +225,9 @@
      const grade=grade29(k,current,now,km)
      const reading=grade==='A'||grade==='B'?{...current,sky:km>5?'':away?latest.e?.Weather:current.sky}:null
      if(reading&&(trust29.get(k)?.changed===reading.t||km>5||Math.floor((reading.t+8*H)/(24*H))!==Math.floor((now+8*H)/(24*H)))){delete reading.low;delete reading.high}
+     const ref31=evidence31.get(k)
      const reading24=grade+'|'+station+'|'+(current?[current.t,current.temp,current.low,current.high,current.wind,current.feel,current.sky].join('|'):'')
-     if(prior&&prior.reading24===reading24&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old&&prior.words===hero.querySelector('.mood-line')?.textContent)return
+     if(prior&&prior.ref31===ref31&&prior.reading24===reading24&&prior.official===official&&prior.k===k&&prior.s===s&&prior.a===a&&prior.time===stampTime&&prior.node===old&&prior.words===hero.querySelector('.mood-line')?.textContent)return
      const alerts=!fresh(a,30)?[]:away?(a.data.find(x=>x.locationName===cities[places[k][0]])?.hazardConditions?.hazards||[]).map(x=>({start:Date.parse(x.validTime.startTime),end:Date.parse(x.validTime.endTime),label:x.info.phenomena+x.info.significance})):a.value||[]
      const rows=!fresh(s,180)?[]:away?val(s,'溫度').map(x=>{
        const t=Date.parse(x.DataTime)
@@ -225,7 +261,20 @@
      }catch{}
      const wet29=rain282(rain,now)
      card=select29(card,reading,wet29,now,alerts,official)
+     let signal31
+     try{
+       if(reading&&station&&km<=5&&trust29.get(k)?.changed!==reading.t&&fresh(s,180)&&fresh(a,30)){
+         signal31=deviation31(ref31,station,hist,reading,now)
+         if(signal31?.supported&&!card&&!wet29&&!official&&!alerts.some(x=>x.start<=now&&x.end>now)){
+           const words=hero.querySelector('.mood-line')?.textContent||''
+           card=note31(signal31,reading,words)
+           if(card&&signal31.agree)card[1]='兩個整點實測 · 多來源核對'
+         }
+       }
+     }catch{}
      explain29(k,grade,reading||current,card,wet29,away?latest.e&&latest.source?.split(' ')[0]:current?.name)
+     const reason31=$('reason29')
+     if(signal31&&reason31)reason31.textContent+='\n連續兩個整點都比昨天預報'+(signal31.sign<0?'低':'高')+'超過 2°C。'+(signal31.agree?'其他來源多數也指向相同方向。':'以測站實測為準。')+(ref31.share?' 已參考近 14 天表現加權。':' 尚未調整來源權重。')
      if(card&&!alerts.some(a=>a.start<=now&&a.end>now)){
        const words=hero.querySelector('.mood-line'),line=words?.textContent||'',note=card.join('')
        const repeated=['傘','外套','水壺'].some(v=>line.includes(v)&&note.includes(v))
@@ -234,7 +283,7 @@
          words.textContent=h<5?'希望你今晚睡得舒服。':h<11?'希望你一路都是綠燈。':h<14?'忙了一上午，辛苦啦。':h<18?'今天過得還好嗎？':'今天辛苦你了。'
        }
      }
-     const remember=node=>rendered21.set(hero,{words:hero.querySelector('.mood-line')?.textContent,reading24,k,s,a,official,time:stampTime,node})
+     const remember=node=>rendered21.set(hero,{ref31,words:hero.querySelector('.mood-line')?.textContent,reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
      const [,context,title,line,value,say]=card,stamp=card.join('|')
      const degree=/°C$/.test(value)?parseFloat(value):NaN

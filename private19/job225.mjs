@@ -1,3 +1,4 @@
+import {compare31} from './compare31.mjs'
 import {sendWeekly25} from './weekly225.mjs'
 import {recoverChanghua} from './recover283.mjs'
 import {bulletins} from './cold225.mjs'
@@ -101,7 +102,9 @@ try{
   }
  }
  const receipt=await call(payload)
- await sendWeekly25(call,weekly25,cold)
+ let comparison
+ if(!protect)try{comparison=compare31(s,archive,summary)}catch{console.warn('Comparison deferred')}
+ await sendWeekly25(call,weekly25,cold,comparison)
  if(!receipt.ok||!receipt.audit?.saved)throw Error('Missing forecast receipt')
  if(receipt.audit.retry&&!protect)throw Error('Archive incomplete')
  console.log('Confirmed archive',s.d,'next-day slots',archivedSlots,'matched yesterday',samples)
