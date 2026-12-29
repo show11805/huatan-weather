@@ -312,6 +312,33 @@ update("document.addEventListener('wake24',()=>update(disconnected&&navigator.on
     update(navigator.onLine&&(disconnected||(!fail18&&stale&&!(window.level30>=2))))
   })""")
 
+update('return {confirm29,complete29,','return {weather75,sunTimes,confirm29,complete29,')
+update("const period=ready&&f.value.rain.find", """if(v?.wx){
+        const [rise32,set32,min32]=WL.sunTimes(WL.home,t)
+        el.querySelector('time').insertAdjacentHTML('afterend',WL.weather75(v.wx,min32<rise32||min32>=set32))
+      }
+      const period=ready&&f.value.rain.find""")
+update('</head>','<style>'+(here/'layout32.css').read_text('utf8')+'</style></head>')
+update("c.classList.toggle('rain14',Number.isFinite(p)&&p>=50)", """c.classList.toggle('rain14',Number.isFinite(p)&&p>=50)
+   const pop=c.querySelector('.pop32')||document.createElement('span')
+   pop.className='pop32'
+   pop.textContent=Number.isFinite(p)?p+'%':'—'
+   pop.setAttribute('aria-label','所在三小時降雨機率 '+(Number.isFinite(p)?p+'%':'待更新'))
+   c.append(pop)""")
+update("const pop=cells[3].textContent.trim(),temp=", """row.classList.toggle('wet32',parseInt(cells[3].textContent,10)>=50)
+ const pop=cells[3].textContent.trim(),temp=""")
+update("if(el.textContent!==labels[i])el.textContent=labels[i]", """if(el.textContent!==labels[i]){
+ const m=String(labels[i]).match(/^(.+?)(%| km\\/h| mm)$/)
+ if(m){const u=document.createElement('span');u.className='unit32';u.textContent=m[2];el.replaceChildren(m[1],u)}
+ else el.textContent=labels[i]
+}""")
+update("rows90(area);letter90(k,wx);", """rows90(area);letter90(k,wx)
+   for(const cell of area.querySelectorAll('.row6>span')){
+     const node=cell.lastChild,parts=node?.nodeType===3&&node.data.match(/^(.+?)(%| km\\/h| mm)$/)
+     if(parts){const u=document.createElement('span');u.className='unit32';u.textContent=parts[2];node.replaceWith(parts[1],u)}
+   }""")
+from private19.polish33 import apply33
+page=apply33(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
@@ -325,6 +352,7 @@ assert 'function change272(' in packed23 and 'function warning272(' in packed23,
 assert 'const enough=(a,b)=>a-b>=4.5' in packed23, 'Missing same-day threshold'
 assert 'function view261(' in packed23 and 'prior27.get(s)' in packed23, 'Missing forecast continuity checks'
 assert f'Scriptable {widget} 小型' in packed23
+subprocess.run(['node',str(here/'test33.mjs'),str(out)],check=True)
 subprocess.run(['node',str(here/'preflight283.mjs'),str(out)],check=True)
 subprocess.run(['node',str(here/'test-widget20.mjs'),str(out)],check=True)
 assert '/settings-access' in (here/'owner-entry.js').read_text('utf8') and 'huatan-now.show11805' not in packed23
@@ -364,3 +392,4 @@ sw=sw.replace('if(!first||first.status>=500)return saved;',"""if(first?.status==
 sw=sw.replace('const response=await live;',"""const response=await live;
     if(response?.status===403||response?.status===401)await caches.delete(name);""")
 (out/'sw.js').write_text(sw,encoding='utf8')
+
