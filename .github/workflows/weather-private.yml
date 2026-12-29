@@ -23,5 +23,5 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -I private19/build.py https://weather-letters.show11805.workers.dev _daily --daily
+      - run: python3 -I private19/build.py https://weather-letters.show11812.workers.dev _daily --daily
       - run: node private19/send-daily.mjs

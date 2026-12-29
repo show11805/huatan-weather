@@ -14,7 +14,7 @@ async function call(data){
  u.searchParams.set('audience','verify225-'+createHash('sha256').update(body).digest('hex'))
  const auth=await fetch(u,{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}})
  if(!auth.ok)throw Error('OIDC unavailable')
- const r=await fetch('https://weather-letters-verification.show11805.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+(await auth.json()).value},body})
+ const r=await fetch('https://weather-letters-verification.show11812.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+(await auth.json()).value},body})
  if(!r.ok)throw Error('Archive '+r.status)
  return r.json()
 }

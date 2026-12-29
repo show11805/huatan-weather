@@ -11,14 +11,14 @@ const {value}=await auth.json()
 assert(value)
 for(let i=0;i<3;i++){
  try{
-  const r=await fetch('https://weather-letters.show11805.workers.dev/daily-publish',{method:'POST',body:html,redirect:'error',headers:{Authorization:'Bearer '+value},signal:AbortSignal.timeout(45000)})
+  const r=await fetch('https://weather-letters.show11812.workers.dev/daily-publish',{method:'POST',body:html,redirect:'error',headers:{Authorization:'Bearer '+value},signal:AbortSignal.timeout(45000)})
   assert(r.ok,'Daily upload HTTP '+r.status)
   const result=await r.json()
   console.log(result)
   assert(result.stamp>=day)
   assert(result.checks.health&&result.checks.now)
   for(const path of ['now','health','tw/obs/10007010','tw/short/10007010']){
-   const denied=await fetch('https://huatan-now.show11805.workers.dev/'+path,{redirect:'manual',signal:AbortSignal.timeout(10000)})
+   const denied=await fetch('https://huatan-now.show11812.workers.dev/'+path,{redirect:'manual',signal:AbortSignal.timeout(10000)})
    assert([403,404].includes(denied.status),'Unexpected public feed status '+denied.status)
   }
   for(const [route,ok] of Object.entries(result.checks))if(!ok)console.log('::warning::Check forecast '+route)
