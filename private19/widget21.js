@@ -20,6 +20,14 @@
    entry.failures=Math.min(3,(entry.failures||0)+1)
    entry.failed=true
  }
- try{fm.writeString(path,JSON.stringify(entry))}catch{}
+ try{
+   const next=JSON.stringify(entry)
+   let raw
+   try{raw=fm.readString(path);const last=JSON.parse(raw)
+     if(Number.isFinite(last?.temp)&&last.t<=now&&last.t>entry.t&&last.label!=='整點預報'&&now-last.t<75*60000){entry=last;raw=next}
+     else if(Number.isFinite(last?.temp)&&last.t<=now&&raw!==next)fm.writeString(path+'.previous',raw)
+   }catch{}
+   if(raw!==next)fm.writeString(path,next)
+ }catch{}
 }
 old=old||!!entry?.failed
