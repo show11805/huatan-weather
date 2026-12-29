@@ -257,6 +257,8 @@ from private19.release29 import upgrade29
 from private19.upgrade21 import widget21
 from private19.release30 import tune30
 page=tune30(widget21(upgrade_widget(upgrade29(polish28(page)))))
+from private19.widget22 import widget22
+page=widget22(page)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
