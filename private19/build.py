@@ -259,6 +259,59 @@ from private19.release30 import tune30
 page=tune30(widget21(upgrade_widget(upgrade29(polish28(page)))))
 from private19.widget22 import widget22
 page=widget22(page)
+# Set the existing stale-report notice before the first weather card is parsed.
+old311=re.search(r'<div id="old" hidden>[^<]*</div>',page).group()
+update(old311,old311+"""<script>(()=>{const day=document.querySelector('[data-day]')?.dataset.day;if(day)document.getElementById('old').hidden=day===new Date(Date.now()+28800000).toISOString().slice(0,10)})()</script>""")
+update('</head>',"""<style>
+#body6 #top #bar6 #tabs6{min-height:44px}
+@media(max-width:850px){#body6 #top #bar6 #date61{min-height:35px;box-sizing:border-box}}
+</style></head>""")
+update("if($('date61').textContent!==date61())$('date61').textContent=date61();"+chr(10)+"   const tabs=", """const label311=date61()
+   if($('date61').textContent!==label311)$('date61').textContent=label311
+   const tabs=""")
+update('queueMicrotask(restyle13);',"""if(!restyle13.queued){
+   restyle13.queued=true
+   queueMicrotask(()=>{restyle13.queued=false;if(!document.hidden)restyle13()})
+ }""")
+update('small?3:5','small?5:6')
+update('const limit=light18()?1:innerWidth<=850?2:4','const limit=light18()?1:innerWidth<=850?3:4')
+update("if(small||art95.has(spec.key)){","if(art95.has(spec.key)){")
+update("if(small&&art95.size>=2)return","if(small&&art95.size>=3)return")
+# Only construct a large SVG after the selected town has survived the frame.
+update("(oldArt?'':print12(k,wx,innerWidth<=850))","""(oldArt?'':'<img class="print12" decoding="async" alt="" aria-hidden="true">')""")
+update("if(oldArt)$('view6').prepend(oldArt)", """if(oldArt)$('view6').prepend(oldArt)
+     else{
+       const box=$('view6'),img=box.querySelector('img.print12')
+       const draw=()=>{
+         if(active!==k||!box.isConnected||box.dataset.art!==artKey||!img.isConnected)return
+         const small=innerWidth<=850,spec=art13(k,wx,small)
+         if(spec.key!==artKey){restyle13();return}
+         img.src=view12(k,wx,small,spec)
+       }
+       if(innerWidth<=850)requestAnimationFrame(draw);else draw()
+     }""")
+update("if(!key||!svg)return;", "if(!key||!svg||!svg.hasAttribute('src'))return;")
+update("const art=print12(active,'',innerWidth<=850);", """const art='<img class="print12" alt="" aria-hidden="true" decoding="async">'
+     const arriving=active,run311=seq
+     requestAnimationFrame(()=>{
+       const img=$('area6').querySelector('.arrival img.print12')
+       if(img&&seq===run311&&active===arriving&&!img.hasAttribute('src'))img.src=view12(arriving,'',innerWidth<=850)
+     })""")
+update("const variant=theme==='white'?'light':'dark'", "const variant=['white','paper'].includes(theme)?'light':'dark'")
+update("const asset=new Image()"+chr(10)+"   asset.src='/tip-'+kind+'-'+variant+'-22.webp'","""const url='/tip-'+kind+'-'+variant+'-22.webp'
+   const assets=prepareTheme22.cache??=new Map()
+   if(assets.has(url))return assets.get(url).decode().catch(()=>{})
+   const asset=new Image()
+   asset.src=url
+   if(!light18()){assets.set(url,asset);if(assets.size>2)assets.delete(assets.keys().next().value)}""")
+update('if(ready&&idle22<3600000', 'if(ready&&idle22>=0&&idle22<3600000')
+update("document.dispatchEvent(new Event('wake24'))","document.dispatchEvent(new CustomEvent('wake24',{detail:{away:awayAt20?Date.now()-awayAt20:0}}))")
+update("document.addEventListener('wake24',()=>update(disconnected&&navigator.onLine))","""document.addEventListener('wake24',e=>{
+    const away=e.detail?.away||0
+    const stale=away>=300000&&(!obs||Date.now()-obs>=1200000||obs>Date.now()+60000)
+    update(navigator.onLine&&(disconnected||(!fail18&&stale&&!(window.level30>=2))))
+  })""")
+
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
