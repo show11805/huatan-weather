@@ -5,9 +5,11 @@ def widget22(page):
     b=page.index('Script.complete()\n}\nawait startLetters192()',a)
     core=page[a:b]
     light=next(line for line in core.splitlines() if line.startswith('const lightMode='))
-    core=core.replace(light,'const lightMode=light22').replace('const data=await req.loadJSON()', 'const check22=request22(req,route)\n  const data=await req.loadJSON()\n  if(check22)candidate22=data?.core22')
+    core=core.replace(light,'const lightMode=light22').replace('const data=await req.loadJSON()', 'const check22=request22(req,route)\n  const data=await req.loadJSON()\n  if(check22){candidate22=data?.core22;settle22()}')
     assert core.count('request22(req,route)')==1
     core=core.replace('核心 21.1 · 樣式 ', "核心 22.0 r'+selected22+' · 樣式 ")+'return true\n'
+    core=core.replace("核心 22.0 r'+selected22+' · 樣式 '+profile.version", "核心 22.0 r'+selected22+(staged22?' · 已下載 r'+staged22+'，關閉後再執行':asked22&&candidate22!==false?' · 稍後再檢查 · 樣式 '+profile.version:' · 樣式 '+profile.version)")
+    page=page.replace('已授權。更新至 21.1 時，請保留原腳本名稱，覆蓋後執行一次。','已授權。若在 Scriptable 手動預覽底部看不到「核心 22.0」，請複製程式覆蓋同名原腳本。執行後關閉預覽，再執行一次套用更新。')
     lib=(root/'nacl-fast.min.js').read_text('utf8').strip()
     assert not any(x in lib for x in ['`','${','\\'])
     loader=(root/'loader22.js').read_text('utf8').strip().replace('CORE22',core).replace('LIGHT22',light.split('=',1)[1]).replace('PUBLIC22',(root/'widget22.pub').read_text().strip()).replace('NACL22',lib)

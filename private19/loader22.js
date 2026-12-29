@@ -13,7 +13,7 @@ function trusted22(x){
  }catch{return false}
 }
 const marker22=read22('state')||{},last22=read22('check')
-let candidate22=null,asked22=false
+let candidate22=null,asked22=false,staged22=0
 const embedded22={rev:1,run:async function(){
 CORE22
 }}
@@ -27,8 +27,9 @@ const now22=Date.now()
 function request22(req,route){
  if(asked22||!(route==='now'||route.startsWith('tw/obs/'))||last22>now22-86400000&&last22<=now22)return
  asked22=true
- if(!write22('check',now22))return
- req.headers={...req.headers,'X-Letters-Core':String(stable22?floor22:1)}
+ // Reserve a 30 minute retry window until the server acknowledges this check.
+ if(!write22('check',now22-86400000+1800000))return
+ req.headers={...req.headers,'X-Letters-Ack':'1','X-Letters-Core':String(stable22?floor22:1)}
  return true
 }
 let selected22
@@ -52,8 +53,16 @@ if(!done22){
  }
  if(!done22)await execute22(null)
 }
-if(candidate22&&!trial22&&candidate22.rev>=floor22&&(!stable22||candidate22.rev>floor22)&&candidate22.rev!==marker22.failed&&candidate22.rev!==attempted22&&trusted22(candidate22)){
+function settle22(){
+ if(!asked22)return
+ if(candidate22===false){write22('check',now22);return}
+ if(candidate22&&!trial22&&candidate22.rev>=floor22&&(!stable22||candidate22.rev>floor22)&&candidate22.rev!==marker22.failed&&candidate22.rev!==attempted22&&trusted22(candidate22)){
  const target=slots22.find(x=>x.data.rev===floor22)?.slot==='a'?'b':'a'
- write22(target,candidate22)
+ if(write22(target,candidate22)){
+  staged22=candidate22.rev
+  write22('check',now22)
+ }
+ }
 }
+if(!staged22)settle22()
 Script.complete()

@@ -140,3 +140,13 @@ offer22=issue22(5);now+=day;await run(true);assert.match(await run(true),/核心
 offer22=issue22(2);now+=day;await run(true);assert.match(await run(true),/核心 22.0 r5 /)
 assert.equal(keys.get(vault),'existing');assert.equal(files.get(pref),prefs22);assert.equal(paired,1)
 console.log('PASS 22.0 signed core install, daily checks, tamper, rollback, upgrade and replay')
+
+// A network failure must not suppress the next eligible check for an entire day.
+now+=day;offline=true;await run(true);offline=false
+const beforeRetry=queries22
+offer22=false
+now+=1799999;await run(true);assert.equal(queries22,beforeRetry)
+now++;await run(true);assert.equal(queries22,beforeRetry+1)
+now+=1800001;await run(true);assert.equal(queries22,beforeRetry+1)
+assert.equal(keys.get(vault),'existing');assert.equal(files.get(pref),prefs22)
+console.log('PASS offline 30 min retry and confirmed daily cooldown')
