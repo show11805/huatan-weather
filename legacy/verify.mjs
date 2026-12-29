@@ -8,7 +8,7 @@ for(let i=0;i<10;i++){
    assert(r.ok)
    assert.equal((await r.text()).trim(),fs.readFileSync('legacy/'+file,'utf8').trim())
   }
-  assert.equal((await fetch('https://weather-letters.show11805.workers.dev/',{redirect:'manual'})).status,403)
+  assert.equal((await fetch('https://weather-letters.show11812.workers.dev/',{redirect:'manual'})).status,403)
   console.log('Redirect, worker retirement and private access verified')
   break
  }catch(e){if(i===9)throw e;await new Promise(resolve=>setTimeout(resolve,8000))}

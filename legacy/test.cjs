@@ -12,7 +12,7 @@ const p=await b.newPage(mobile?devices['iPhone 13']:{})
 await p.route('**/*',r=>r.request().url().startsWith(root)?r.fulfill({path:'legacy/index.html'}):r.fulfill({body:'new'}))
 for(const path of ['','index.html','?place=10007010&x=extra#unused']){
 await p.goto(root+path,{waitUntil:'commit'})
-await p.waitForURL('https://weather-letters.show11805.workers.dev/'+(path[0]==='?'?'?place=10007010&share=1':''),{timeout:6000})
+await p.waitForURL('https://weather-letters.show11812.workers.dev/'+(path[0]==='?'?'?place=10007010&share=1':''),{timeout:6000})
 }
 console.log('redirect verification OK',mobile)
 }finally{await b.close()}
