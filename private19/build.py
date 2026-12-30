@@ -420,6 +420,14 @@ hook='return {key,rise,set,m,id,theme,ed}'
 assert page.count(hook)==1
 page=page.replace(hook,"if(theme===document.documentElement.dataset.theme)window.art34(key,k,sky,rise,set,m,theme,()=>active,ed.local||![4,16,17,18].includes(id));"+hook)
 page=page.replace('function art13(', ";"+(here/'atlas34.js').read_text('utf8')+";\nfunction art13(",1)
+change35('airIndex=air&&now-air.t<2*hour5','airIndex=air&&air.t<=now+60000&&now-air.t<2*hour5')
+# Keep short-window probabilities distinct from the daily multi-source median.
+change35('各來源預報中位數 · 詳細差異可在下方展開','每日降雨率為多來源中位數，短時降雨請看分時預報。')
+change35('<span>三小時降雨機率</span>','<span>氣象署 · 每三小時降雨機率</span>')
+change35('function air61(aq,air,k){', '''function air61(aq,air,k){
+ if(!Number.isFinite(air?.time)||air.time>Date.now()+60000||Date.now()-air.time>=6*H)return '<details id="aq61" class="fold61"><summary>空氣品質 · 待更新</summary><small>暫無近期測站資料</small></details>';''')
+change35("box.textContent='彰化 '+when5(air.t)", "box.textContent=(!Number.isFinite(air.t)||air.t>now+60000||now-air.t>=6*hour5)?'空氣品質 · 待更新':'彰化 '+when5(air.t)")
+change35("airIndex!=null&&!q.error&&!disconnected?WL.airNote14", "airIndex!=null&&air.t<=now+60000&&now-air.t<2*hour5&&!q.error&&!disconnected?WL.airNote14")
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')

@@ -75,4 +75,46 @@ html #body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34)
 
 
 /* Anchor the two family scenes so shoes remain visible on wide cards. */
-html #body6 #top :is(#local6 .vista,#area6 #view6) .art34:is([data-id="10007080"],[data-id="10007010"]) img.plate{object-position:50% 100%!important}
+html #body6#body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6) .art34:is([data-id="10007080"],[data-id="10007010"]) img.plate{object-position:50% 100%!important}
+
+/* 38 – a single painting, right-column reading order, no animation */
+#tabs6 button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#tabs6 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#body6 #top #tabs6 button:not(:focus-visible){outline:none!important}
+
+@media(min-width:851px){
+ html #body6#body6 #top :is(#local6,#area6)>.vista:not(.arrival){grid-row:span 3!important;align-self:start!important;justify-self:center;max-width:clamp(430px,61vh,690px)!important;min-width:0}
+ html #body6#body6 #top :is(#local6,#area6):has(>.memo21:not([hidden]))>.vista:not(.arrival){grid-row:span 4!important}
+ html #body6#body6 #top :is(#local6,#area6)>:is(#livePanel,.row6,.meta45,.meta61){grid-column:2!important;order:-1!important;margin-block:6px!important;align-self:center}
+ html #body6#body6 #top #local6>#hours5,html #body6#body6 #top #area6>.col6>.block6:first-child{order:-1!important;margin-block:6px!important;align-self:center}
+ html #body6#body6 #top :is(#local6,#area6)>.memo21{margin-bottom:0!important;align-self:center}
+ html #body6#body6 #top :is(#local6,#area6){align-content:start;row-gap:8px}
+ html #body6 #below6 #week{margin-block:16px}
+ html #body6 #below6>:is(.duet,.extra,.moment,#verify,.letter90){margin-block:14px}
+}
+@media(max-width:850px){
+ html #body6#body6 #below6>:is(.moment,.letter90,.extra,.duet,#week){margin-block:24px!important}
+ html #body6#body6 #top :is(.meta45,.meta61){margin-block:12px!important}
+ html #body6#body6 :is(.solar80,.end62){margin-block:40px!important}
+}
+@media(min-width:375px) and (max-width:850px){
+ html #body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34) .words *{font-size:16px!important;line-height:22px!important;text-wrap:balance}
+ html #body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34) .reading .degrees{font-size:58px!important}
+ html #body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34) .reading :is(#feels,.feel13){font-size:15px!important;line-height:20px!important}
+}
+
+@media(min-width:851px){
+ html #body6#body6:not(.away6) #top #local6,html #body6#body6.away6 #top #area6:not([hidden]){grid-template-columns:minmax(0,min(58%,clamp(430px,61vh,690px))) minmax(365px,1fr);column-gap:22px}
+ html #body6#body6 #top #local6>#livePanel{display:flex!important;flex-direction:column;align-items:stretch;gap:10px}
+ html #body6#body6 #top #local6>#livePanel[hidden]{display:none!important}
+ html #body6#body6 #top #local6>#livePanel>*{width:100%;border-left:0;box-sizing:border-box;margin-block:0!important}
+}
+@media(max-width:430px){
+ html #body6#body6#body6#body6 #top #area6 #view6:has(.art34[data-id="63000020"]) .reading{top:65px!important}
+}
+
+html #body6#body6 #top .art34 img.plate{will-change:auto!important;z-index:0!important}
+@media(max-width:430px){
+ html #body6#body6#body6#body6 #top #area6 #view6:has(.art34[data-id="63000020"]) .reading{margin-top:-5px!important}
+}
+

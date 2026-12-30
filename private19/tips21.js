@@ -209,7 +209,7 @@
    const away=isAway(),k=active,hero=away?$('view6'):$('local6')?.querySelector('.vista')
    if(!hero)return
    const old=hero.nextElementSibling?.matches('.memo21')?hero.nextElementSibling:null
-   if(!toggle21.checked){if($('reason29'))$('reason29').textContent='小叮嚀已關閉';document.querySelectorAll('[data-change272]').forEach(n=>n.remove());rendered21.delete(hero);old?.remove();return}
+   if(!toggle21.checked){if($('reason29'))$('reason29').textContent='小叮嚀已關閉';document.querySelectorAll('[data-change272]').forEach(n=>n.remove());const w=hero.querySelector('.mood-line');if(w?.dataset.note38&&w.textContent===w.dataset.note38){w.textContent=w.dataset.original38;delete w.dataset.note38}rendered21.delete(hero);old?.remove();return}
    try{
      const now=Date.now(),feeds=snapshot21?.feeds,s=away?latest.s:feeds?.forecast,a=away?latest.alerts:feeds?.alerts
      const fresh=(v,m)=>v&&!v.error&&now-v.at>=-60000&&now-v.at<m*60000
@@ -260,6 +260,11 @@
        if(warning&&card?.[0]==='storm')card=[card[0],warning,...card.slice(2)]
      }catch{}
      const wet29=rain282(rain,now)
+     const lead38=hero.querySelector('.mood-line')
+     if(lead38?.dataset.note38){
+       if(lead38.textContent===lead38.dataset.note38)lead38.textContent=lead38.dataset.original38
+       delete lead38.dataset.note38
+     }
      card=select29(card,reading,wet29,now,alerts,official)
      let signal31
      try{
@@ -282,6 +287,11 @@
          const h=new Date(now+8*H).getUTCHours()
          words.textContent=h<5?'希望你今晚睡得舒服。':h<11?'希望你一路都是綠燈。':h<14?'忙了一上午，辛苦啦。':h<18?'今天過得還好嗎？':'今天辛苦你了。'
        }
+     }
+     if(lead38&&wet29?.pop>=70&&prefs.voice==='warm'&&!official&&!alerts.some(x=>x.start<=now&&x.end>now)&&card?.[0]==='rain'&&!/節|元旦|聖誕|除夕|跨年/.test(lead38.textContent)){
+       lead38.dataset.original38=lead38.textContent
+       lead38.dataset.note38=wet29.next?'明早出門的傘，先放門邊喔。':wet29.from>now?'晚點可能有雨，出門帶把傘喔。':'這段時間容易下雨，帶把傘喔。'
+       lead38.textContent=lead38.dataset.note38
      }
      const remember=node=>rendered21.set(hero,{ref31,words:hero.querySelector('.mood-line')?.textContent,reading24,k,s,a,official,time:stampTime,node})
      if(!card){old?.remove();remember(null);return}
