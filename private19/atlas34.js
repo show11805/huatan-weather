@@ -105,16 +105,24 @@ function take(path,low=false){
   const im=pool.get(path);pool.delete(path);pool.set(path,im)
   return Promise.resolve(im)
  }
- if(jobs.has(path))return jobs.get(path).promise
+ const pending=jobs.get(path)
+ if(pending&&!pending.ctrl.signal.aborted){
+  if(!low&&pending.low)pending.promote()
+  return pending.promise
+ }
+ if(pending)jobs.delete(path)
  if(miss.get(path)>Date.now())return Promise.reject()
- const ctrl=new AbortController(),stamp=epoch,timeout=setTimeout(()=>ctrl.abort(),low?4500:8500)
- const task={ctrl,low}
+ const ctrl=new AbortController(),stamp=epoch;let timeout=setTimeout(()=>ctrl.abort(),low?4500:8500)
+ const task={ctrl,low,promote(){
+  task.low=low=false
+  clearTimeout(timeout);timeout=setTimeout(()=>ctrl.abort(),8500)
+ }}
  task.promise=(async()=>{
   let cache,response,live=false
   try{
    cache=await caches.open(disk)
    response=await cache.match(path)
-   if(response&&(!(Number(response.headers.get('x-saved'))>Date.now()-45*86400000)||Number(response.headers.get('x-saved'))>Date.now()+60000)){await cache.delete(path);response=null}
+   if(response&&(!(Number(response.headers.get('x-saved'))>Date.now()-45*86400000)||Number(response.headers.get('x-saved'))>Date.now()+60000)){response=null;await cache.delete(path).catch(()=>{})}
   }catch{}
   const check=()=>{if(ctrl.signal.aborted||blocked20||stamp!==epoch||document.hidden)throw Error('cancel')}
   check()
@@ -124,7 +132,7 @@ function take(path,low=false){
    catch{response=null;await cache.delete(path).catch(()=>{})}
   }
   if(!response){
-   if(!navigator.onLine||low&&(light18()||moving175()||window.level30>=1))throw Error('pause')
+   check();if(!navigator.onLine||low&&(light18()||moving175()||window.level30>=1))throw Error('pause')
    response=await fetch(path,{signal:ctrl.signal,cache:'no-store',priority:low?'low':'auto'})
    check()
    if(response.status===403||response.status===401){access20(true);throw Error('authorization')}
@@ -145,7 +153,7 @@ function take(path,low=false){
     catch{release36(im);check();await inline();inline36=true}
    }
    check()
-  }catch(e){release36(im);cache?.delete(path).catch(()=>{});throw e}
+  }catch(e){release36(im);if(!live&&!ctrl.signal.aborted&&!document.hidden&&stamp===epoch&&!blocked20)cache?.delete(path).catch(()=>{});throw e}
   pool.set(path,im)
   const limit=pressure36||light18()?1:innerWidth<=850?4:7
   while(pool.size>limit){
@@ -154,29 +162,26 @@ function take(path,low=false){
     for(const [id,url] of modern36)if(url===oldest)modern36.delete(id)
   }
   if(live&&cache)quiet175().then(async()=>{
-    if(blocked20||epoch!==stamp)return
+    if(blocked20||document.hidden||epoch!==stamp)return
     try{await cache.put(path,new Response(blob,{headers:{'Content-Type':'image/webp','x-saved':String(Date.now())}}))}
     catch{pressure36=true;await compact36(cache);return}
     if(blocked20)await caches.delete(disk)
-    else{
-      const keys=await cache.keys()
-      for(const req of keys.slice(0,-(pressure36?8:40)))await cache.delete(req)
-    }
+    else if(stamp===epoch)await compact36(cache)
   }).catch(()=>{})
   return im
- })().catch(e=>{if(!ctrl.signal.aborted&&navigator.onLine&&!low){miss.set(path,Date.now()+30000);if(miss.size>16)miss.delete(miss.keys().next().value)};throw e}).finally(()=>{
+ })().catch(e=>{if(!document.hidden&&!blocked20&&stamp===epoch&&!ctrl.signal.aborted&&navigator.onLine&&!low){miss.set(path,Date.now()+30000);if(miss.size>16)miss.delete(miss.keys().next().value)};throw e}).finally(()=>{
   clearTimeout(timeout);if(jobs.get(path)===task)jobs.delete(path)
  })
  jobs.set(path,task);return task.promise
 }
 addEventListener('memorypressure',()=>{pressure36=true})
-addEventListener('offline',()=>{for(const j of jobs.values())j.ctrl.abort()})
-function warm(k){
+addEventListener('offline',()=>{clearTimeout(previewTimer);for(const j of jobs.values())j.ctrl.abort();jobs.clear()})
+function warm(k,current){
  clearTimeout(previewTimer)
  previewTimer=setTimeout(async()=>{
   await quiet175()
   const list=prefs.saved,index=list.indexOf(k)
-  if(index<0||active!==k||document.hidden||blocked20||light18()||!navigator.onLine||moving175()||window.level30>=1||jobs.size)return
+  if(index<0||current()!==k||document.hidden||blocked20||light18()||!navigator.onLine||moving175()||window.level30>=1||jobs.size)return
   if(pressure36)return
   const nearby=[list[index+1],list[index-1]].filter(Boolean)
   const choices=[...new Set([...(prefs.recent||[]).filter(t=>nearby.includes(t)),...nearby])]
@@ -241,7 +246,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  const blend='linear-gradient(transparent 0%,#0009 13%,#000 32%)'
  newArt.style.maskImage=blend;newArt.style.webkitMaskImage=blend
  mist.style.cssText='position:absolute;inset:0;background:'+ (fog?'linear-gradient(#e2eaefee,#ddebea77)':isNight?(innerWidth<=850?'#14284691':tint):rain||grey?'linear-gradient(#5b7286b0,#48627c35)':cloud?'linear-gradient(#bfcfd560,#b5ced519)':tint)
- if(rain)mist.innerHTML='<svg width="100%" height="100%" viewBox="0 0 460 300" preserveAspectRatio="none"><g stroke="#ebf5ff" opacity=".5">'+Array.from({length:storm?130:54},(_,j)=>'<path d="M'+j*93%460+' '+(j*j*17+j*53)%300+(storm?'l-6 14':'l-3 8')+'"/>').join('')+'</g></svg>'
+ if(rain)mist.innerHTML='<svg width="100%" height="100%" viewBox="0 0 460 300" preserveAspectRatio="none"><g stroke="#ebf5ff" opacity=".5"><path d="'+Array.from({length:storm?130:54},(_,j)=>'M'+j*93%460+' '+(j*j*17+j*53)%300+(storm?'l-6 14':'l-3 8')).join(' ')+'"/></g></svg>'
  newArt.append(mist)
  if(!wide&&ih>h)im.style.top=(h*.5-Math.min(ih*.095,(ih-h)*.36))+'px'
  if(wide&&ih>h)im.style.top=(h*.5-Math.min(ih*.055,(ih-h)*.3))+'px'
@@ -251,7 +256,8 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
    const fade=k==='10007010'?10:19
    newArt.style.maskImage=newArt.style.webkitMaskImage='linear-gradient(transparent,#000 '+fade+'%)'
  }
- const valid=()=>!blocked20&&!document.hidden&&active()===k&&box.isConnected&&table.get(box)===key
+ const stampRender=epoch
+ const valid=()=>stampRender===epoch&&!blocked20&&!document.hidden&&active()===k&&box.isConnected&&table.get(box)===key
  const render=async()=>{
   try{
    if(!pool.has(path)&&!jobs.has(path)&&k!=='10007080')await new Promise(done=>setTimeout(done,65))
@@ -272,9 +278,9 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
    box.querySelector('.under34')?.remove()
    if(old)old.replaceWith(backing,newArt);else box.append(backing,newArt)
    modern36.set(k,path)
-   warm(k)
+   warm(k,active)
   }catch{
-   if(table.get(box)!==key)return
+   if(!valid())return
    modern36.delete(k)
    table.delete(box)
    const base=box.querySelector('img.print12')
