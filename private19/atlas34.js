@@ -56,7 +56,7 @@ document.addEventListener('visibilitychange',()=>{
  }
 })
 const modern36=new Map()
-let pressure36=false
+let pressure36=false,inline36=false
 async function authentic36(blob,path){
  if(!blob.size||blob.size>1500000)return false
  if(!globalThis.crypto?.subtle)return true
@@ -134,8 +134,18 @@ function take(path,low=false){
   if(live){blob=await response.blob();if(!await authentic36(blob,path))throw Error('image mismatch')}
   check()
   const im=new Image();im.decoding='async'
-  im.src=URL.createObjectURL(blob)
-  try{await im.decode();check()}catch(e){release36(im);cache?.delete(path).catch(()=>{});throw e}
+  const inline=async()=>{
+   im.src=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(blob)})
+   await im.decode()
+  }
+  try{
+   if(inline36)await inline()
+   else{
+    try{im.src=URL.createObjectURL(blob);await im.decode()}
+    catch{release36(im);check();await inline();inline36=true}
+   }
+   check()
+  }catch(e){release36(im);cache?.delete(path).catch(()=>{});throw e}
   pool.set(path,im)
   const limit=pressure36||light18()?1:innerWidth<=850?4:7
   while(pool.size>limit){
