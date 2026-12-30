@@ -1,0 +1,15 @@
+#body6 #top .vista :is(.art34,.under34,.veil36){max-width:none!important;min-width:0!important;padding:0!important;margin:0!important;box-sizing:border-box;text-shadow:none!important;border:none!important;inset-inline:0;isolation:isolate}
+#body6 #top .vista :is(.art34,.under34) svg{inset:0!important;max-width:none!important;width:100%!important;height:100%!important;opacity:1!important;transform:none!important}
+#body6 #top .vista .art34 img.plate{display:block;max-width:none!important;margin:0;padding:0;border:0}
+#body6 #top .vista :is(.reading,.words){z-index:3;text-wrap:balance}
+#body6 #top .vista :is(.mood-line,.reading small,.feel13),#body6 #top :is(.memo21 .say,.memo21 .idea,.memo21 .diff21,#mail25 strong){text-wrap:balance;line-break:strict}
+#body6 #top :is(.reading,.diff21,.row6,.age62,#stamp,.times6,.wrow,.forecast20){font-variant-numeric:tabular-nums lining-nums}
+#body6 #top .vista .degrees{white-space:nowrap;letter-spacing:-.025em}
+#body6 #top .vista .degrees sup{margin-inline-start:.04em}
+#body6 #top #area6 .reading .source36{display:inline-block;max-width:100%;line-height:1.52;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+#body6 #top #area6 .reading .previous36{display:block;font:500 13px/1.45 system-ui;letter-spacing:.06em;margin-top:3px}
+#body6 #top :is(.memo21,#mail25,.block6,.vista){scroll-margin-block-start:12px}
+html[data-theme=white] #body6 #top{--muted32:#485f64;--accent32:#765625}
+html[data-theme=white] #body6 #top :is(.vista,.memo21,#mail25){box-shadow:0 2px 9px #293d3707,inset 0 0 0 1px #465e5512}
+@media(min-width:851px){#body6 #top #area6 .vista .reading{max-width:34%}#body6 #top .vista .words .mood-line{line-height:1.5;letter-spacing:.055em}}
+@media(display-mode:standalone){#body6{padding-bottom:max(16px,env(safe-area-inset-bottom))}}

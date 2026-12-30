@@ -356,6 +356,61 @@ change35("if(art95.has(spec.key)||document.hidden)return","if(art95.has(spec.key
 change35("if(window.level30>=1||document.hidden||warming175","if(document.querySelector(isAway()?'#view6 .art34':'#local6 .art34')||window.level30>=1||document.hidden||warming175")
 change35("if(!document.hidden&&sequence24===run)restyle13()", "if(!document.hidden&&sequence24===run){restyle13();if(isAway()&&latest.base)tips21()}")
 
+change35('</style>',(here/'look36.css').read_text('utf8')+'\n</style>')
+change35('if(landscape12.files)loadPlate15(k,ed)',"""const soft=window.soft36?.(k,wx,small,spec)
+ if(soft)return soft
+ if(landscape12.files)loadPlate15(k,ed)""")
+change35("return (wx||'')+(latest.temp", """const delta=Date.now()-Date.parse(latest.sourceTime)
+   const observed=latest.e?.Weather
+   const local=delta>=0&&delta<=1200000&&(latest.km28??places[k]?.[6])<=5&&!trust29.get(k)?.held&&typeof observed==='string'&&/晴|陰|雨|雲|霧|雪/.test(observed)&&!/未知|無資料/.test(observed)
+   return (local?observed:wx||'')+(latest.temp""")
+change35('const lines=rhythm33(k,rows',"""const current36=current&&Number.isFinite(current.temp)&&now>=current.t&&now-current.t<=60*60000&&(km??places[k]?.[6])<=5&&!trust29.get(k)?.held?current.temp:null
+       const target36=card&&parseFloat(card[4])
+       if(card&&current36!==null&&current36<20&&target36>=23&&target36-current36>=4.5&&/晚點|中午|下午|白天/.test(card[2])&&!/明天|後天|明日|氣象署/.test(card.join(''))&&/穿件輕便|透氣的短袖|水壺裝滿/.test(card[5])){
+         card=[...card]
+         card[5]=(current36<16?'現在還冷，外套先穿著。':'現在還涼，薄外套先穿著。')+(target36>=30?'晚點熱了，水也帶著喔。':'晚點再脫就好。')
+       }
+       const greeting36=hero.querySelector('.mood-line')
+       const conflicts36=(line)=>current36!==null&&current36<20&&/暖洋洋|外面好熱|穿短袖/.test(line)||(/強風|濃霧/.test(alerts.map(x=>x.label).join(''))&&/風很舒服|視野很好/.test(line))||/雨/.test(reading?.sky||'')&&/曬衣|曬被|晴空/.test(line)
+       if(greeting36&&conflicts36(greeting36.textContent))greeting36.textContent=/雨/.test(reading?.sky||'')?'外頭有雨，傘帶著喔。':'今天過得還好嗎？'
+       const lines=rhythm33(k,rows""")
+change35('const extra=lines.filter(x=>!', 'const extra=lines.filter(x=>!conflicts36(x)&&!')
+change35('extra.slice(0,1):lines)', 'extra.slice(0,1):lines.filter(x=>!conflicts36(x)))')
+change35("esc(view.source+age)","'<span class=\"source36\">'+esc(view.source+age).replace(/(\\d+) 分鐘前/g,'$1&nbsp;分鐘前')+'</span>'")
+change35('const age22=latest.source+',"""const age22=latest.source.replace(/ (?:實測|最近觀測|先前觀測) /,minutes>=40?' 先前觀測 ':minutes>=20?' 最近觀測 ':' 實測 ')+""")
+change35("if(node.parentElement.lastChild.textContent!==age22)node.parentElement.lastChild.textContent=age22;", """const age36=age22.replace(' 分鐘前','\\u00a0分鐘前')
+   if(node.parentElement.lastChild.textContent!==age36)node.parentElement.lastChild.textContent=age36;""")
+change35('const age=e?',"""const estimate36=e&&minutes>=40&&s&&now>=s.at&&now-s.at<90*60000?valid(point(s,'溫度','Temperature',base),-40,55):null
+   if(Number.isFinite(estimate36))view.apparent='預報約 '+estimate36+'° · '+view.apparent
+   const age=e?""")
+change35("now-t>2400000?' 先前觀測 ':now-t>1200000?", "now-t>=2400000?' 先前觀測 ':now-t>=1200000?")
+change35("const say=gap?(done?", """const startsCool=!done&&!down&&from.t===now&&from.temp<20&&to.temp>=23&&delta>=4.5
+     const say=startsCool&&!gap&&!guarded&&!(wind>=6)?(from.temp<16?'現在還冷，外套先穿著。':'現在還涼，薄外套先穿著。')+(to.temp>=30?'晚點熱了，水也帶著喔。':'晚點再脫就好。'):gap?(done?""")
+change35("const age22=latest.source.replace", "if(!latest.e)return;const age22=latest.source.replace")
+change35('function salutation274(text,heading){',"""function salutation274(text,heading){
+   if(/下午/.test(heading)&&/^下午了[，。]/.test(text))text=text.slice(4)||'今天過得還好嗎？'""")
+change35("const prior27=new WeakMap()", """const cadence36=new Map()
+ function stationLabel36(o,t,now){
+  const id=o?.data?.StationId
+  if(!id||!Number.isFinite(t))return ' 先前觀測 '
+  const prev=cadence36.get(id)
+  if(!prev||t>prev.t){
+    const minutes=prev?(t-prev.t)/60000:0
+    const onHour=t%H===0
+    const hourly=onHour&&minutes===60?(prev.hourly||0)+1:0
+    cadence36.set(id,{t,hourly,fast:minutes===10||minutes===20||!onHour})
+    if(cadence36.size>32)cadence36.delete(cadence36.keys().next().value)
+  }
+  const sample=cadence36.get(id)
+  if(now-t>=40*60000)return sample.hourly>=2&&now-t<H?' 最近整點觀測 ':' 先前觀測 '
+  return now-t>=1200000?' 最近觀測 ':' 實測 '
+ }
+ const prior27=new WeakMap()""")
+change35("(now-t>=2400000?' 先前觀測 ':now-t>=1200000?' 最近觀測 ':' 實測 ')",'stationLabel36(o,t,now)')
+change35("if(age.textContent!==age22)age.textContent=age22;", """const label36=age22.replace(/(\\d+) (分鐘前|小時前|天前)/g,'$1\\u00a0$2')
+    if(age.textContent!==label36)age.textContent=label36;""")
+
+
 hook='return {key,rise,set,m,id,theme,ed}'
 assert page.count(hook)==1
 page=page.replace(hook,"if(theme===document.documentElement.dataset.theme)window.art34(key,k,sky,rise,set,m,theme,()=>active,ed.local||![4,16,17,18].includes(id));"+hook)

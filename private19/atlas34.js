@@ -32,8 +32,56 @@ const hashes=["763757617396860b","7094f36aed7343ec","7adb61691eb67d22","0a30131d
 function url(n){return '/atlas35-'+n+'-'+hashes[n]+'.webp'}
 const disk='letters-scenes-35',pool=new Map(),jobs=new Map(),miss=new Map()
 let epoch=0,previewTimer,trimTimer,frame35,selected='',paintAgain
+let anchor36,stop36,watch36,scroll36=0
+function stopAnchor36(){anchor36=null;watch36?.disconnect();clearTimeout(stop36)}
+for(const e of ['wheel','touchstart','keydown','pointerdown','pagehide'])addEventListener(e,stopAnchor36,{passive:true,capture:true})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  stopAnchor36()
+  if(scrollY<90||document.querySelector('dialog[open]'))return
+  const x=innerWidth*.5,y=innerHeight*.34
+  const el=document.elementFromPoint(x,y)?.closest('tr,details,.wrow,.block6,.memo21,.col6,.days6,.row6,section,article,#mail25,#hours5,.vista')
+  if(el)anchor36={el,top:el.getBoundingClientRect().top,k:active,width:innerWidth,y:scrollY}
+ }else if(anchor36&&window.ResizeObserver){
+  const a=anchor36
+  const adjust=()=>{
+   if(!anchor36||a.k!==active||innerWidth!==a.width||!a.el.isConnected||document.hidden||Math.abs(scrollY-a.y)>innerHeight)return stopAnchor36()
+   const delta=a.el.getBoundingClientRect().top-a.top
+   if(Math.abs(delta)>1&&Math.abs(delta)<innerHeight*.75){scrollBy({top:delta,behavior:'instant'});a.y=scrollY}
+  }
+  watch36=new ResizeObserver(adjust)
+  watch36.observe(document.body)
+  for(const e of document.querySelectorAll('#warning5,.warn6,#mail25,.memo21,.vista'))watch36.observe(e)
+  stop36=setTimeout(stopAnchor36,2800)
+ }
+})
+const modern36=new Map()
+let pressure36=false
+async function authentic36(blob,path){
+ if(!blob.size||blob.size>1500000)return false
+ if(!globalThis.crypto?.subtle)return true
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))
+ return path.endsWith('-'+Array.from(digest.slice(0,8),x=>x.toString(16).padStart(2,'0')).join('')+'.webp')
+}
+function release36(im){if(im?.src?.startsWith('blob:'))URL.revokeObjectURL(im.src)}
+async function compact36(cache){
+ const keys=await cache.keys()
+ for(const req of keys.slice(0,-(pressure36?8:40)))await cache.delete(req)
+}
+function soft36(k,wx,small,spec){
+ if(!modern36.has(k)||!pool.has(modern36.get(k))||spec.ed.local||![4,16,17,18].includes(spec.id)||blocked20)return ''
+ const s=weather34(wx,spec.rise,spec.set,spec.m)
+ return 'data:image/svg+xml,'+encodeURIComponent('<svg id="soft36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320"><path fill="'+(s.isNight?'#193549':'#819f97')+'" opacity=".25" d="M0 135L130 75 300 152 500 83 695 141 800 95V320H0Z"/></svg>')
+}
+window.soft36=soft36
+let resize36
+addEventListener('resize',()=>{clearTimeout(resize36);resize36=setTimeout(()=>{if(!document.hidden&&!blocked20)paintAgain?.()},150)})
+addEventListener('pageshow',e=>{if(e.persisted&&!blocked20)paintAgain?.()})
+addEventListener('pagehide',()=>modern36.clear())
+addEventListener('denied35',()=>{modern36.clear();previous135.clear();art95.clear();drawings12.clear()})
+
 function drop(){
- clearTimeout(previewTimer);cancelAnimationFrame(frame35);pool.clear();epoch++
+ clearTimeout(previewTimer);cancelAnimationFrame(frame35);for(const im of pool.values())release36(im);pool.clear();modern36.clear();epoch++
  for(const item of jobs.values())item.ctrl.abort()
  jobs.clear()
 }
@@ -70,6 +118,11 @@ function take(path,low=false){
   }catch{}
   const check=()=>{if(ctrl.signal.aborted||blocked20||stamp!==epoch||document.hidden)throw Error('cancel')}
   check()
+  let blob
+  if(response){
+   try{blob=await response.blob();if(!await authentic36(blob,path))throw Error('bad cache')}
+   catch{response=null;await cache.delete(path).catch(()=>{})}
+  }
   if(!response){
    if(!navigator.onLine||low&&(light18()||moving175()||window.level30>=1))throw Error('pause')
    response=await fetch(path,{signal:ctrl.signal,cache:'no-store',priority:low?'low':'auto'})
@@ -78,21 +131,26 @@ function take(path,low=false){
    if(!response.ok||!response.headers.get('content-type')?.startsWith('image/webp'))throw Error('image')
    live=true
   }
-  const blob=await response.blob();check()
-  const im=new Image();im.decoding='async'
-  im.src=await new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(blob)})
-  try{await im.decode()}catch(e){cache?.delete(path).catch(()=>{});throw e}
+  if(live){blob=await response.blob();if(!await authentic36(blob,path))throw Error('image mismatch')}
   check()
+  const im=new Image();im.decoding='async'
+  im.src=URL.createObjectURL(blob)
+  try{await im.decode();check()}catch(e){release36(im);cache?.delete(path).catch(()=>{});throw e}
   pool.set(path,im)
-  const limit=light18()?1:innerWidth<=850?4:7
-  while(pool.size>limit)pool.delete(pool.keys().next().value)
+  const limit=pressure36||light18()?1:innerWidth<=850?4:7
+  while(pool.size>limit){
+    const oldest=pool.keys().next().value
+    release36(pool.get(oldest));pool.delete(oldest)
+    for(const [id,url] of modern36)if(url===oldest)modern36.delete(id)
+  }
   if(live&&cache)quiet175().then(async()=>{
     if(blocked20||epoch!==stamp)return
-    await cache.put(path,new Response(blob,{headers:{'Content-Type':'image/webp','x-saved':String(Date.now())}}))
+    try{await cache.put(path,new Response(blob,{headers:{'Content-Type':'image/webp','x-saved':String(Date.now())}}))}
+    catch{pressure36=true;await compact36(cache);return}
     if(blocked20)await caches.delete(disk)
     else{
       const keys=await cache.keys()
-      for(const req of keys.slice(0,-40))await cache.delete(req)
+      for(const req of keys.slice(0,-(pressure36?8:40)))await cache.delete(req)
     }
   }).catch(()=>{})
   return im
@@ -101,6 +159,7 @@ function take(path,low=false){
  })
  jobs.set(path,task);return task.promise
 }
+addEventListener('memorypressure',()=>{pressure36=true})
 addEventListener('offline',()=>{for(const j of jobs.values())j.ctrl.abort()})
 function warm(k){
  clearTimeout(previewTimer)
@@ -108,7 +167,10 @@ function warm(k){
   await quiet175()
   const list=prefs.saved,index=list.indexOf(k)
   if(index<0||active!==k||document.hidden||blocked20||light18()||!navigator.onLine||moving175()||window.level30>=1||jobs.size)return
-  for(const id of [list[index+1],list[index-1]]){
+  if(pressure36)return
+  const nearby=[list[index+1],list[index-1]].filter(Boolean)
+  const choices=[...new Set([...(prefs.recent||[]).filter(t=>nearby.includes(t)),...nearby])]
+  for(const id of choices){
     if(!(id in rows)||id===k||edition16(id).local||!navigator.onLine)continue
     const a=art(rows[id],true),path=url(a.plate*12+a.idx)
     if(pool.has(path))continue
@@ -141,7 +203,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  const {rain,fog,cloud,grey,wind,cold,storm,isNight,phase}=weather34(sky,rise,set,m)
  light34=phase;w=storm?4:rain?3:fog?5:grey?2:cloud?1:wind?6:cold?7:0
  const im=plate(i),newArt=document.createElement('div'),wide=im.dataset.wide==='1'
- newArt.className='art34';newArt.dataset.frame=key;newArt.dataset.wx=sky;newArt.dataset.id=k
+ newArt.className='art34';newArt.setAttribute('aria-hidden','true');newArt.dataset.frame=key;newArt.dataset.wx=sky;newArt.dataset.id=k
  const muted=isNight||rain||fog||grey,light=['white','paper'].includes(document.documentElement.dataset.theme||localStorage.getItem('huatan.theme5')||theme)
  const color=light?(muted?'#cedada':'#f5efd9'):(muted?'#415361':'#555c57')
  newArt.style.cssText='position:absolute;bottom:0;left:0;width:100%;pointer-events:none;overflow:hidden;z-index:1;background:'+color+';height:min(43%,'+(wide?'44%':'43%')+');mask-image:linear-gradient(transparent,#000 18%);-webkit-mask-image:linear-gradient(transparent,#000 18%)'
@@ -149,7 +211,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  for(const [p,job] of jobs)if(p!==path){job.ctrl.abort();jobs.delete(p)}
  const a=art(i)
  im.style.cssText+=';position:absolute;max-width:none;object-fit:fill;top:50%;height:auto;'
- const h=Math.min(box.clientHeight*.43,box.clientWidth/(wide?2.25:1.333))
+ const h=Math.min(box.clientHeight*(innerWidth>850?.45:.43),box.clientWidth/(wide?2.25:1.333))
  newArt.style.height=h+'px'
  const backing=document.createElement('div')
  backing.className='under34'
@@ -160,23 +222,35 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  const ih=box.clientWidth*1.04/(wide?2.25:1.333)
  im.style.top=(h-ih*.483)+'px'
  if(ratio>1){im.style.width=a.col*104*ratio+'%';im.style.left=(50-(a.idx%a.col+.5)*104*ratio)+'%'}
- im.style.filter='brightness('+(isNight?.54:storm?.58:rain?.72:light?1:.9)+') saturate('+(muted?.55:1)+')'
+ im.style.filter='brightness('+(isNight?.70:storm?.64:rain?.81:light?1:.94)+') saturate('+(muted?.55:1)+')'
  newArt.append(im)
  const mist=document.createElement('div')
- mist.style.cssText='position:absolute;inset:0;background:'+ (fog?'linear-gradient(#e2eaefee,#ddebea77)':isNight?'#10264c77':rain||grey?'linear-gradient(#5b7286b0,#48627c35)':cloud?'#d5dde12c':phase===3?'#ff925e24':'transparent')
+ mist.className='veil36'
+ const hour=m/60
+ const tint=hour<5?'#0d1d424a':phase===1?'#93acc124':phase===3?'#fb9b562a':isNight?'#14284652':hour<11?'#d8ecf313':hour<14?'#ffffff08':'#ffdc9a17'
+ const blend='linear-gradient(transparent 0%,#0009 13%,#000 32%)'
+ newArt.style.maskImage=blend;newArt.style.webkitMaskImage=blend
+ mist.style.cssText='position:absolute;inset:0;background:'+ (fog?'linear-gradient(#e2eaefee,#ddebea77)':isNight?tint:rain||grey?'linear-gradient(#5b7286b0,#48627c35)':cloud?'linear-gradient(#bfcfd560,#b5ced519)':tint)
  if(rain)mist.innerHTML='<svg width="100%" height="100%" viewBox="0 0 460 300" preserveAspectRatio="none"><g stroke="#ebf5ff" opacity=".5">'+Array.from({length:storm?130:54},(_,j)=>'<path d="M'+j*93%460+' '+(j*j*17+j*53)%300+(storm?'l-6 14':'l-3 8')+'"/>').join('')+'</g></svg>'
  newArt.append(mist)
- if(!wide&&box.clientWidth>box.clientHeight*1.15)im.style.top=(h*.5+Math.min(ih*.12,(ih-h)*.4))+'px'
+ if(!wide&&ih>h)im.style.top=(h*.5-Math.min(ih*.095,(ih-h)*.36))+'px'
+ if(wide&&ih>h)im.style.top=(h*.5-Math.min(ih*.055,(ih-h)*.3))+'px'
+ if(wide){
+   im.style.height='100%';im.style.top='50%'
+   im.style.width='100%';im.style.left='0'
+   const fade=k==='10007010'?10:19
+   newArt.style.maskImage=newArt.style.webkitMaskImage='linear-gradient(transparent,#000 '+fade+'%)'
+ }
  const valid=()=>!blocked20&&!document.hidden&&active()===k&&box.isConnected&&table.get(box)===key
  const render=async()=>{
   try{
-   if(!pool.has(path)&&!jobs.has(path)&&k!=='10007080')await new Promise(done=>setTimeout(done,65))
+   if(!pool.has(path)&&!jobs.has(path)&&k!=='10007080')await new Promise(done=>requestAnimationFrame(done))
    if(!pool.has(path)&&moving175())await quiet175()
    if(!valid())return
    const ready=await take(path)
    if(!valid())return
    const prior=box.querySelector('.art34 img')
-   if(prior?.dataset.path===path&&prior.naturalWidth){
+   if(prior?.dataset.path===path&&prior.naturalWidth&&prior.src===ready.src){
     prior.style.cssText=im.style.cssText
     im.replaceWith(prior)
    }else{
@@ -187,10 +261,14 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
    const old=box.querySelector('.art34')
    box.querySelector('.under34')?.remove()
    if(old)old.replaceWith(backing,newArt);else box.append(backing,newArt)
+   modern36.set(k,path)
    warm(k)
   }catch{
    if(table.get(box)!==key)return
+   modern36.delete(k)
    table.delete(box)
+   const base=box.querySelector('img.print12')
+   if(base&&active()===k&&!blocked20&&base.src.includes('soft36')){base.removeAttribute('data-soft36');base.src=view12(k,k===home?homeWx12:latest.wx||'',innerWidth<=850)}
    box.querySelectorAll('.art34,.under34').forEach(n=>n.remove())
   }
  }
