@@ -232,7 +232,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  const ih=box.clientWidth*1.04/(wide?2.25:1.333)
  im.style.top=(h-ih*.483)+'px'
  if(ratio>1){im.style.width=a.col*104*ratio+'%';im.style.left=(50-(a.idx%a.col+.5)*104*ratio)+'%'}
- im.style.filter='brightness('+(isNight?.70:storm?.64:rain?.81:light?1:.94)+') saturate('+(muted?.55:1)+')'
+ if(innerWidth>850)im.style.filter='brightness('+(isNight?.70:storm?.64:rain?.81:light?1:.94)+') saturate('+(muted?.55:1)+')'
  newArt.append(im)
  const mist=document.createElement('div')
  mist.className='veil36'
@@ -240,7 +240,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  const tint=hour<5?'#0d1d424a':phase===1?'#93acc124':phase===3?'#fb9b562a':isNight?'#14284652':hour<11?'#d8ecf313':hour<14?'#ffffff08':'#ffdc9a17'
  const blend='linear-gradient(transparent 0%,#0009 13%,#000 32%)'
  newArt.style.maskImage=blend;newArt.style.webkitMaskImage=blend
- mist.style.cssText='position:absolute;inset:0;background:'+ (fog?'linear-gradient(#e2eaefee,#ddebea77)':isNight?tint:rain||grey?'linear-gradient(#5b7286b0,#48627c35)':cloud?'linear-gradient(#bfcfd560,#b5ced519)':tint)
+ mist.style.cssText='position:absolute;inset:0;background:'+ (fog?'linear-gradient(#e2eaefee,#ddebea77)':isNight?(innerWidth<=850?'#14284691':tint):rain||grey?'linear-gradient(#5b7286b0,#48627c35)':cloud?'linear-gradient(#bfcfd560,#b5ced519)':tint)
  if(rain)mist.innerHTML='<svg width="100%" height="100%" viewBox="0 0 460 300" preserveAspectRatio="none"><g stroke="#ebf5ff" opacity=".5">'+Array.from({length:storm?130:54},(_,j)=>'<path d="M'+j*93%460+' '+(j*j*17+j*53)%300+(storm?'l-6 14':'l-3 8')+'"/>').join('')+'</g></svg>'
  newArt.append(mist)
  if(!wide&&ih>h)im.style.top=(h*.5-Math.min(ih*.095,(ih-h)*.36))+'px'
@@ -254,7 +254,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  const valid=()=>!blocked20&&!document.hidden&&active()===k&&box.isConnected&&table.get(box)===key
  const render=async()=>{
   try{
-   if(!pool.has(path)&&!jobs.has(path)&&k!=='10007080')await new Promise(done=>requestAnimationFrame(done))
+   if(!pool.has(path)&&!jobs.has(path)&&k!=='10007080')await new Promise(done=>setTimeout(done,65))
    if(!pool.has(path)&&moving175())await quiet175()
    if(!valid())return
    const ready=await take(path)
