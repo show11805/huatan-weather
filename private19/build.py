@@ -340,6 +340,22 @@ update("rows90(area);letter90(k,wx);", """rows90(area);letter90(k,wx)
 from private19.polish33 import apply33
 page=apply33(page)
 page=page.replace('</style>','/* stable34 */#body6 #top #festival:empty{display:none}\n</style>',1)
+def change35(old,new):
+    global page
+    assert old in page,old
+    page=page.replace(old,new,1)
+change35('blocked20=denied','blocked20=denied; if(denied)window.dispatchEvent(new Event("denied35"))')
+change35('#festival:empty{display:none}', '#festival:empty{display:none} .vista:has(>.art34)>img.print12{visibility:hidden} .art34,.under34{contain:layout paint;pointer-events:none} .art34 img{pointer-events:none}')
+change35('setTimeout(abort,150)','setTimeout(abort,95)')
+change35('if(!document.hidden)sweep23();','if(!document.hidden){if(moving175())quiet175().then(()=>{if(!document.hidden)sweep23()});else sweep23()}')
+change35('if(!sameMinute&&isAway()&&latest.base)tips21()', '')
+change35("if(rest.length)words.replaceChildren","if(rest.length&&words.textContent!==phrase)words.replaceChildren")
+change35("if(comma>0)one('.tip').replaceChildren","if(one('.tip').textContent===message){}else if(comma>0)one('.tip').replaceChildren")
+change35("box.querySelector('p').replaceChildren(t,line);","if(box.querySelector('p').textContent!==at+line)box.querySelector('p').replaceChildren(t,line);")
+change35("if(art95.has(spec.key)||document.hidden)return","if(art95.has(spec.key)||document.hidden||document.querySelector(isAway()?'#view6 .art34':'#local6 .art34'))return")
+change35("if(window.level30>=1||document.hidden||warming175","if(document.querySelector(isAway()?'#view6 .art34':'#local6 .art34')||window.level30>=1||document.hidden||warming175")
+change35("if(!document.hidden&&sequence24===run)restyle13()", "if(!document.hidden&&sequence24===run){restyle13();if(isAway()&&latest.base)tips21()}")
+
 hook='return {key,rise,set,m,id,theme,ed}'
 assert page.count(hook)==1
 page=page.replace(hook,"if(theme===document.documentElement.dataset.theme)window.art34(key,k,sky,rise,set,m,theme,()=>active,ed.local||![4,16,17,18].includes(id));"+hook)
