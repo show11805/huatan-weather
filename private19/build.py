@@ -339,6 +339,10 @@ update("rows90(area);letter90(k,wx);", """rows90(area);letter90(k,wx)
    }""")
 from private19.polish33 import apply33
 page=apply33(page)
+hook='return {key,rise,set,m,id,theme,ed}'
+assert page.count(hook)==1
+page=page.replace(hook,"if(theme===document.documentElement.dataset.theme)window.art34(key,k,sky,rise,set,m,theme,()=>active,ed.local||![4,16,17,18].includes(id));"+hook)
+page=page.replace('function art13(', ";"+(here/'atlas34.js').read_text('utf8')+";\nfunction art13(",1)
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
