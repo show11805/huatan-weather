@@ -344,6 +344,11 @@ def change35(old,new):
     global page
     assert old in page,old
     page=page.replace(old,new,1)
+change35("rect(0,Y-115,W,135,pale?'#edf3f34d':'#9ab4c72e')","'<defs>'+grad('mist362',pale?['#edf3f300','#edf3f34d','#edf3f34d','#edf3f300']:['#9ab4c700','#9ab4c72e','#9ab4c72e','#9ab4c700'],true)+'</defs>'+rect(0,Y-115,W,135,'url(#mist362)')")
+change35("band(-95,112,pale?'#e9efef49':'#aacdd728')","'<defs>'+grad('near362',pale?['#e9efef00','#e9efef49','#e9efef49','#e9efef00']:['#aacdd700','#aacdd728','#aacdd728','#aacdd700'],true)+'</defs>'+band(-95,112,'url(#near362)')")
+change35("out+=g(0,Y-90,1,path('M0 6 Q'+W*.2+' -5 '+C+' 8 T'+W+' 1V28H0Z',veil26))","out+='<defs>'+grad('sky362',[veil26,veil26,veil26.slice(0,7)+'00'],true)+'</defs>'+g(0,Y-90,1,path('M0 6 Q'+W*.2+' -5 '+C+' 8 T'+W+' 1V28H0Z','url(#sky362)'))")
+change35('if(first&&minutes<600){my=Y-83','if(first&&!night&&!wet&&!over&&minutes<600){my=Y-83')
+change35("if(first)out+=all(8,i=>el(mx+14*Math.sin(i),my+3+i*4,54+r()*62,.75+r()*2,'#fff1c999'))","if(first)out+=all(8,i=>{const width=54+r()*62,height=.75+r()*2;return !night&&!wet&&!over&&minutes<600?el(mx+14*Math.sin(i),my+3+i*4,width,height,'#fff1c935'):''})")
 change35('blocked20=denied','blocked20=denied; if(denied)window.dispatchEvent(new Event("denied35"))')
 change35('#festival:empty{display:none}', '#festival:empty{display:none} .vista:has(>.art34)>img.print12{visibility:hidden} .art34,.under34{contain:layout paint;pointer-events:none} .art34 img{pointer-events:none}')
 change35('setTimeout(abort,150)','setTimeout(abort,95)')
