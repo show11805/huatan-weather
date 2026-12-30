@@ -282,15 +282,22 @@
      if(signal31&&reason31)reason31.textContent+='\n連續兩個整點都比昨天預報'+(signal31.sign<0?'低':'高')+'超過 2°C。'+(signal31.agree?'其他來源多數也指向相同方向。':'以測站實測為準。')+(ref31.share?' 已參考近 14 天表現加權。':' 尚未調整來源權重。')
      if(card&&!alerts.some(a=>a.start<=now&&a.end>now)){
        const words=hero.querySelector('.mood-line'),line=words?.textContent||'',note=card.join('')
-       const repeated=['傘','外套','水壺'].some(v=>line.includes(v)&&note.includes(v))
+       const repeated=/^(早安|早呀|早上好|午安|下午好|晚安)[，。]/.test(line)||['傘','外套','水壺'].some(v=>line.includes(v)&&note.includes(v))
        if(repeated&&!/節|聖誕|跨年|元旦|元宵|除夕/.test(line)&&prefs.voice!=='brief'&&prefs.voice!=='poet'){
          const h=new Date(now+8*H).getUTCHours()
          words.textContent=h<5?'希望你今晚睡得舒服。':h<11?'希望你一路都是綠燈。':h<14?'忙了一上午，辛苦啦。':h<18?'今天過得還好嗎？':'今天辛苦你了。'
        }
      }
+     const override39=lead38&&prefs.voice==='warm'&&!/節|元旦|聖誕|除夕|跨年/.test(lead38.textContent)
+     const live39=alerts.some(x=>x.start<=now&&x.end>now)
+     if(override39&&card&&((card[0]==='storm'&&live39)||(!live39&&!wet29&&['cold','warm'].includes(card[0])&&/轉涼|轉冷|高溫|炎熱/.test(card[2])&&!/已經|明天|明早|明晚/.test(card.slice(1,4).join(''))))){
+       lead38.dataset.original38=lead38.textContent
+       lead38.dataset.note38=card[0]==='storm'?'颱風有新消息，先看看警報範圍。':/高溫|炎熱/.test(card[2])?'天熱的時候，水帶在身邊喔。':'要轉涼了，外套放手邊喔。'
+       lead38.textContent=lead38.dataset.note38
+     }
      if(lead38&&wet29?.pop>=70&&prefs.voice==='warm'&&!official&&!alerts.some(x=>x.start<=now&&x.end>now)&&card?.[0]==='rain'&&!/節|元旦|聖誕|除夕|跨年/.test(lead38.textContent)){
        lead38.dataset.original38=lead38.textContent
-       lead38.dataset.note38=wet29.next?'明早出門的傘，先放門邊喔。':wet29.from>now?'晚點可能有雨，出門帶把傘喔。':'這段時間容易下雨，帶把傘喔。'
+       lead38.dataset.note38=wet29.next?'明天可能有雨，傘先放門邊喔。':wet29.from>now?'晚點可能有雨，出門帶把傘喔。':'這段時間容易下雨，帶把傘喔。'
        lead38.textContent=lead38.dataset.note38
      }
      const remember=node=>rendered21.set(hero,{ref31,words:hero.querySelector('.mood-line')?.textContent,reading24,k,s,a,official,time:stampTime,node})

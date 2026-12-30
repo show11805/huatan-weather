@@ -17,7 +17,7 @@ html[data-theme=white] #body6 #top :is(.vista,.memo21,#mail25){box-shadow:0 2px 
 }
 @media(max-width:850px){
 #area6>.block6,#area6>.col6,#below6,#area6>.days6,#area6>.forecast20{content-visibility:auto;contain-intrinsic-size:auto 310px}
-#area6 .vista,#local6 .vista{contain:layout paint;transform:translateZ(0)}
+#area6 .vista,#local6 .vista{contain:layout paint;transform:none}
 .source36{display:inline-block;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 html[data-theme=white] #body6 #top{--muted32:#485f64;--accent32:#765625}
 #top .degrees{white-space:nowrap}
@@ -118,3 +118,38 @@ html #body6#body6 #top .art34 img.plate{will-change:auto!important;z-index:0!imp
  html #body6#body6#body6#body6 #top #area6 #view6:has(.art34[data-id="63000020"]) .reading{margin-top:-5px!important}
 }
 
+
+/* 39: keep the full painting in one layer */
+#body6 #top :is(.reading,.hours,.row6,#livePanel,.times6,#slots5,.memo21){font-variant-numeric:tabular-nums lining-nums}
+html #body6 #top .vista .art34{contain:paint;transform:none!important}
+html #body6 #top .vista button:is(#btn-refresh,[aria-label*="更新"],[aria-label*="重新"]){min-width:44px;min-height:44px;border-color:transparent!important;box-shadow:none!important}
+@supports (content-visibility:auto){
+ #body6 :is(.solar80,.end62,.letter90):not(:focus-within){content-visibility:auto;contain-intrinsic-block-size:auto 360px}
+ #body6 .letter90:not(:focus-within){contain-intrinsic-block-size:auto 166px}
+}
+@media(min-width:851px){
+ html #body6#body6 #top :is(#local6,#area6)>:is(.meta45,.meta61){padding:13px 0;border-top:1px solid var(--line32);font-size:14px}
+ html #body6#body6 #top :is(#livePanel,.row6) :is(b,strong){font-size:18px;line-height:1.4}
+ html #body6#body6 #top #local6>#livePanel{gap:16px;justify-content:center}
+ html #body6#body6 #top :is(#local6,#area6)>.vista:not(.arrival){max-width:clamp(420px,55vh,680px)!important}
+ html #body6#body6:not(.away6) #top #local6,html #body6#body6.away6 #top #area6:not([hidden]){grid-template-columns:minmax(0,min(56%,clamp(420px,55vh,680px))) minmax(365px,1fr)}
+}
+@media(min-width:390px) and (max-width:850px){
+ html #body6#body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34) .words{margin-top:4px!important}
+ html #body6#body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34) .reading{top:77px!important}
+ html #body6#body6#body6#body6#body6 #top :is(#local6 .vista,#area6 #view6):has(.art34) .reading :is(#feels,.feel13){padding-top:3px!important}
+}
+@media(max-width:850px){
+ .vista .art34{isolation:isolate;contain:paint;transform:none}
+ html #body6 #top .vista{contain:paint;isolation:isolate}
+}
+
+@media(max-width:850px){
+ html #body6#body6#body6#body6#body6#body6 #top #view6:has(.art34[data-id="10005020"]) .reading small{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;max-width:65%!important;align-self:center!important;margin-inline:auto!important;line-height:1.35!important;column-gap:4px}
+
+}
+
+@media(max-width:850px){
+ html #body6 #top #view6:has(.art34[data-id="10005020"]) .reading small .source36::before{content:none!important}
+ html #body6#body6#body6#body6#body6#body6 #top #view6:has(.art34[data-id="10005020"]) .reading small{column-gap:10px}
+}
