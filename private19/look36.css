@@ -24,3 +24,4 @@ html[data-theme=white] #body6 #top{--muted32:#485f64;--accent32:#765625}
 #top .mood-line{line-break:strict}
 }
 @media(display-mode:standalone){#body6{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+@media(max-width:850px){#body6 #top .vista,#body6 #area6 .vista{transform:none!important;contain:paint!important}#top #area6 .vista .art34,#top #local6 .vista .art34{transform:translateZ(0);contain:paint}#top .vista .art34 img.plate{filter:none!important}#top .vista .under34{isolation:auto}}
