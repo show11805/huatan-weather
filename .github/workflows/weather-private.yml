@@ -2,7 +2,7 @@ name: Publish private weather report
 on:
   push:
     branches: [main]
-    paths: ['out/report.html', 'private19/build.py', 'private19/owner-entry.js', 'private19/send-daily.mjs', '.github/workflows/weather-private.yml', '.github/workflows/pages.yml']
+    paths: ['out/report.html', 'private19/build.py', 'private19/look36.css', 'private19/atlas34.js', 'private19/release.json', 'private19/owner-entry.js', 'private19/send-daily.mjs', '.github/workflows/weather-private.yml', '.github/workflows/pages.yml']
   workflow_run:
     workflows: ["Huatan Weather Daily Snapshot"]
     types: [completed]
