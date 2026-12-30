@@ -232,7 +232,7 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  backing.className='under34'
  backing.style.cssText='position:absolute;left:0;bottom:0;pointer-events:none;width:100%;height:51%;background:linear-gradient(transparent,'+color+' 26%,'+color+');z-index:1'
  const ridge=light?'#839a8c':'#172e40'
- backing.innerHTML='<svg viewBox="0 0 400 160" preserveAspectRatio="none" width="100%" height="100%"><g fill="'+ridge+'"><path opacity=".18" d="M0 45L34 39 65 48 90 43 146 54 202 41 220 46 257 36 311 47 341 41 400 51V160H0Z"/><path opacity=".24" d="M0 61L38 53 63 60 90 58 131 48 194 60 240 55 269 59 340 48 400 55V160H0Z"/></g></svg>'
+ if(innerWidth>850)backing.innerHTML='<svg viewBox="0 0 400 160" preserveAspectRatio="none" width="100%" height="100%"><g fill="'+ridge+'"><path opacity=".18" d="M0 45L34 39 65 48 90 43 146 54 202 41 220 46 257 36 311 47 341 41 400 51V160H0Z"/><path opacity=".24" d="M0 61L38 53 63 60 90 58 131 48 194 60 240 55 269 59 340 48 400 55V160H0Z"/></g></svg>'
  const ratio=1
  const ih=box.clientWidth*1.04/(wide?2.25:1.333)
  im.style.top=(h-ih*.483)+'px'
@@ -276,7 +276,8 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
    if(!valid())return
    const old=box.querySelector('.art34')
    box.querySelector('.under34')?.remove()
-   if(old)old.replaceWith(backing,newArt);else box.append(backing,newArt)
+   const layers=innerWidth>850?[backing,newArt]:[newArt]
+   if(old)old.replaceWith(...layers);else box.append(...layers)
    modern36.set(k,path)
    warm(k,active)
   }catch{
