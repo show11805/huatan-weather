@@ -339,6 +339,7 @@ update("rows90(area);letter90(k,wx);", """rows90(area);letter90(k,wx)
    }""")
 from private19.polish33 import apply33
 page=apply33(page)
+page=page.replace('</style>','/* stable34 */#body6 #top #festival:empty{display:none}\n</style>',1)
 hook='return {key,rise,set,m,id,theme,ed}'
 assert page.count(hook)==1
 page=page.replace(hook,"if(theme===document.documentElement.dataset.theme)window.art34(key,k,sky,rise,set,m,theme,()=>active,ed.local||![4,16,17,18].includes(id));"+hook)
