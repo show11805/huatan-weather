@@ -418,6 +418,7 @@ change35("if(age.textContent!==age22)age.textContent=age22;", """const label36=a
 
 hook='return {key,rise,set,m,id,theme,ed}'
 assert page.count(hook)==1
+page=page.replace('今年最後一天，早安，今天順順的喔。','今年最後一天，祝你一路綠燈。')
 page=page.replace(hook,"if(theme===document.documentElement.dataset.theme)window.art34(key,k,sky,rise,set,m,theme,()=>active,ed.local||![4,16,17,18].includes(id));"+hook)
 page=page.replace('function art13(', ";"+(here/'atlas34.js').read_text('utf8')+";\nfunction art13(",1)
 change35('airIndex=air&&now-air.t<2*hour5','airIndex=air&&air.t<=now+60000&&now-air.t<2*hour5')
