@@ -429,6 +429,42 @@ change35('function air61(aq,air,k){', '''function air61(aq,air,k){
  if(!Number.isFinite(air?.time)||air.time>Date.now()+60000||Date.now()-air.time>=6*H)return '<details id="aq61" class="fold61"><summary>空氣品質 · 待更新</summary><small>暫無近期測站資料</small></details>';''')
 change35("box.textContent='彰化 '+when5(air.t)", "box.textContent=(!Number.isFinite(air.t)||air.t>now+60000||now-air.t>=6*hour5)?'空氣品質 · 待更新':'彰化 '+when5(air.t)")
 change35("airIndex!=null&&!q.error&&!disconnected?WL.airNote14", "airIndex!=null&&air.t<=now+60000&&now-air.t<2*hour5&&!q.error&&!disconnected?WL.airNote14")
+change35("choice=localStorage.getItem('huatan.theme5')||choice", """choice=localStorage.getItem('huatan.theme5')||choice
+    if(localStorage.getItem('letters.solar395')==='1'){
+      const [r,s]=(localStorage.getItem('letters.sunTimes395')||'360,1080').split(',').map(Number)
+      const d=new Date(Date.now()+28800000),m=d.getUTCHours()*60+d.getUTCMinutes()
+      choice=m>=r&&m<s?'white':'deep'
+    }""")
+change35('<label class="themes5">','<label class="remember" style="display:flex;align-items:center;min-height:44px;gap:6px"><input type="checkbox" id="solar395"> 跟隨日出日落</label><label class="themes5">')
+change35('active=k;prefs.last92=k;', "active=k;prefs.last92=k;document.dispatchEvent(new Event('solarTown395'));")
+change35("  function applyTheme5(){", """  const solar395=one('#solar395')
+  try{solar395.checked=localStorage.getItem('letters.solar395')==='1'}catch{}
+  function saveSolar395(){
+    try{localStorage.setItem('letters.solar395',solar395.checked?'1':'0')}catch{}
+  }
+  function solarTone395(){
+    const [rise,set,m]=WL.sunTimes(WL.active())
+    const mark=rise+','+set
+    if(solar395.dataset.mark!==mark){
+      solar395.dataset.mark=mark
+      try{localStorage.setItem('letters.sunTimes395',mark)}catch{}
+    }
+    return m>=rise&&m<set?'white':'deep'
+  }
+  function syncSolar395(){if(solar395.checked&&!document.hidden)applyTheme5()}
+  document.addEventListener('solarTown395',syncSolar395)
+  document.addEventListener('visibilitychange',syncSolar395)
+  window.addEventListener('pageshow',syncSolar395)
+  solar395.onchange=()=>{pendingTheme20++;desired20='';saveSolar395();applyTheme5()}
+  function applyTheme5(){""")
+change35("const nextTheme=theme5.value===","const nextTheme=solar395.checked?solarTone395():theme5.value===")
+change35("if(!['auto','system'].includes(theme5.value))try", "if(!solar395.checked&&!['auto','system'].includes(theme5.value))try")
+change35("theme5.value==='white'?'#ffffff'", "nextTheme==='white'?'#ffffff'")
+change35("if(!changed&&btn.dataset.choice===theme5.value)return", """theme5.closest('label').style.display=solar395.checked?'none':''
+    if(!changed&&btn.dataset.choice===theme5.value)return""")
+change35("one('#mode61').onclick=async ()=>{", """one('#mode61').onclick=async ()=>{
+    if(solar395.checked){solar395.checked=false;saveSolar395()}""")
+change35("everyMinute18(()=>{if(theme5.value===","everyMinute18(()=>{if(solar395.checked||theme5.value===")
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
