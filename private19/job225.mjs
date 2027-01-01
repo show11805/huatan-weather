@@ -54,7 +54,7 @@ try{
    }
   }catch{damaged.add(k)}
  }
- const {weekly25,...s}=await collect([...fixed,...custom],day(Date.now()),false,true)
+ const {weekly25,...s}=await collect([...fixed,...custom],day(Date.now()),false,true,archive)
  s.bulletin=cold.out
  recoverChanghua(s,obs,archive)
  // Reuse only measurements saved for the identical station and town.

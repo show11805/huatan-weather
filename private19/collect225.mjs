@@ -18,8 +18,8 @@ export function match(k,st,point,elev){
  const reason=!st?'沒有同區測站':g.TownCode!==k?'不同鄉鎮':point?.Geocode!==k||point?.LocationName!==places[k][1]?'預報點待核對':!Number.isFinite(geo)||!Number.isFinite(diff)?'座標或海拔待核對':geo>5?'距離超過 5 公里':diff>150?'海拔差超過 150 公尺':''
  return {id:st?.StationId||'',name:st?.StationName||'',geo,alt,diff,reason}
 }
-async function get(url,opts={}){
- const r=await fetch(url,{...opts,headers:{'User-Agent':ua,...opts.headers},redirect:'error',signal:AbortSignal.timeout(15000)})
+async function get(url,opts={},timeout=15000){
+ const r=await fetch(url,{...opts,headers:{'User-Agent':ua,...opts.headers},redirect:'error',signal:AbortSignal.timeout(timeout)})
  if(!r.ok)throw Error('HTTP '+r.status)
  return r.json()
 }
@@ -41,7 +41,7 @@ export async function allWeeks(){
  await pool(cities.map((_,i)=>i),3,async i=>{for(const t of await weeklyCounty(i))out[t.Geocode]=t})
  return out
 }
-export async function collect(keys,d,all=false,withWeek=false){
+export async function collect(keys,d,all=false,withWeek=false,archive=[]){
  const data={},stations={},history={},obs={},short={},week={},models={},met={},elev={}
  const raw=await get('https://codis.cwa.gov.tw/api/station_list').catch(e=>{
    console.warn('::warning::CODiS station list unavailable',e.name)
@@ -105,10 +105,10 @@ export async function collect(keys,d,all=false,withWeek=false){
   const feelGaps=Array.from({length:6},(_,i)=>start+(i+1)*H).filter(t=>!feel.has(t)).length
   data[k]={check:inspect27(s,rows,start),feelGaps,pairing,h:Object.values(h),periods,pop:forecastRain(q?.WeatherElement,base)}
  }
- const loadStation=async k=>{
+ const loadStation=async (k,retry=false)=>{
   const id=data[k].pairing.id
   if(!history[id])return
-  const j=await get('https://codis.cwa.gov.tw/api/station',{method:'POST',body:new URLSearchParams({type:'chart_date',stn_type:history[id],stn_ID:id,start:shift(d,-4)+'T00:00:00',end:shift(d,-1)+'T23:59:59',more:''})})
+  const j=await get('https://codis.cwa.gov.tw/api/station',{method:'POST',body:new URLSearchParams({type:'chart_date',stn_type:history[id],stn_ID:id,start:shift(d,retry?-1:-4)+'T00:00:00',end:shift(d,-1)+'T23:59:59',more:''})},retry?35000:15000)
   const s=j?.data?.find(o=>o.StationID===id)
   if(!s)return
   const v={}
@@ -121,7 +121,8 @@ export async function collect(keys,d,all=false,withWeek=false){
  }
  await pool(keys,3,loadStation)
  const gaps=keys.filter(k=>history[data[k].pairing.id]&&!data[k].pairing.reason&&!Object.keys(obs[k]?.v||{}).some(t=>+t>=at(d)-24*H&&+t<at(d)))
- if(gaps.length&&gaps.length<=8)await pool(gaps,2,loadStation)
+  const missing=gaps.filter(k=>!archive.some(a=>a.obs[k]?.id===data[k].pairing.id&&a.data[k]?.pairing.id===data[k].pairing.id&&!a.data[k].pairing.reason&&Object.entries(a.obs[k].v||{}).some(([t,v])=>+t<=a.saved&&+t>=at(d)-24*H&&+t<at(d)&&Number.isFinite(v))))
+ if(missing.length)await pool(missing.slice(0,8),2,k=>loadStation(k,true))
  console.log('CODiS stations returned',Object.keys(obs).length,'of',keys.length)
  const saved=Date.now()
  const ok=Object.values(data).filter(a=>a.h.some((v,i)=>at(d)+i*H>saved&&v.every(Number.isFinite))).length
