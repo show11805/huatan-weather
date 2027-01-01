@@ -80,10 +80,10 @@ function deny(){
 }
 addEventListener('denied35',deny)
 addEventListener('pagehide',drop)
-addEventListener('memorypressure',drop)
+
 document.addEventListener('visibilitychange',()=>{
  clearTimeout(trimTimer)
- if(document.hidden){clearTimeout(previewTimer);for(const job of jobs.values())if(job.low)job.ctrl.abort();trimTimer=setTimeout(drop,light18()?0:60000)}
+ if(document.hidden){clearTimeout(previewTimer);for(const job of jobs.values())if(job.low)job.ctrl.abort();trimTimer=setTimeout(drop,light18()?0:innerWidth<=850?30000:60000)}
  else if(!blocked20){
   const now=new Date(Date.now()+28800000),minute=now.getUTCHours()*60+now.getUTCMinutes()
   paintAgain?.(minute)
@@ -165,7 +165,14 @@ function take(path,low=false){
  })
  jobs.set(path,task);return task.promise
 }
-addEventListener('memorypressure',()=>{pressure36=true})
+addEventListener('memorypressure',()=>{
+ pressure36=true;clearTimeout(previewTimer)
+ for(const j of jobs.values())if(j.low)j.ctrl.abort()
+ for(const [path,img] of pool)if(!img.isConnected){
+   release36(img);pool.delete(path)
+   for(const [id,u] of modern36)if(u===path)modern36.delete(id)
+ }
+})
 addEventListener('offline',()=>{clearTimeout(previewTimer);for(const j of jobs.values())j.ctrl.abort();jobs.clear()})
 const visits39=new Map()
 function warm(k,current){
@@ -258,10 +265,10 @@ window.art34=(key,k,sky,rise,set,m,theme,active,special)=>{
  if(rain)mist.innerHTML='<svg width="100%" height="100%" viewBox="0 0 460 300" preserveAspectRatio="none"><g stroke="#ebf5ff" opacity=".5"><path d="'+Array.from({length:28},(_,j)=>'M'+j*93%460+' '+(j*j*17+j*53)%300+(storm?'l-6 14':'l-3 8')).join(' ')+'"/></g></svg>'
  // Static, continuous sky washes only. Leave landmarks and foreground untouched.
  
- const tint=rain||fog||grey?'#879bab16':isNight?(m<rise||m>1320?'#0e1a3626':'#39477b12'):phase===1?'#ffc98926':phase===3?'#db91a526':m<660?'#77baf21a':m<840?'#fffbea13':'#f8cb9220'
+ const tint=rain||fog||grey?'#879bab16':isNight?(m>1320||m<rise-75?'#0e1a3626':m<rise?'#52689e1c':'#39477b12'):phase===1?'#ffc98926':phase===3?'#db91a526':m<660?'#77baf21a':m<840?'#fffbea13':m<960?'#f8cb9219':'#ffa57f1e'
  mist.style.zIndex='3'
  mist.style.backgroundColor='transparent'
- const air39=clear39&&!light&&phase===2?'#15294124':fog?'#c3d4df8a':storm?'#253a5685':rain?'#7999b855':grey?'#9babb839':cloud?'#d2e1ea25':tint
+ const air39=clear39&&!light&&phase===2?(m<660?'#254b6828':m<840?'#15294124':'#744c4521'):fog?'#c3d4df8a':storm?'#253a5685':rain?'#7999b855':grey?'#9babb839':cloud?'#d2e1ea25':tint
  mist.style.backgroundImage='linear-gradient(174deg,'+air39+',transparent '+(rain||grey||fog?'83%':'50%')+')'
  if(isNight){
    const lunar=lunar38(i,grey||rain||fog)

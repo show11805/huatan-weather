@@ -153,3 +153,8 @@ html #body6 #top .vista button:is(#btn-refresh,[aria-label*="更新"],[aria-labe
  html #body6 #top #view6:has(.art34[data-id="10005020"]) .reading small .source36::before{content:none!important}
  html #body6#body6#body6#body6#body6#body6 #top #view6:has(.art34[data-id="10005020"]) .reading small{column-gap:10px}
 }
+
+#body6 .mood-line,#body6 .tip21 h3,#body6 .tip21 p{text-wrap:pretty}
+#body6 .reading,#body6 .times6,#body6 .row6{font-variant-numeric:tabular-nums}
+#body6 #tabs6 button{white-space:nowrap}
+#body6 .reading small{overflow-wrap:anywhere}

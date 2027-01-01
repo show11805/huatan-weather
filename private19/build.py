@@ -465,6 +465,23 @@ change35("if(!changed&&btn.dataset.choice===theme5.value)return", """theme5.clos
 change35("one('#mode61').onclick=async ()=>{", """one('#mode61').onclick=async ()=>{
     if(solar395.checked){solar395.checked=false;saveSolar395()}""")
 change35("everyMinute18(()=>{if(theme5.value===","everyMinute18(()=>{if(solar395.checked||theme5.value===")
+change35('if(ctrl.signal.aborted||!Number.isFinite(v?.at)||v.at>Date.now()+60000)return null','if(ctrl.signal.aborted||controllers95.get(path)!==ctrl||blocked20||!Number.isFinite(v?.at)||v.at>Date.now()+60000)return null\n     const prior40=memory.get(path)\n     if(prior40?.at>v.at)return fresh95(kind,prior40)?prior40:null')
+change35('const prediction29=val(memory.get',"const fields40=v.data.WeatherElement\n       for(const [key,max] of [['RelativeHumidity',100],['WindSpeed',100]]){\n         if(fields40[key]!=null&&valid(fields40[key],0,max)===null)fields40[key]=null\n       }\n       const rain40=valid(fields40.Now?.Precipitation,0,3000)\n       const oldRain40=valid(prior?.WeatherElement?.Now?.Precipitation,0,3000)\n       if(fields40.Now&&(rain40===null||rain40===0&&oldRain40>0&&t>prev&&Math.floor((t+28800000)/86400000)===Math.floor((prev+28800000)/86400000)))fields40.Now.Precipitation=null\n       const prediction29=val(memory.get")
+change35('if(types.some(key=>!v.data.find','for(const e of v.data)if(/降雨機率/.test(e.ElementName))e.Time=e.Time.filter(x=>valid(x.ElementValue?.[0]?.ProbabilityOfPrecipitation,0,100)!==null)\n          if(types.some(key=>!v.data.find')
+change35('if(memory.size>20)','if(memory.size>(light18()?14:20))')
+change35('const idle20=idle22; if(idle20>=3600000)previous135.clear()','const idle20=idle22\n   if(idle20>=3600000||idle20<0)previous135.clear()')
+change35('if(document.hidden){clearTimeout(wake24);sequence24++','if(document.hidden){clearTimeout(foreground13);clearTimeout(wake24);sequence24++')
+change35('const run=++sequence24','const run=++sequence24, wakeTown40=active')
+change35('sequence24===run){restyle13()','sequence24===run&&active===wakeTown40){restyle13()')
+change35('const fresh=options.filter(v=>!recent.includes(v))','const fresh=options.filter(v=>!recent.includes(v)&&v!==prev?.line)')
+change35("'早起辛苦了。'","'今天也起得早，早餐想吃什麼？'")
+change35("'早上好，今天也加油。'","'希望今天一路順順的。'")
+change35("'今天也忙了一天吧。'","'今天晚餐吃得好嗎？'")
+change35("'下午也順順的。'","'下午了，喝口茶嗎？'")
+change35("if(temp<20)return pick('cool'","const e40=k===home?obs:latest.e\n  const rh40=k===home?e40?.rh:e40?.RelativeHumidity\n  const wind40=k===home?null:e40?.WindSpeed\n  if(temp>=26&&temp<34&&+rh40>=80&&+rh40<=100)return pick('humid',['外頭有點悶，穿薄一點比較舒服。','今天濕氣重，喝口水吧。'])\n  if(temp<20&&+wind40>=5&&+wind40<=100)return pick('breeze',['風一吹有點涼，外套穿著剛好。','今天風大，外套拉鍊拉起來喔。'])\n  if(temp<20)return pick('cool'")
+change35("const label=late?'明早 6–9 時'","if(h>=6&&h<15.5&&prefs.commute80!==false){\n  const evening=span(17,20),chances=pops(17,20)\n  const peak=Math.max(...chances.map(x=>x.pop))\n  const tip=prefs.voice==='warm'?'，回家帶把傘喔。':''\n  if(peak>50)lines.push('傍晚 5–8 時降雨機率最高 '+peak+'%'+tip)\n  else if(evening.length===3&&evening.every((x,i)=>x.t===day+(17+i)*H)&&reading&&Math.abs(reading.t-now)<=1800000&&Number.isFinite(reading.temp)){\n   const low=Math.min(...evening.map(x=>x.temp)),delta=Math.round((reading.temp-low)*10)/10\n   if(delta>=4.5&&low<23)lines.push('傍晚 5–8 時約 '+fmt(low)+'，比現在低約 '+fmt(delta))\n  }\n }\n const label=late?'明早 6–9 時'")
+change35("!(x.startsWith('明早')","!(x.startsWith('傍晚')&&/降雨|傘|傍晚|今晚|晚上/.test(headline))&&!(x.startsWith('明早')")
+change35('if(x&&(!Number.isFinite(x.rain)||x.rain<0))','if(x){\n      const prev40=liveSnapshot?.current\n      const badRain40=x.rain===0&&prev40?.rain>0&&x.station===prev40.station&&x.t>prev40.t&&Math.floor((x.t+28800000)/86400000)===Math.floor((prev40.t+28800000)/86400000)\n      const safe40=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max?n:null\n      data={...data,current:x={...x,rh:safe40(x.rh,100),wind:safe40(x.wind,100),rain:badRain40?null:safe40(x.rain,3000)}}\n    }\n    if(x&&(!Number.isFinite(x.rain)||x.rain<0))')
 with tempfile.TemporaryDirectory() as d:
     src=Path(d)/'report.html'
     src.write_text(page,encoding='utf8')
