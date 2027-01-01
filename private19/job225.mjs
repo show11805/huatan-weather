@@ -57,6 +57,16 @@ try{
  const {weekly25,...s}=await collect([...fixed,...custom],day(Date.now()),false,true)
  s.bulletin=cold.out
  recoverChanghua(s,obs,archive)
+ // Reuse only measurements saved for the identical station and town.
+ for(const [k,x] of Object.entries(s.data)){
+  const {id,reason}=x.pairing
+  if(reason||!id)continue
+  const o=s.obs[k]??={id,v:{}}
+  if(o.id!==id)continue
+  for(const a of archive)if(a.saved<s.saved&&a.obs[k]?.id===id&&a.data[k]?.pairing?.id===id&&!a.data[k].pairing.reason){
+   for(const [t,v] of Object.entries(a.obs[k].v||{}))if(+t<=a.saved&&+t>=Date.parse(shift(s.d,-4)+'T00:00:00+08:00')&&Number.isFinite(v)&&v>=-45&&v<=55)o.v[t]??=v
+  }
+ }
  const summary=score(s,archive,logs)
  try{analyze27(s,archive,logs,summary)}catch{console.warn('::warning::Quality diagnostics deferred')}
  // Daily logs retain matched amounts. Do not duplicate hourly gauge arrays in raw snapshots.
