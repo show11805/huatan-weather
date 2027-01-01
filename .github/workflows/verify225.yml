@@ -6,7 +6,7 @@ on:
     - cron: '25 9,21 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/verify225.yml', 'private19/*225.mjs','private19/catalog225.json']
+    paths: ['.github/workflows/verify225.yml']
   workflow_dispatch:
     inputs:
       cf_slot:
@@ -62,12 +62,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /private19/*.mjs
+            /private19/catalog225.json
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
+          package-manager-cache: false
       - run: node private19/job225.mjs
         env:
           BULLETIN_ONLY: ${{ github.event.schedule == '25 9,21 * * *' || endsWith(inputs.cf_slot, ':25Z') }}

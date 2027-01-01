@@ -62,13 +62,11 @@ export function analyze27(s,archive,logs,summary){
     }
    }
    // Keep the earliest complete computation when older issues leave the seven-day input.
-   if(!rec.q27||ahead.every((b,i)=>b[0]>=rec.q27.ahead[i][0]))rec.q27={time,ahead}
+   if(n===1&&!rec.q27)rec.q27={time,ahead}
   }
   const altitude=p.alt,kind=altitude>=500?'高地':'低海拔'
   const grade=hours<48?'低':p.geo<=2&&p.diff<=50&&hours>=86&&altitude<500?'高':'中'
   sites[k]={grade,hours,revision,kind}
-  if(hours<48)flag(k,'近四日觀測不足')
-  if(!Object.keys(s.obs[k]?.v||{}).some(t=>+t>=at(s.d)-24*H&&+t<at(s.d)))flag(k,'昨日觀測缺漏')
  }
  summary.monitor27={sites,issues,at:now}
  for(const [days,w] of Object.entries(summary.windows)){

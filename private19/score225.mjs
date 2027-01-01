@@ -6,13 +6,14 @@ const H=3600000
 export function score(s,archive,logs){
  const keys=Object.keys(s.data)
  archive.sort((a,b)=>b.saved-a.saved)
- for(let n=1;n<=4;n++){
+ if(!Object.hasOwn(logs,shift(s.d,-1))){
+  const n=1
   const d=shift(s.d,-n),daily=logs[d]??={}
   for(const k of keys){
    const {id,reason}=s.data[k].pairing
    if(reason||!id)continue
    const obs={}
-   for(const a of [s,...archive])if(a.obs?.[k]?.id===id)
+   for(const a of [s])if(a.obs?.[k]?.id===id)
     for(const [t,v] of Object.entries(a.obs[k].v||{}))if(Number.isFinite(v))obs[t]??=v
    const valid=archive.filter(a=>a.data[k]?.pairing?.id===id&&!a.data[k].pairing.reason&&Array.isArray(a.data[k].h)&&Array.isArray(a.data[k].periods))
    const candidates=valid.filter(a=>a.d===shift(d,-1)&&a.saved<at(d))
